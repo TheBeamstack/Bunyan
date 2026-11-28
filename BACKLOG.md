@@ -235,6 +235,8 @@ D82 made). `docs/CURRENT_STATE.md §5` (Amer, item 3) still names this open.
 - depends-on: T-022
 - area: apps-web · machine: **pc** · risk: **normal**
 - session: 10
+- note: owner 2026-11-28 attach: M-bunyan-04's section cuts run in desktop Chrome, which needs the kernel to boot on the pc's system Chrome with no override
+- milestone: M-bunyan-04
 
 ### T-026 — The identity gate fires at approve/merge, not only at claim
 
