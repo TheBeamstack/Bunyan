@@ -985,6 +985,16 @@
    "opened": "2026-11-28T11:45Z",
    "scope": "item",
    "title": "PR #150 review: T-079 done-when 3 unmet, R9's re-run command exits 2 and R8 depends on T-066, which waits on R9"
+  },
+  "B-20261128-10": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "item": "lane Bunyan",
+   "key": "verify-182bb13ed9f7",
+   "need": "diwan: make state.py verify accept or supersede diwan-state commit 182bb13ed9f7 (edit T-023 by brahim, adds note+milestone M-bunyan-04) so agent_start.py exits 0 for the Bunyan lane",
+   "opened": "2026-11-28T21:57Z",
+   "scope": "loop",
+   "title": "agent-start refuses: diwan-state commit 182bb13ed9f7 (edit T-023 by brahim) fails state.py verify"
   }
  },
  "decisions": {
