@@ -995,6 +995,16 @@
    "opened": "2026-11-28T21:57Z",
    "scope": "loop",
    "title": "agent-start refuses: diwan-state commit 182bb13ed9f7 (edit T-023 by brahim) fails state.py verify"
+  },
+  "B-20261128-11": {
+   "by": "stop-rule",
+   "cleared": "-",
+   "item": "T-023",
+   "key": "42b58f9543b8",
+   "need": "steward: make T-023 pass state.py or drop it",
+   "opened": "2026-11-28T21:59Z",
+   "scope": "item",
+   "title": "stop rule: T-023, refused twice by state.py: diwan-state: 1 commit(s) no transition made: 182bb13ed9f7 state is not its state-op (edit T-023) applied to its parent"
   }
  },
  "decisions": {
@@ -4939,7 +4949,9 @@
   },
   "T-023": {
    "approved": "migrated 94a5c4766aae",
-   "blockers": [],
+   "blockers": [
+    "B-20261128-11"
+   ],
    "branch": "",
    "entry": "### T-023 — The kernel boots on the pc's system Chrome, confirmed there\n\n- implements: T-022's fix\n- verify: a browser run on the pc\n- done-when:\n  - the app boots on that machine's system Chrome (151.x) with **no `BUNYAN_BROWSER_CMD` override**, and\n    the `TextDecoder` error is gone by name;\n  - console-error-free boot;\n  - revert-verified: the pre-fix artifact still hangs on the same browser;\n  - ⚠ **the workaround is removed once the fix is proven** — the persistent `BUNYAN_BROWSER_CMD` pinning\n    Chromium 148 is unset and the removal recorded, so it cannot outlive what it works around.\n- depends-on: T-022\n- area: apps-web · machine: **pc** · risk: **normal**\n- session: 10\n- note: owner 2026-11-28 attach: M-bunyan-04's section cuts run in desktop Chrome, which needs the kernel to boot on the pc's system Chrome with no override\n- milestone: M-bunyan-04",
    "holder": "",
