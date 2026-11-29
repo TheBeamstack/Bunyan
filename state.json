@@ -2883,7 +2883,11 @@
     ],
     [
      "ANSWER",
-     ""
+     "wait"
+    ],
+    [
+     "free-text",
+     "moot: T-065 merged 2026-11-28 (#148) and the cache chain is an approved milestone (owner 2026-11-28)"
     ],
     [
      "answered",
