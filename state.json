@@ -988,7 +988,7 @@
   },
   "B-20261128-10": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-03T09:48Z",
    "item": "lane Bunyan",
    "key": "verify-182bb13ed9f7",
    "need": "diwan: make state.py verify accept or supersede diwan-state commit 182bb13ed9f7 (edit T-023 by brahim, adds note+milestone M-bunyan-04) so agent_start.py exits 0 for the Bunyan lane",
