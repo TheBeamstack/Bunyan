@@ -93,12 +93,15 @@ export const openCacheIndexInWorker: CacheIndexOpener = async (request) => {
 /**
  * A named save's options: the journal, never the undo stack (file header), and the geometry cache the idle
  * exporter built (`idleCacheExport.ts`, D29 §5). Autosave never calls this: it stays cache-less (R7).
+ * Carried roots are by-name stubs (T-080), which only `saveDocument`'s zip worker writes; `byName: false`
+ * gives options `saveBnn` accepts.
  */
 export function namedSaveOptions(
   doc: Pick<DocumentContext, 'changeFeed' | 'revision' | 'geometryCacheFiles'>,
   kernelBuildId: string,
+  byName = true,
 ): SaveOptions {
-  const cache = doc.geometryCacheFiles();
+  const cache = doc.geometryCacheFiles({ byName });
   return {
     kernelBuildId,
     journal: doc.changeFeed(),
