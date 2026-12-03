@@ -6561,8 +6561,8 @@
   "T-080": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-080-the-named-save-carries-cache-entries-by",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "workers",
@@ -6581,7 +6581,7 @@
     "title": "The named save carries cache entries by name without inflating them on the main thread",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-081": {
    "approved": "",
