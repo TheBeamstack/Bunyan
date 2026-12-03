@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-080 (claimed) — T-081
+next: reviewer (box): PR #152 — T-080
 
 ## Claims
 
-- T-080 zayd on task/T-080-the-named-save-carries-cache-entries-by
+none
 
 ## Review
 
-none
+- T-080 PR #152 by zayd — reviewer (box): PR #152
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-081 — depends on T-080 (claimed)
+- T-081 — depends on T-080 (review)
 
 ## Open blockers
 
