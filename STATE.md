@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: reviewer (box): PR #150 — T-079
 
 ## Claims
 
-- T-079 zayd on task/T-079-a-design-names-how-the-first-named-save
+none
 
 ## Review
 
-none
+- T-079 PR #150 by zayd — reviewer (box): PR #150
 
 ## Awaiting approval (R93)
 
