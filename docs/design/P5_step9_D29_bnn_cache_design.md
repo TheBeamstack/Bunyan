@@ -285,10 +285,11 @@ record parse and checks 327–483 ms and `.brep` inflate 556–571 ms. Each move
 | record parse and checks | the cache-open worker, at open, which parses every record now  | 0 ms                                            | its summaries are parsed once at open, not in the save                                       |
 | `.brep` inflate         | the zip worker, which already re-reads carried entries (T-067) | 0 ms                                            | the main thread inflated them only to mark them carried, and posted none of them             |
 
-With keys and records in hand, the first save does what T-066's later saves do, which held 78–108 ms in the same
-runs, so it holds **90.9–125.5 ms**; scaling the two derived costs by that save's browser/node ratio (1,440 ms over
-1,151 ms, 1.25×) gives at most 129.9 ms. On the worst later save measured on main (186.8 ms, `c5153dd`) the same
-sum is 208.7 ms, **8.7 ms over the bar**; R9's re-run decides it. Restore's keys seed nothing (T-066).
+With keys and records in hand, the first save does what a later save does: 78–108 ms on PR #149 (T-066), so
+**90.9–125.5 ms**, and 80.0–186.8 ms on main (`c5153dd`), where R8 and R9 build, so 92.9–204.3 ms. Scaling the two
+derived costs by the browser/node ratio's upper bound (1,520 ms over 1,151 ms, 1.32×) gives at most 131.1 ms and
+209.9 ms, **9.9 ms over the bar** on main's worst later save; R9's re-run decides it. Restore's keys seed nothing
+(T-066).
 
 - **Open reply** (`OpenedCacheRecords`): gains `summaries`, a subarray of the one transferred buffer: UTF-8 JSON in
   `roots` order of `[key, ok, voids, ks]`, where `ok` is every `wellFormed` check but voids against the scene's
@@ -312,7 +313,7 @@ caps (T-067), so only a copy the save never posted is removed; stubs keep each e
 `tests/bnn-save-deterministic-t047.test.ts` and the worker-equals-`saveBnn` tests
 `tests/app-named-save-{signs-in-worker-t060,transfers-records-t064,transfers-entries-t065,carries-by-name-t067,scene-in-worker-t070}.test.ts`
 prove it and must pass unchanged. Without a key worker (every node test) keys are computed in process as now, so
-`tests/save-keys-once-t062.test.ts` and T-066's test hold unchanged.
+`tests/save-keys-once-t062.test.ts` holds unchanged.
 
 ---
 
@@ -332,7 +333,9 @@ R3 is `risk: high` (it is where a wrong name would come from); the others are `n
 file, so none is contract-touching.
 
 **The first save after an open (T-079, §5).** Each row's fields copy into `state.py add`; R9 is `risk: high`, since a
-wrong carry predicate writes a stale solid under a current key. Neither touches a watched file.
+wrong carry predicate writes a stale solid under a current key. Neither touches a watched file. Both build on main
+and neither waits on T-066: R9 takes T-066's save-check change, so its bar times the first save after an open, and
+T-066's own 200 ms bar re-runs once R9 merges (B-20261128-08).
 
 **R8 — the named save carries cache entries by name without inflating them on the main thread**
 
@@ -344,9 +347,9 @@ wrong carry predicate writes a stale solid under a current key. Neither touches 
   open (test-first, revert-verified)
 - done-when: on the T-067 fixtures the zip worker's bytes from the by-name cache equal
   `saveBnn(scene, { cache: geometryCacheFiles() })`, and `saveBnn` given a stub throws
-- done-when: the T-047, T-060, T-062, T-064, T-065, T-066, T-067 and T-070 tests named in §5 pass unchanged
+- done-when: the T-047, T-060, T-062, T-064, T-065, T-067 and T-070 tests named in §5 pass unchanged
 - verify: pnpm verify
-- depends-on: T-066 · area: workers · machine: box · risk: normal
+- depends-on: T-067 · area: workers · machine: box · risk: normal
 
 **R9 — the cache-open worker summarises each record and a key worker keys each scene value**
 
@@ -360,9 +363,12 @@ wrong carry predicate writes a stale solid under a current key. Neither touches 
   scene value is dropped and that scene keys in process
 - done-when: with the key worker, the first save calls no `cacheInputKey` and parses no record on the main thread
   (spies); without it, `tests/save-keys-once-t062.test.ts` passes unchanged
-- done-when: `node tools/browser-check/named-save.mjs`, three unmodified runs on box, holds the first save after an
-  open at or under 200 ms and exits 0 in all three, the figures recorded in §5
-- verify: pnpm verify && node tools/browser-check/named-save.mjs
+- done-when: save-check drops its warm-up `geometryCacheFiles()` before the timed saves (`saveCheckMain.ts:103`),
+  so its first timed save is the first after the open
+- done-when: `node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>`, three
+  unmodified runs on box, holds the first save after an open at or under 200 ms and exits 0 in all three, the
+  figures recorded in §5
+- verify: pnpm verify && node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>
 - depends-on: R8 · area: workers · machine: box · requires: browser · risk: high
 
 ---
