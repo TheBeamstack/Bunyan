@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): approve — T-081
+next: builder (box) — T-081
 
 ## Claims
 
@@ -12,7 +12,7 @@ none
 
 ## Awaiting approval (R93)
 
-- T-081 The cache-open worker summarises each record and a key worker keys each scene value
+none
 
 ## Waits for the owner's session
 
