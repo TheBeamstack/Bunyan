@@ -686,7 +686,7 @@
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
 - ANSWER: wait
 - free-text: moot: T-065 merged 2026-11-28 (#148) and the cache chain is an approved milestone (owner 2026-11-28)
-- answered: -
+- answered: 2026-12-03T10:04Z
 
 ## D-20261126-02 PR #145 changes the frozen elevation contract and needs your merge sign-off
 - opened: 2026-11-26T17:36Z
