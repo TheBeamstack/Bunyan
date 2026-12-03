@@ -138,7 +138,7 @@ async function main(): Promise<void> {
       });
       bytes = (await store.read(key))!.length;
     } else {
-      bytes = saveBnn(doc.scene, namedSaveOptions(doc, kernelBuildId)).length;
+      bytes = saveBnn(doc.scene, namedSaveOptions(doc, kernelBuildId, false)).length;
     }
     const ms = performance.now() - start;
     await frame();
