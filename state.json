@@ -1005,6 +1005,16 @@
    "opened": "2026-11-28T21:59Z",
    "scope": "item",
    "title": "stop rule: T-023, refused twice by state.py: diwan-state: 1 commit(s) no transition made: 182bb13ed9f7 state is not its state-op (edit T-023) applied to its parent"
+  },
+  "B-20261203-01": {
+   "by": "zayd",
+   "cleared": "-",
+   "item": "T-079",
+   "key": "b09-not-a-ticket",
+   "need": "steward: re-file B-20261128-09's need as a ticket naming PR #150 and zayd, so agent_start admits zayd to T-079",
+   "opened": "2026-12-03T10:50Z",
+   "scope": "item",
+   "title": "agent-start skips T-079: B-20261128-09's need names neither T-079 nor PR #150, so ticket_seats reads it as a stop holding zayd"
   }
  },
  "decisions": {
@@ -6512,7 +6522,8 @@
   "T-079": {
    "approved": "",
    "blockers": [
-    "B-20261128-09"
+    "B-20261128-09",
+    "B-20261203-01"
    ],
    "branch": "task/T-079-a-design-names-how-the-first-named-save",
    "holder": "zayd",
