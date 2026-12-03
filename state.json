@@ -6586,8 +6586,8 @@
   "T-081": {
    "approved": "hmdnah 2026-12-03T13:17Z",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-081-the-cache-open-worker-summarises-each-re",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "workers",
@@ -6609,7 +6609,7 @@
     "title": "The cache-open worker summarises each record and a key worker keys each scene value",
     "verify": "pnpm verify && node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1

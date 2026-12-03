@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-081
+next: nothing
 
 ## Claims
 
-none
+- T-081 zayd on task/T-081-the-cache-open-worker-summarises-each-re
 
 ## Review
 
