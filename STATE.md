@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-none
+- T-081 — depends on T-080 (ready)
 
 ## Open blockers
 

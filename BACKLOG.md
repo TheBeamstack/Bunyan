@@ -149,6 +149,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-078 | done | The T-048 aggregate-ratio tests pass a full pnpm verify on box, not only CI | backend | box | normal | — |
 | T-079 | done | A design names how the first named save after an open keys, parses and inflates its roots off the main thread | spec | box | normal | — |
 | T-080 | ready | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
+| T-081 | blocked | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
 
 ---
 
@@ -1020,6 +1021,20 @@ informational provenance.
 - depends-on: T-067 · area: workers · machine: box · risk: normal
 - note: R8 of the T-079 design §6; moves to M-bunyan-06 once the owner approves it
 - milestone: M-bunyan-03
+
+### T-081 — The cache-open worker summarises each record and a key worker keys each scene value
+- outcome: the open reply carries the design §5 summaries, a per-document key worker keys each new scene value, and the first named save after an open holds the main thread at or under 200 ms at 16k
+- implements: docs/design/P5_step9_D29_bnn_cache_design.md §2b, §5 (the T-079 paragraph) · docs/contracts/V1.0.0_spec.md §6.5
+- done-when: for every record in the restore and trust tests' fixtures, malformed and tampered ones included, the summary predicate equals usableRecord (test-first)
+- done-when: the key worker's keys equal cacheInputKeys(scene) on the T-060 file, and a reply for a superseded scene value is dropped and that scene keys in process
+- done-when: with the key worker, the first save calls no cacheInputKey and parses no record on the main thread (spies); without it, tests/save-keys-once-t062.test.ts passes unchanged
+- done-when: save-check drops its warm-up geometryCacheFiles() before the timed saves (saveCheckMain.ts:103), so its first timed save is the first after the open
+- done-when: node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>, three unmodified runs on box, holds the first save after an open at or under 200 ms and exits 0 in all three, the figures recorded in the design §5
+- verify: pnpm verify && node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>
+- depends-on: T-080 · area: workers · machine: box · risk: **high**
+- note: R9 of the T-079 design §6; T-066's 200 ms bar re-runs once this merges (B-20261128-08); moves to M-bunyan-06 once the owner approves it
+- milestone: M-bunyan-03
+- requires: browser
 
 ## Discovered
 

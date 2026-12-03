@@ -4367,7 +4367,7 @@
    ""
   ]
  ],
- "next_id": 81,
+ "next_id": 82,
  "parked": [],
  "retired": [
   {
@@ -6580,6 +6580,34 @@
     "risk": "normal",
     "title": "The named save carries cache entries by name without inflating them on the main thread",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-081": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "workers",
+    "depends_on": "T-080",
+    "done_when": [
+     "for every record in the restore and trust tests' fixtures, malformed and tampered ones included, the summary predicate equals usableRecord (test-first)",
+     "the key worker's keys equal cacheInputKeys(scene) on the T-060 file, and a reply for a superseded scene value is dropped and that scene keys in process",
+     "with the key worker, the first save calls no cacheInputKey and parses no record on the main thread (spies); without it, tests/save-keys-once-t062.test.ts passes unchanged",
+     "save-check drops its warm-up geometryCacheFiles() before the timed saves (saveCheckMain.ts:103), so its first timed save is the first after the open",
+     "node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>, three unmodified runs on box, holds the first save after an open at or under 200 ms and exits 0 in all three, the figures recorded in the design §5"
+    ],
+    "implements": "docs/design/P5_step9_D29_bnn_cache_design.md §2b, §5 (the T-079 paragraph) · docs/contracts/V1.0.0_spec.md §6.5",
+    "machine": "box",
+    "milestone": "M-bunyan-03",
+    "note": "R9 of the T-079 design §6; T-066's 200 ms bar re-runs once this merges (B-20261128-08); moves to M-bunyan-06 once the owner approves it",
+    "outcome": "the open reply carries the design §5 summaries, a per-document key worker keys each new scene value, and the first named save after an open holds the main thread at or under 200 ms at 16k",
+    "requires": "browser",
+    "risk": "high",
+    "title": "The cache-open worker summarises each record and a key worker keys each scene value",
+    "verify": "pnpm verify && node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>"
    },
    "status": "ready"
   }
