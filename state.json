@@ -978,7 +978,7 @@
   },
   "B-20261128-09": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-03T11:14Z",
    "item": "T-079",
    "key": "review-t079-rows",
    "need": "builder: zayd give R9's done-when and verify the --playwright and --browser arguments, and order R8 and R9 so neither waits on T-066 while T-066's 200 ms bar waits on them",
