@@ -4367,7 +4367,7 @@
    ""
   ]
  ],
- "next_id": 80,
+ "next_id": 81,
  "parked": [],
  "retired": [
   {
@@ -6557,6 +6557,31 @@
     "verify": "pnpm verify"
    },
    "status": "done"
+  },
+  "T-080": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "workers",
+    "depends_on": "T-067",
+    "done_when": [
+     "a counting readMany spy sees no call during the first geometryCacheFiles({ byName: true }) after an open (test-first, revert-verified)",
+     "on the T-067 fixtures the zip worker's bytes from the by-name cache equal saveBnn(scene, { cache: geometryCacheFiles() }), and saveBnn given a stub throws",
+     "the T-047, T-060, T-062, T-064, T-065, T-067 and T-070 tests named in the design §5 pass unchanged"
+    ],
+    "implements": "docs/design/P5_step9_D29_bnn_cache_design.md §5 (the T-067 and T-079 paragraphs) · docs/contracts/V1.0.0_spec.md §6.5",
+    "machine": "box",
+    "milestone": "M-bunyan-03",
+    "note": "R8 of the T-079 design §6; moves to M-bunyan-06 once the owner approves it",
+    "outcome": "geometryCacheFiles({ byName: true }) returns marked stubs for carried .brep entries and records, namedSaveOptions uses it, and the zip worker reads them from the opened file as in T-067",
+    "risk": "normal",
+    "title": "The named save carries cache entries by name without inflating them on the main thread",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1

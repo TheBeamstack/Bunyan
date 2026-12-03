@@ -148,6 +148,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-077 | done | A window's model, and how one door and window schedule tells doors from windows, are ruled | spec | box | normal | — |
 | T-078 | done | The T-048 aggregate-ratio tests pass a full pnpm verify on box, not only CI | backend | box | normal | — |
 | T-079 | done | A design names how the first named save after an open keys, parses and inflates its roots off the main thread | spec | box | normal | — |
+| T-080 | ready | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
 
 ---
 
@@ -1007,6 +1008,17 @@ informational provenance.
 - verify: pnpm verify
 - depends-on: — · area: spec · machine: box · risk: normal
 - note: design-first: the doc is the deliverable, no code; T-066's carried-entry reuse (PR #149) is the starting state; the outcome's 'restore's keys seed the first save' conflicts with T-062's save-keys-once test and the app's open restores nothing (D66), so the design does not assume seeding
+- milestone: M-bunyan-03
+
+### T-080 — The named save carries cache entries by name without inflating them on the main thread
+- outcome: geometryCacheFiles({ byName: true }) returns marked stubs for carried .brep entries and records, namedSaveOptions uses it, and the zip worker reads them from the opened file as in T-067
+- implements: docs/design/P5_step9_D29_bnn_cache_design.md §5 (the T-067 and T-079 paragraphs) · docs/contracts/V1.0.0_spec.md §6.5
+- done-when: a counting readMany spy sees no call during the first geometryCacheFiles({ byName: true }) after an open (test-first, revert-verified)
+- done-when: on the T-067 fixtures the zip worker's bytes from the by-name cache equal saveBnn(scene, { cache: geometryCacheFiles() }), and saveBnn given a stub throws
+- done-when: the T-047, T-060, T-062, T-064, T-065, T-067 and T-070 tests named in the design §5 pass unchanged
+- verify: pnpm verify
+- depends-on: T-067 · area: workers · machine: box · risk: normal
+- note: R8 of the T-079 design §6; moves to M-bunyan-06 once the owner approves it
 - milestone: M-bunyan-03
 
 ## Discovered
