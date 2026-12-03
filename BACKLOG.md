@@ -92,7 +92,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-021 | done    | `pnpm verify` reaches green on the pc, confirmed there                                                             | infra    | pc      | normal   | T-020               |
 | T-024 | done    | `_baselinedAtEntry` names a position, so a cross-day §7 append goes red                                            | infra    | box     | high     | —                   |
 | T-022 | done    | `kernel-occt`'s glue decodes from growable WASM memory                                                             | kernel   | box     | high     | —                   |
-| T-023 | blocked   | The kernel boots on the pc's system Chrome, confirmed there                                                        | apps-web | pc      | normal   | T-022               |
+| T-023 | ready   | The kernel boots on the pc's system Chrome, confirmed there                                                        | apps-web | pc      | normal   | T-022               |
 | T-005 | done    | D66 §3c — force-on-measure, and whether `save` reads built                                                         | document | box     | normal   | T-018               |
 | T-026 | blocked | The identity gate fires at approve/merge, not only at claim                                                        | infra    | box     | high     | —                   |
 | T-025 | blocked | `--review` keeps an owner-gated row at `review`                                                                    | infra    | box     | high     | —                   |

@@ -998,7 +998,7 @@
   },
   "B-20261128-11": {
    "by": "stop-rule",
-   "cleared": "-",
+   "cleared": "2026-12-03T10:05Z",
    "item": "T-023",
    "key": "42b58f9543b8",
    "need": "steward: make T-023 pass state.py or drop it",
