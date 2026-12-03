@@ -148,8 +148,8 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-077 | done | A window's model, and how one door and window schedule tells doors from windows, are ruled | spec | box | normal | — |
 | T-078 | done | The T-048 aggregate-ratio tests pass a full pnpm verify on box, not only CI | backend | box | normal | — |
 | T-079 | done | A design names how the first named save after an open keys, parses and inflates its roots off the main thread | spec | box | normal | — |
-| T-080 | review | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
-| T-081 | blocked | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
+| T-080 | done | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
+| T-081 | ready | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
 
 ---
 

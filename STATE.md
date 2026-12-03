@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #152 — T-080
+next: reviewer (box): approve — T-081
 
 ## Claims
 
@@ -8,11 +8,11 @@ none
 
 ## Review
 
-- T-080 PR #152 by zayd — reviewer (box): PR #152
+none
 
 ## Awaiting approval (R93)
 
-none
+- T-081 The cache-open worker summarises each record and a key worker keys each scene value
 
 ## Waits for the owner's session
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-081 — depends on T-080 (review)
+none
 
 ## Open blockers
 
