@@ -1008,7 +1008,7 @@
   },
   "B-20261203-01": {
    "by": "zayd",
-   "cleared": "-",
+   "cleared": "2026-12-03T10:50Z",
    "item": "T-079",
    "key": "b09-not-a-ticket",
    "need": "steward: re-file B-20261128-09's need as a ticket naming PR #150 and zayd, so agent_start admits zayd to T-079",
