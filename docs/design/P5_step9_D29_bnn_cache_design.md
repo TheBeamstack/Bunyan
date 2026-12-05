@@ -315,6 +315,15 @@ caps (T-067), so only a copy the save never posted is removed; stubs keep each e
 prove it and must pass unchanged. Without a key worker (every node test) keys are computed in process as now, so
 `tests/save-keys-once-t062.test.ts` holds unchanged.
 
+**T-081** builds it: `cacherecord.ts` (a leaf the open worker imports) holds the summary and the checks it shares with
+`usableRecord`, `doc.keyGeometryCache()` posts the scene to the key worker (`apps/web/src/storage/cacheKey.ts`), and the
+named save awaits it before `namedSaveOptions` (`tests/cache-summaries-key-worker-t081.test.ts`). Measured as T-065,
+save-check now timing the first save after the open (box, 2026-12-05, three unmodified runs at `cd3086e`, Chromium
+148.0.7778.0, load 1.9–3.0): that save holds the main thread **129.5, 134.9, 183.2 ms** (before: 670.7 ms, one run),
+later saves 87.4–138.7 ms, exit 0, 0, 0. First-save split: `keyGeometryCache()` 328–373 ms end to end, the main thread
+free while the worker keys; `geometryCacheFiles()` 30.6–80.6 ms, assemble 35.2–36.5 ms, `serializeRecords` 10.1–10.9 ms,
+pack 5.7–5.9 ms, post 25.5–26.4 ms.
+
 ---
 
 ## 6. Decomposition — rows a steward can file
