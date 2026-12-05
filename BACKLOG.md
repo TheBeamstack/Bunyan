@@ -151,6 +151,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-080 | done | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
 | T-081 | done | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
 | T-082 | ready | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
+| T-083 | blocked | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
 
 ---
 
@@ -1046,6 +1047,18 @@ informational provenance.
 - done-when: no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse and tools/browser-check/plan-view.mjs are byte-unchanged
 - verify: pnpm verify
 - depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-05
+- from: D-20261126-04
+
+### T-083 — apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit
+- outcome: a SchedulePanel (apps/web/src/ui/SchedulePanel.tsx) renders each stored schedule's ScheduleResult as one table titled by the schedule's name: column headings with units, one row per ScheduleRow carrying data-element-id, an absent cell blank and never 0, and the row count; App.tsx evaluates every scene.schedules entry through doc.evaluateSchedule under docLock on each version bump as it does the plan, and ?fixture=door-window-house boots seedDoorWindowHouse
+- implements: docs/design/P5_step6B_schedules_design.md §11.3 (two ifcClass-filtered tables), §3 (a schedule is a projection: nothing stored) · packages/document/src/schedule.ts ScheduleCell.unknown (absent is not zero) · docs/contracts/V1.0.0_spec.md §5 (D58) · apps/web/src/App.tsx:596-616 (the plan panel's live re-projection pattern)
+- done-when: test-first: a vitest test of the pure result-to-table mapping (apps/web/src/view/, the planPaths.ts pattern) shows every rendered cell equals its ScheduleCell value and unit, an absent value renders empty, and the displayed count equals result.rows.length
+- done-when: revert-verified: rendering an absent value as 0 in the mapping turns the test red
+- done-when: App.tsx evaluates every stored schedule under docLock in an effect keyed on version, an evaluation error is shown in the panel and not thrown, ?fixture=door-window-house boots seedDoorWindowHouse, and ?fixture=plan-house boots exactly as at main
+- done-when: no [frozen_surface] watched file changes; tables are titled by schedule name, never by the opening type's label (a window still inherits label 'Door', packages/types/src/opening.ts:33)
+- verify: pnpm verify
+- depends-on: T-082 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-05
 - from: D-20261126-04
 

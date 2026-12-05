@@ -4377,7 +4377,7 @@
    ""
   ]
  ],
- "next_id": 83,
+ "next_id": 84,
  "parked": [],
  "retired": [
   {
@@ -6643,6 +6643,32 @@
     "outcome": "apps/web/src/scaffold/seed.ts gains seedDoorWindowHouse: four core.walls round a 10 x 8 m house, two core.opening doors (marks D1, D2) and four core.opening windows (W1-W4, each created then set ifcClass IfcWindow by core.setClassification), and two schedules stored by core.createSchedule, 'Door schedule' filter {ifcClass:'IfcDoor'} and 'Window schedule' filter {ifcClass:'IfcWindow'}, columns field:mark, param:width, param:height, count; a real-OCCT test shows evaluateSchedule counts 2 and 4 off the live model and recounts after edits with no re-authoring",
     "risk": "normal",
     "title": "A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-083": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-082",
+    "done_when": [
+     "test-first: a vitest test of the pure result-to-table mapping (apps/web/src/view/, the planPaths.ts pattern) shows every rendered cell equals its ScheduleCell value and unit, an absent value renders empty, and the displayed count equals result.rows.length",
+     "revert-verified: rendering an absent value as 0 in the mapping turns the test red",
+     "App.tsx evaluates every stored schedule under docLock in an effect keyed on version, an evaluation error is shown in the panel and not thrown, ?fixture=door-window-house boots seedDoorWindowHouse, and ?fixture=plan-house boots exactly as at main",
+     "no [frozen_surface] watched file changes; tables are titled by schedule name, never by the opening type's label (a window still inherits label 'Door', packages/types/src/opening.ts:33)"
+    ],
+    "from": "D-20261126-04",
+    "implements": "docs/design/P5_step6B_schedules_design.md §11.3 (two ifcClass-filtered tables), §3 (a schedule is a projection: nothing stored) · packages/document/src/schedule.ts ScheduleCell.unknown (absent is not zero) · docs/contracts/V1.0.0_spec.md §5 (D58) · apps/web/src/App.tsx:596-616 (the plan panel's live re-projection pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-05",
+    "outcome": "a SchedulePanel (apps/web/src/ui/SchedulePanel.tsx) renders each stored schedule's ScheduleResult as one table titled by the schedule's name: column headings with units, one row per ScheduleRow carrying data-element-id, an absent cell blank and never 0, and the row count; App.tsx evaluates every scene.schedules entry through doc.evaluateSchedule under docLock on each version bump as it does the plan, and ?fixture=door-window-house boots seedDoorWindowHouse",
+    "risk": "normal",
+    "title": "apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit",
     "verify": "pnpm verify"
    },
    "status": "ready"
