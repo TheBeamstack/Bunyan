@@ -1035,6 +1035,16 @@
    "opened": "2026-12-05T13:22Z",
    "scope": "item",
    "title": "B-20261128-08's ticket cannot be performed: T-066 is parked with no holder, so agent_finish --continue refuses the sync of PR #149"
+  },
+  "B-20261205-02": {
+   "by": "stop-rule",
+   "cleared": "-",
+   "item": "T-084",
+   "key": "48a40a8fb7ad",
+   "need": "steward: make T-084 pass agent_start.py or drop it",
+   "opened": "2026-12-05T15:12Z",
+   "scope": "item",
+   "title": "stop rule: T-084, refused twice by agent_start.py: zayd cannot claim T-084: awaits the reviewer's approve (R93)."
   }
  },
  "decisions": {
@@ -6685,7 +6695,9 @@
   },
   "T-084": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20261205-02"
+   ],
    "branch": "",
    "holder": "",
    "pr": 0,
