@@ -152,7 +152,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-081 | done | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
 | T-082 | done | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
 | T-083 | done | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
-| T-084 | claimed | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
+| T-084 | review | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
 
 ---
 

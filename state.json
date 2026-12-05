@@ -6700,7 +6700,7 @@
    ],
    "branch": "task/T-084-a-small-practice-s-house-gets-its-door-a",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 156,
    "spec": {
     "area": "frontend",
     "depends_on": "T-083",
@@ -6720,7 +6720,7 @@
     "title": "A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes",
     "verify": "pnpm verify && node tools/browser-check/door-window-schedule.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
