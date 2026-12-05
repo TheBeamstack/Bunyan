@@ -1038,7 +1038,7 @@
   },
   "B-20261205-02": {
    "by": "stop-rule",
-   "cleared": "-",
+   "cleared": "2026-12-05T15:14Z",
    "item": "T-084",
    "key": "48a40a8fb7ad",
    "need": "steward: make T-084 pass agent_start.py or drop it",
