@@ -24,7 +24,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 
 import { bootstrap } from './bootstrap';
 import type { BunyanApp, InitialDocument } from './bootstrap';
-import { seedDemoScene, seedPlanHouse } from './scaffold/seed';
+import { seedDemoScene, seedDoorWindowHouse, seedPlanHouse } from './scaffold/seed';
 import {
   createStore,
   docName,
@@ -61,6 +61,7 @@ import { Ribbon } from './ui/Ribbon';
 import { PropertyPanel } from './ui/PropertyPanel';
 import { LicensesScreen } from './ui/LicensesScreen';
 import { PlanPanel } from './ui/PlanPanel';
+import { SchedulePanel, type ScheduleEntry } from './ui/SchedulePanel';
 import { formatError, isSuperseded } from './edit/runner';
 import { createDocLock } from './edit/docLock';
 import { buildKeepLive } from './view/keepLive';
@@ -218,12 +219,15 @@ export function App() {
 
         let selectId: ElementId | null;
         if (initial === undefined) {
-          // `?fixture=plan-house` seeds the plan-view fixture (T-075, `tools/browser-check/plan-view.mjs`).
+          // `?fixture=plan-house` seeds the plan-view fixture (T-075, `tools/browser-check/plan-view.mjs`);
+          // `?fixture=door-window-house` the door and window schedule house (T-082/T-083).
           const fixture = new URLSearchParams(window.location.search).get('fixture');
           selectId =
             fixture === 'plan-house'
               ? await seedPlanHouse(bunyan.doc)
-              : await seedDemoScene(bunyan.doc);
+              : fixture === 'door-window-house'
+                ? (await seedDoorWindowHouse(bunyan.doc)).walls[0]!
+                : await seedDemoScene(bunyan.doc);
         } else {
           // An opened file: select its first element so the panel has something to show.
           selectId = Object.keys(bunyan.doc.scene.elements)[0] ?? null;
@@ -617,6 +621,47 @@ export function App() {
     };
   }, [app, planView, version, docLock]);
 
+  const [schedules, setSchedules] = useState<readonly ScheduleEntry[]>([]);
+
+  /**
+   * Every stored schedule, re-evaluated on every committed edit as the plan is (design §3: a schedule is
+   * a projection, so nothing is stored). Under the doc lock: `evaluateSchedule` FORCEs the build. One
+   * schedule's error is shown in its own table and costs no other.
+   */
+  useEffect(() => {
+    if (app === null) {
+      setSchedules([]);
+      return;
+    }
+    let live = true;
+    const definitions = Object.values(app.doc.scene.schedules ?? {});
+    void Promise.all(
+      definitions.map((definition) =>
+        docLock
+          .run(() => app.doc.evaluateSchedule(definition))
+          .then(
+            (result): ScheduleEntry => ({
+              id: definition.id,
+              name: definition.name,
+              result,
+              error: null,
+            }),
+            (error: unknown): ScheduleEntry => ({
+              id: definition.id,
+              name: definition.name,
+              result: null,
+              error: formatError(error),
+            }),
+          ),
+      ),
+    ).then((entries) => {
+      if (live) setSchedules(entries);
+    });
+    return () => {
+      live = false;
+    };
+  }, [app, version, docLock]);
+
   // Quantities for the selected element — measured from the B-Rep (async), refreshed on every edit.
   useEffect(() => {
     if (app === null || selected === null) {
@@ -901,6 +946,7 @@ export function App() {
           {app !== null && (
             <PlanPanel name={planView?.name ?? null} result={plan.result} error={plan.error} />
           )}
+          {app !== null && <SchedulePanel schedules={schedules} />}
           <ProblemsPanel
             unbuildable={problems.unbuildable}
             broken={problems.broken}
