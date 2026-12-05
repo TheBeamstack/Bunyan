@@ -14,11 +14,14 @@ import {
   CACHE_SCHEME,
   CORE_COMMANDS,
   DocumentContext,
+  cacheInputKey,
+  cacheKeyTables,
   createRegistries,
   signGeometryCache,
 } from '@bunyan/document';
 import type {
   CacheEnvelope,
+  Element,
   GeometryCacheFiles,
   ParamValue,
   Registries,
@@ -188,4 +191,53 @@ export async function buildD29CacheFixture(): Promise<{
   while ((await built.exportCacheIdle(8)) > 0);
   const unsigned = built.geometryCacheFiles()!;
   return { scene, cache: signGeometryCache(unsigned), unsigned };
+}
+
+/**
+ * The T-060 file's scene and unsigned cache: the fixture replicated to 16,000 solids, each copy 100 m east of
+ * the last so no wall joins a wall of another copy, every record keyed against the replicated scene.
+ */
+export function replicateD29Fixture(
+  scene: Scene,
+  unsigned: UnsignedGeometryCache,
+): { scene: Scene; cache: UnsignedGeometryCache } {
+  const ids = Object.keys(scene.elements);
+  const copyOf = (text: string, copy: number): string =>
+    ids.reduce((t, id) => t.replaceAll(id, `x${String(copy)}-${id}`), text);
+  const shift = (e: Element, dx: number): Element => {
+    const params = { ...e.params } as Record<string, unknown>;
+    for (const name of ['start', 'end', 'origin']) {
+      const p = params[name];
+      if (Array.isArray(p)) params[name] = [(p[0] as number) + dx, ...p.slice(1)];
+    }
+    const placement = e.placement?.map((step) =>
+      step.kind === 'translate' ? { ...step, by: [step.by[0] + dx, step.by[1], step.by[2]] } : step,
+    );
+    return { ...e, params, ...(placement === undefined ? {} : { placement }) } as Element;
+  };
+  const solids = Object.keys(unsigned.files).length;
+  const copies = Math.ceil(16_000 / solids);
+  const elements: Record<string, Element> = {};
+  const records: Record<string, unknown> = {};
+  const files: Record<string, Uint8Array> = {};
+  for (let copy = 0; copy < copies; copy++) {
+    for (const e of Object.values(scene.elements)) {
+      const row = shift(JSON.parse(copyOf(JSON.stringify(e), copy)) as Element, copy * 100_000);
+      elements[row.id] = row;
+    }
+    for (const [root, record] of Object.entries(unsigned.records)) {
+      const id = `x${String(copy)}-${root}`;
+      records[id] = JSON.parse(copyOf(JSON.stringify(record), copy));
+      for (const [name, bytes] of Object.entries(unsigned.files)) {
+        if (name.startsWith(`${root}/`)) files[`${id}/${name.slice(root.length + 1)}`] = bytes;
+      }
+    }
+  }
+  expect(Object.keys(scene.constraints), 'no constraint rows to replicate').toEqual([]);
+  const big: Scene = { ...scene, elements };
+  const tables = cacheKeyTables(big);
+  for (const [root, record] of Object.entries(records)) {
+    records[root] = { ...(record as object), key: cacheInputKey(big, root, tables) };
+  }
+  return { scene: big, cache: { ...unsigned, records, files } };
 }

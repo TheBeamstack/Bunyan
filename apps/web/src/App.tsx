@@ -330,6 +330,7 @@ export function App() {
       if (trimmed === '') return;
       try {
         if (zipperRef.current?.failed !== false) zipperRef.current = spawnBnnZipper();
+        await app.doc.keyGeometryCache();
         const key = await saveDocument(
           storage.store,
           trimmed,

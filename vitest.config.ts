@@ -22,6 +22,9 @@ export default defineConfig({
       '@bunyan/document/cacheindexfile': fileURLToPath(
         new URL('./packages/document/src/cacheindexfile.ts', import.meta.url),
       ),
+      '@bunyan/document/cachekey': fileURLToPath(
+        new URL('./packages/document/src/cachekey.ts', import.meta.url),
+      ),
       '@bunyan/document/cachesign': fileURLToPath(
         new URL('./packages/document/src/cachesign.ts', import.meta.url),
       ),
