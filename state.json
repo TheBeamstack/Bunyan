@@ -6655,7 +6655,7 @@
     "title": "A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-083": {
    "approved": "",

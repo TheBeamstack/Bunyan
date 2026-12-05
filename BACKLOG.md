@@ -150,8 +150,8 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-079 | done | A design names how the first named save after an open keys, parses and inflates its roots off the main thread | spec | box | normal | — |
 | T-080 | done | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
 | T-081 | done | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
-| T-082 | review | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
-| T-083 | blocked | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
+| T-082 | done | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
+| T-083 | ready | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
 | T-084 | blocked | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
 
 ---
