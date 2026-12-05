@@ -152,6 +152,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-081 | done | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
 | T-082 | ready | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
 | T-083 | blocked | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
+| T-084 | blocked | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
 
 ---
 
@@ -1061,6 +1062,19 @@ informational provenance.
 - depends-on: T-082 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-05
 - from: D-20261126-04
+
+### T-084 — A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes
+- outcome: a new tools/browser-check/door-window-schedule.mjs boots apps/web with ?fixture=door-window-house in desktop Chrome and proves the two schedule tables count the fixture's doors and windows and redraw after agent edits, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-05 goal · docs/design/P5_step6B_schedules_design.md §11.3 · docs/contracts/V1.0.0_spec.md §5 (D58) · tools/browser-check/plan-view.mjs (the T-075 check pattern)
+- done-when: node tools/browser-check/door-window-schedule.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the door table's rows are D1, D2 and the window table's W1-W4 (by data-element-id against the fixture's ids)
+- done-when: through window.bunyan.execute it adds a window (core.createElement then core.setClassification IfcWindow) and the window table shows 5 rows, then reclassifies D2 to IfcWindow and the tables show 1 and 6, with no page reload and no schedule re-authored
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/door-window-schedule.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-083 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-05
+- from: D-20261126-04
+- requires: browser
 
 ## Discovered
 
