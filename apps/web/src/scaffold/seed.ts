@@ -43,6 +43,28 @@ export const DEFAULT_OPENING_HEIGHT_MM = 2100;
 
 /** Seed a few materials, a composite wall style, and two walls meeting at a corner. Returns the first. */
 export async function seedDemoScene(doc: DocumentContext): Promise<ElementId> {
+  await seedWallStyle(doc);
+
+  const first = await doc.execute('core.createElement', {
+    typeId: WALL_TYPE_ID,
+    styleId: DEMO_STYLE_ID,
+    name: 'Wall 1',
+    params: { start: [0, 0], end: [4000, 0], height: DEFAULT_WALL_HEIGHT_MM },
+  });
+
+  // The corner partner. Its start IS wall 1's end — the coincident endpoint the snap index must find.
+  await doc.execute('core.createElement', {
+    typeId: WALL_TYPE_ID,
+    styleId: DEMO_STYLE_ID,
+    name: 'Wall 2',
+    params: { start: [4000, 0], end: [4000, 3000], height: DEFAULT_WALL_HEIGHT_MM },
+  });
+
+  return first.changes[0]!.id;
+}
+
+/** The demo's three materials and its layered wall style, `DEMO_STYLE_ID`. */
+async function seedWallStyle(doc: DocumentContext): Promise<void> {
   await doc.execute('core.createMaterial', {
     id: 'blockwork',
     name: 'Blockwork',
@@ -72,23 +94,94 @@ export async function seedDemoScene(doc: DocumentContext): Promise<ElementId> {
       { name: 'finish', materialId: 'plaster-15', thickness: 15, discipline: 'architectural' },
     ],
   });
+}
 
-  const first = await doc.execute('core.createElement', {
-    typeId: WALL_TYPE_ID,
-    styleId: DEMO_STYLE_ID,
-    name: 'Wall 1',
-    params: { start: [0, 0], end: [4000, 0], height: DEFAULT_WALL_HEIGHT_MM },
-  });
+/** What `seedDoorWindowHouse` authored, by id. */
+export interface DoorWindowHouse {
+  readonly walls: readonly ElementId[];
+  readonly doors: readonly ElementId[];
+  readonly windows: readonly ElementId[];
+  readonly doorScheduleId: string;
+  readonly windowScheduleId: string;
+}
 
-  // The corner partner. Its start IS wall 1's end — the coincident endpoint the snap index must find.
-  await doc.execute('core.createElement', {
-    typeId: WALL_TYPE_ID,
-    styleId: DEMO_STYLE_ID,
-    name: 'Wall 2',
-    params: { start: [4000, 0], end: [4000, 3000], height: DEFAULT_WALL_HEIGHT_MM },
-  });
+/**
+ * A 10 x 8 m house with two doors (D1, D2), four windows (W1-W4) and a door and a window schedule
+ * (T-082). A window is a `core.opening` reclassified `IfcWindow`, each table filtered by `ifcClass`
+ * (`P5_step6B_schedules_design.md` §11.2 option (a), §11.3 `two-tables`).
+ */
+export async function seedDoorWindowHouse(doc: DocumentContext): Promise<DoorWindowHouse> {
+  await seedWallStyle(doc);
 
-  return first.changes[0]!.id;
+  const corners: readonly (readonly [number, number])[] = [
+    [0, 0],
+    [10000, 0],
+    [10000, 8000],
+    [0, 8000],
+  ];
+  const walls: ElementId[] = [];
+  for (const [i, start] of corners.entries()) {
+    const edit = await doc.execute('core.createElement', {
+      typeId: WALL_TYPE_ID,
+      styleId: DEMO_STYLE_ID,
+      name: `Wall ${i + 1}`,
+      params: { start, end: corners[(i + 1) % 4]!, height: DEFAULT_WALL_HEIGHT_MM },
+    });
+    walls.push(edit.changes[0]!.id);
+  }
+
+  const place = async (wall: number, mark: string, params: Record<string, number>) => {
+    const hostId = walls[wall]!;
+    const hostRef = doc.partsOf(hostId)![0]!.refs.find((r) => r.includes('/face/lateral.1#'))!;
+    const edit = await doc.execute('core.createElement', {
+      typeId: OPENING_TYPE_ID,
+      name: mark,
+      mark,
+      hostId,
+      hostRef,
+      params,
+    });
+    return edit.changes[0]!.id;
+  };
+  const door = { width: DEFAULT_OPENING_WIDTH_MM, height: DEFAULT_OPENING_HEIGHT_MM };
+  const glazed = { width: 1200, height: 1200, offsetV: 300 };
+
+  const doors = [
+    await place(0, 'D1', { ...door, offsetU: 5000 }),
+    await place(2, 'D2', { ...door, offsetU: 5000 }),
+  ];
+  const windows: ElementId[] = [];
+  for (const [i, [wall, offsetU]] of (
+    [
+      [0, 2000],
+      [1, 4000],
+      [2, 2000],
+      [3, 4000],
+    ] as const
+  ).entries()) {
+    const id = await place(wall, `W${i + 1}`, { ...glazed, offsetU });
+    // `core.opening` is born `IfcDoor`; this is the only command that makes it a window (§11.1).
+    await doc.execute('core.setClassification', { elementId: id, ifcClass: 'IfcWindow' });
+    windows.push(id);
+  }
+
+  const columns = [
+    { source: 'field', key: 'mark' },
+    { source: 'param', key: 'width' },
+    { source: 'param', key: 'height' },
+    { source: 'count' },
+  ];
+  const schedule = async (name: string, ifcClass: string) =>
+    (await doc.execute('core.createSchedule', { name, filter: { ifcClass }, columns })).changes[0]!
+      .id;
+
+  return {
+    walls,
+    doors,
+    windows,
+    doorScheduleId: await schedule('Door schedule', 'IfcDoor'),
+    windowScheduleId: await schedule('Window schedule', 'IfcWindow'),
+  };
 }
 
 /**
