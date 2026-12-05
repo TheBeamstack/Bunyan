@@ -150,6 +150,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-079 | done | A design names how the first named save after an open keys, parses and inflates its roots off the main thread | spec | box | normal | — |
 | T-080 | done | The named save carries cache entries by name without inflating them on the main thread | workers | box | normal | T-067 |
 | T-081 | done | The cache-open worker summarises each record and a key worker keys each scene value | workers | box | **high** | T-080 |
+| T-082 | ready | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
 
 ---
 
@@ -1035,6 +1036,18 @@ informational provenance.
 - note: R9 of the T-079 design §6; T-066's 200 ms bar re-runs once this merges (B-20261128-08); moves to M-bunyan-06 once the owner approves it
 - milestone: M-bunyan-03
 - requires: browser
+
+### T-082 — A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes
+- outcome: apps/web/src/scaffold/seed.ts gains seedDoorWindowHouse: four core.walls round a 10 x 8 m house, two core.opening doors (marks D1, D2) and four core.opening windows (W1-W4, each created then set ifcClass IfcWindow by core.setClassification), and two schedules stored by core.createSchedule, 'Door schedule' filter {ifcClass:'IfcDoor'} and 'Window schedule' filter {ifcClass:'IfcWindow'}, columns field:mark, param:width, param:height, count; a real-OCCT test shows evaluateSchedule counts 2 and 4 off the live model and recounts after edits with no re-authoring
+- implements: docs/design/P5_step6B_schedules_design.md §11.2 option (a) and §11.3 ruling (D-20261126-04 two-tables), §4.2 (DocumentContext.evaluateSchedule), §4.3 (column keys) · docs/contracts/V1.0.0_spec.md §5 (D58) · docs/decisions.md D58 · packages/document/src/documentation.ts:163-199 (ScheduleFilter, ScheduleColumn; read only)
+- done-when: test-first, red at main: a real-OCCT test seeds seedDoorWindowHouse and asserts doc.evaluateSchedule on each stored schedule returns exactly the two door ids and the four window ids, the two sets disjoint, every opening state valid, and each row's count cell equal to its table's row count
+- done-when: the same test adds a window (core.createElement then core.setClassification IfcWindow) and the tables show 2 doors and 5 windows; reclassifies D2 to IfcWindow and gets 1 and 6; deletes a window and gets 1 and 5; scene.schedules is deep-equal before and after every edit
+- done-when: revert-verified: removing the core.setClassification call from the seed turns the window-count assertion red (6 doors, 0 windows)
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse and tools/browser-check/plan-view.mjs are byte-unchanged
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-05
+- from: D-20261126-04
 
 ## Discovered
 
