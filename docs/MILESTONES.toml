@@ -151,3 +151,13 @@ covers = ["T-064", "T-065", "T-066", "T-079"]
 due = "2026-12-20"
 size = 6
 approved = ""
+
+[[milestone]]
+id = "M-bunyan-07"
+portfolio = "beamstack"
+goal = "a small practice's house gets its floor slabs in desktop Chrome: a layered Slab/Floor on any outline, built as material parts that openings cut through, shown in the live plan and elevation cuts"
+done_when = []
+covers = []
+due = "2027-01-10"
+size = 4
+approved = ""
