@@ -6635,8 +6635,8 @@
   "T-082": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-082-a-small-house-s-doors-and-windows-are-co",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -6655,7 +6655,7 @@
     "title": "A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-083": {
    "approved": "",
