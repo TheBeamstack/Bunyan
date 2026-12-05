@@ -2,21 +2,22 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * The cache-open worker's whole job (T-063, design `P5_step9_D29_bnn_cache_design.md` §2e, §3, §4): from the
- * posted `.bnn` bytes, check the caps for `index.json`, inflate it, open it (envelope and MAC), and return
- * its records as one buffer of per-root JSON, so the main thread runs no inflate, no whole-index parse and
- * no object-graph clone.
+ * The cache-open worker's whole job (T-063, T-081, design `P5_step9_D29_bnn_cache_design.md` §2e, §3, §4, §5):
+ * from the posted `.bnn` bytes, check the caps for `index.json`, inflate it, open it (envelope and MAC), and
+ * return its records as one buffer of per-root JSON followed by each root's summary, so the main thread runs
+ * no inflate, no whole-index parse, no object-graph clone, and no record parse to decide a carry.
  *
- * ⚠ A leaf: it imports `fflate`, `bnncaps.ts` and `cachesign.ts`, none of which imports scene, joins or
- * document code.
+ * ⚠ A leaf: it imports `fflate`, `bnncaps.ts`, `cacherecord.ts` and `cachesign.ts`, none of which imports
+ * scene, joins or document code.
  */
 
 import { unzipSync } from 'fflate';
 import { checkCaps } from './bnncaps.js';
+import { summarizeRecord } from './cacherecord.js';
 import {
   CACHE_INDEX_ENTRY,
   openSignedCacheIndex,
-  serializeCacheRecords,
+  recordJsonChunks,
   type CacheIndexOpenRequest,
   type OpenedCacheRecords,
 } from './cachesign.js';
@@ -35,5 +36,22 @@ export function openCacheIndexFile(request: CacheIndexOpenRequest): OpenedCacheR
   }
   if (bytes === undefined) return undefined;
   const opened = openSignedCacheIndex(bytes, request.current, request.secret);
-  return opened === undefined ? undefined : serializeCacheRecords(opened);
+  if (opened === undefined) return undefined;
+  const { roots, chunks } = recordJsonChunks(opened.records);
+  const summaries = new TextEncoder().encode(
+    JSON.stringify(roots.map((root) => summarizeRecord(root, opened.records[root]))),
+  );
+  const offsets = [0];
+  for (const chunk of chunks) offsets.push(offsets[offsets.length - 1]! + chunk.length);
+  const end = offsets[offsets.length - 1]!;
+  const buffer = new Uint8Array(end + summaries.length);
+  for (const [i, chunk] of chunks.entries()) buffer.set(chunk, offsets[i]);
+  buffer.set(summaries, end);
+  return {
+    envelope: opened.envelope,
+    roots,
+    offsets,
+    json: buffer.subarray(0, end),
+    summaries: buffer.subarray(end),
+  };
 }

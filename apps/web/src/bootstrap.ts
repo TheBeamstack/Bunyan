@@ -42,7 +42,7 @@ import {
 } from '@bunyan/types';
 
 import { documentOptions } from './documentOptions';
-import { openCacheIndexInWorker } from './storage/documentStorage';
+import { openCacheIndexInWorker, spawnCacheKeyer } from './storage/documentStorage';
 import { SCAFFOLD_TYPES } from './scaffold/types';
 import { createRenderGateway } from './render/RenderGateway';
 import type { RenderGateway } from './render/RenderGateway';
@@ -129,6 +129,8 @@ export async function bootstrap(
   // Legacy, for saved documents only — see SHIPPED_TYPES above.
   for (const type of SCAFFOLD_TYPES) registries.types.register(type);
 
+  // The named save keys each scene value here, off the main thread (T-081); only a cache-writing doc needs it.
+  const keyWorker = installSecret === undefined ? undefined : spawnCacheKeyer();
   const doc = new DocumentContext(
     documentOptions(
       registries,
@@ -137,6 +139,7 @@ export async function bootstrap(
       initial,
       installSecret,
       openCacheIndexInWorker,
+      keyWorker?.keyer,
     ),
   );
   // The cache index is parsed and MAC-checked on a worker, before anything builds (T-061).
@@ -167,6 +170,7 @@ export async function bootstrap(
     dispose(): void {
       client.dispose();
       worker.terminate();
+      keyWorker?.terminate();
     },
   };
 }

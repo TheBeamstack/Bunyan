@@ -177,9 +177,13 @@ export interface SerializedCacheRecords {
   readonly json: Uint8Array;
 }
 
-/** An opened index, its records still serialized (T-063). */
+/**
+ * An opened index, its records still serialized (T-063). `summaries` (T-081): UTF-8 JSON, one
+ * `RecordSummary` (`cacherecord.ts`) per root in `roots` order, the rest of `json`'s one buffer.
+ */
 export interface OpenedCacheRecords extends SerializedCacheRecords {
   readonly envelope: SignedCacheEnvelope;
+  readonly summaries?: Uint8Array;
 }
 
 /** `CacheSigning` as the named save posts it to the zip worker (T-064): the records as one buffer. */
@@ -298,11 +302,6 @@ export function deserializeRecords(
 export type CacheIndexOpener = (
   request: CacheIndexOpenRequest,
 ) => Promise<OpenedCacheRecords | undefined>;
-
-/** An opened index's records, one JSON slice per root in one buffer (`OpenedCacheRecords`). */
-export function serializeCacheRecords(opened: OpenedCacheIndex): OpenedCacheRecords {
-  return { envelope: opened.envelope, ...serializeRecords(opened.records) };
-}
 
 /**
  * Parse `index.json` and check it (§2a, §2e): `undefined` for unparseable bytes, an envelope differing from

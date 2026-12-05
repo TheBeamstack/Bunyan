@@ -21,6 +21,8 @@ import type {
   SignedCacheEnvelope,
 } from './cachesign.js';
 import { cacheInputKey } from './cachekey.js';
+import { isRecord, isRecordSummary, wellFormedNode } from './cacherecord.js';
+import type { RecordSummary } from './cacherecord.js';
 import { keepCarried, keepRecordJson, openSignedCacheIndex } from './cachesign.js';
 import type { GeometryGateway } from './geometry.js';
 import type { Scene } from './scene.js';
@@ -90,6 +92,11 @@ export function openCacheIndex(source: GeometryCacheSource): GeometryCacheIndex 
 export interface CacheRecordLookup {
   /** `root`'s record, or `undefined` when the index has none (or its slice does not parse). */
   record(root: ElementId): unknown;
+  /**
+   * `root`'s summary from the cache-open worker (T-081), parsed once at open; `null` when the index has no
+   * record for it. Absent when the opener sent none: a save then parses the record.
+   */
+  readonly summary?: (root: ElementId) => RecordSummary | null;
 }
 
 /**
@@ -116,7 +123,11 @@ export function recordLookupOf(index: GeometryCacheIndex, file?: Uint8Array): Ca
 export function lazyRecordLookup(opened: OpenedCacheRecords, file: Uint8Array): CacheRecordLookup {
   const at = new Map(opened.roots.map((root, i) => [root, i]));
   const decoder = new TextDecoder();
+  const summaries = summariesOf(opened, decoder);
   return {
+    ...(summaries === undefined
+      ? {}
+      : { summary: (root: ElementId) => summaries[at.get(root) ?? -1] ?? null }),
     record: (root) => {
       const i = at.get(root);
       if (i === undefined) return undefined;
@@ -134,6 +145,24 @@ export function lazyRecordLookup(opened: OpenedCacheRecords, file: Uint8Array): 
       }
     },
   };
+}
+
+/** The reply's summaries, one per root in `roots` order, or `undefined` when absent or malformed. */
+function summariesOf(
+  opened: OpenedCacheRecords,
+  decoder: TextDecoder,
+): readonly RecordSummary[] | undefined {
+  if (!(opened.summaries instanceof Uint8Array)) return undefined;
+  try {
+    const parsed: unknown = JSON.parse(decoder.decode(opened.summaries));
+    return Array.isArray(parsed) &&
+      parsed.length === opened.roots.length &&
+      parsed.every(isRecordSummary)
+      ? parsed
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -339,42 +368,4 @@ function wellFormed(record: Record<string, unknown>, root: ElementId, hosted: st
   return voids.every(
     (v, i) => isRecord(v) && v['elementId'] === hosted[i] && wellFormedNode(v, root, false),
   );
-}
-
-function wellFormedNode(node: Record<string, unknown>, root: ElementId, child: boolean): boolean {
-  if (typeof node['elementId'] !== 'string') return false;
-  if (child !== (node['element'] !== undefined)) return false;
-  if (child && !node['elementId'].startsWith(`${root}:`)) return false;
-  const parts = node['parts'];
-  if (!Array.isArray(parts) || !parts.every(wellFormedPart)) return false;
-  const children = node['children'];
-  if (children === undefined) return true;
-  return (
-    Array.isArray(children) &&
-    children.every((c) => isRecord(c) && isRecord(c['element']) && wellFormedNode(c, root, true))
-  );
-}
-
-function wellFormedPart(part: unknown): boolean {
-  if (!isRecord(part) || !isRecord(part['brep'])) return false;
-  const brep = part['brep'];
-  const refs = part['refs'];
-  const exposed = part['exposedRefs'];
-  return (
-    ['name', 'materialId', 'discipline', 'nodeId'].every((f) => typeof part[f] === 'string') &&
-    isStrings(refs) &&
-    (exposed === undefined || (isStrings(exposed) && exposed.every((r) => refs.includes(r)))) &&
-    typeof brep['k'] === 'string' &&
-    /^[A-Za-z0-9_-]+$/.test(brep['k']) &&
-    isStrings(brep['refs']) &&
-    typeof brep['fingerprint'] === 'string'
-  );
-}
-
-function isStrings(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((v) => typeof v === 'string');
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

@@ -5,11 +5,13 @@
  * The boot path's `DocumentOptions`, factored out of `bootstrap.ts` so it runs under node with no Worker
  * (T-057). D29: with an install secret, the doc signs what it writes under this build's envelope and
  * restores a loaded file's `geometry-cache/` only if this install signed it (design §2e, §4); `openIndex`
- * is where that index is parsed and verified (`bootstrap` passes the cache-open worker, T-061).
+ * is where that index is parsed and verified (`bootstrap` passes the cache-open worker, T-061); `keyer` is
+ * the document's key worker (T-081).
  */
 
 import type {
   CacheIndexOpener,
+  CacheKeyer,
   DocumentOptions,
   GeometryGateway,
   Registries,
@@ -25,6 +27,7 @@ export function documentOptions(
   initial?: InitialDocument,
   installSecret?: Uint8Array,
   openIndex?: CacheIndexOpener,
+  keyer?: CacheKeyer,
 ): DocumentOptions {
   const loaded =
     initial === undefined
@@ -38,6 +41,7 @@ export function documentOptions(
     ...loaded,
     geometryCacheEnvelope: current,
     geometryCacheSecret: installSecret,
+    ...(keyer === undefined ? {} : { geometryCacheKeyer: keyer }),
     ...(initial?.cache === undefined
       ? {}
       : { geometryCache: { files: initial.cache, current, installSecret, openIndex } }),

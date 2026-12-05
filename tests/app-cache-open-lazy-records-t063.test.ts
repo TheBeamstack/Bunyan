@@ -156,12 +156,14 @@ describe('T-063 — the worker side is leaf code', () => {
       ),
     ].map((m) => m[1]!);
 
-  it('the cap check imports only fflate; the open imports only it, cachesign and fflate', () => {
+  it('the cap check imports only fflate; the open imports only it, cacherecord, cachesign and fflate', () => {
     expect(imports('packages/document/src/bnncaps.ts')).toEqual(['fflate']);
     expect(imports('packages/document/src/cachesign.ts')).toEqual([]);
+    expect(imports('packages/document/src/cacherecord.ts')).toEqual([]);
     expect(imports('packages/document/src/cacheindexfile.ts')).toEqual([
       'fflate',
       './bnncaps.js',
+      './cacherecord.js',
       './cachesign.js',
     ]);
     expect(imports('apps/web/src/storage/cacheOpen.ts')).toEqual([
@@ -285,7 +287,11 @@ describe('T-063 — the caller inflates and parses no index; the worker transfer
       0,
     );
     const index = received!.index!;
-    expect(index.json.buffer.byteLength, 'the only view of its buffer').toBe(index.json.byteLength);
+    // T-081: the summaries are the rest of the one buffer.
+    expect(index.summaries!.buffer).toBe(index.json.buffer);
+    expect(index.json.buffer.byteLength, 'records and summaries only').toBe(
+      index.json.byteLength + index.summaries!.byteLength,
+    );
     expect(index.json.byteLength).toBeGreaterThan(0);
     expect(index.json.byteLength).toBeLessThan(indexBytes);
     expect([...index.roots].sort()).toEqual(roots);
