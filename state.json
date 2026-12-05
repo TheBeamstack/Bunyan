@@ -3692,6 +3692,16 @@
    "status": "parked",
    "text": "reserved-class scan over-labels a PR whose branch is behind main: it diffs pull_request.base.sha (the stale merge-base) ...HEAD where HEAD is the merge commit, so main's own watched-file changes since the fork count as the PR's (PR #146 run 46111412352: base 5448c12, flagged T-076's ElevationView)",
    "where": ".github/workflows/ci.yml:144"
+  },
+  {
+   "at": "2026-12-05T13:26Z",
+   "by": "brahim",
+   "harm": "none",
+   "id": "disc:10",
+   "main": "dee368e508cb3208ab1474898febb5a89f7d3785",
+   "status": "parked",
+   "text": "a schedule's count cell is the whole selection's row count on every row even under groupBy (cellFor gets rows.length at :501, groupRows reuses the cells), while documentation.ts:183 says it counts the (grouped) selection; tests/documentation-anchoring.test.ts:190 covers only the ungrouped case; no UI path groups a schedule yet",
+   "where": "packages/document/src/schedule.ts:501"
   }
  ],
  "lane": "Bunyan",
