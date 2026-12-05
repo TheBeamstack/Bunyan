@@ -6662,7 +6662,7 @@
    "blockers": [],
    "branch": "task/T-083-apps-web-shows-the-stored-door-and-windo",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 155,
    "spec": {
     "area": "frontend",
     "depends_on": "T-082",
@@ -6681,7 +6681,7 @@
     "title": "apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-084": {
    "approved": "",

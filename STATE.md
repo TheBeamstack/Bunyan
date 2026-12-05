@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-083 (claimed) — T-084
+next: reviewer (box): PR #155 — T-083
 
 ## Claims
 
-- T-083 zayd on task/T-083-apps-web-shows-the-stored-door-and-windo
+none
 
 ## Review
 
-none
+- T-083 PR #155 by zayd — reviewer (box): PR #155
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-084 — depends on T-083 (claimed)
+- T-084 — depends on T-083 (review)
 
 ## Open blockers
 
