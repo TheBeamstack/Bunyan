@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-084
+next: nothing
 
 ## Claims
 
-none
+- T-084 zayd on task/T-084-a-small-practice-s-house-gets-its-door-a
 
 ## Review
 
