@@ -6588,7 +6588,7 @@
    "blockers": [],
    "branch": "task/T-081-the-cache-open-worker-summarises-each-re",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 153,
    "spec": {
     "area": "workers",
     "depends_on": "T-080",
@@ -6609,7 +6609,7 @@
     "title": "The cache-open worker summarises each record and a key worker keys each scene value",
     "verify": "pnpm verify && node tools/browser-check/named-save.mjs --playwright <playwright-core entry> --browser <chrome>"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1

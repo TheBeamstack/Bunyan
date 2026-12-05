@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: reviewer (box): PR #153 — T-081
 
 ## Claims
 
-- T-081 zayd on task/T-081-the-cache-open-worker-summarises-each-re
+none
 
 ## Review
 
-none
+- T-081 PR #153 by zayd — reviewer (box): PR #153
 
 ## Awaiting approval (R93)
 
