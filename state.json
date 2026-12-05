@@ -6681,7 +6681,7 @@
     "title": "apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-084": {
    "approved": "",

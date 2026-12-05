@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #155 — T-083
+next: reviewer (box): approve — T-084
 
 ## Claims
 
@@ -8,11 +8,11 @@ none
 
 ## Review
 
-- T-083 PR #155 by zayd — reviewer (box): PR #155
+none
 
 ## Awaiting approval (R93)
 
-none
+- T-084 A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes
 
 ## Waits for the owner's session
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-084 — depends on T-083 (review)
+none
 
 ## Open blockers
 
