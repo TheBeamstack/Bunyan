@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: builder (box) — T-066
 
 ## Claims
 

@@ -134,7 +134,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-065 | done   | A named save posts its entries to the zip worker as one transferred buffer                                         | workers  | box     | **high** | T-062, T-063, T-067 |
 | T-067 | done | A named save names its carried cache entries and records, and the zip worker reads them from the opened file | workers | box | **high** | T-062, T-063, T-070 |
 | T-068 | done    | A dependabot PR passes the PR-shape check by its head branch and bot author, not its title                         | infra    | box     | **high** | —                   |
-| T-066 | parked | The first named save after an open or an edit re-keys and re-inflates no unchanged root | backend | box | **high** | T-081 |
+| T-066 | ready | The first named save after an open or an edit re-keys and re-inflates no unchanged root | backend | box | **high** | T-081 |
 | T-029 | blocked | `seats.mjs` collapses `machine: any` to `box` in two functions                                                     | infra    | box     | high     | —                   |
 | T-030 | blocked | A steward cannot review, and its readiness view lists nothing                                                      | infra    | box     | high     | —                   |
 | T-031 | parked | `requires:` supersedes a task's `machine:`                                                                         | infra    | box     | high     | T-029               |
@@ -795,6 +795,7 @@ overstatement cost a box seat a verification it had to record as undischarged.
 - depends-on: T-081 · area: backend · machine: box · risk: **high**
 - requires: browser
 - note: owner 2026-11-28: no approved milestone covers it; parked until the owner approves proposed M-bunyan-06 (docs/MILESTONES.toml), then re-attached with --milestone M-bunyan-06; PR #149 kept
+- milestone: M-bunyan-06
 
 ### T-029 — `seats.mjs` collapses `machine: any` to `box` in two functions
 
