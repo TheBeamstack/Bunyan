@@ -1028,7 +1028,7 @@
   },
   "B-20261205-01": {
    "by": "zayd",
-   "cleared": "-",
+   "cleared": "2026-12-07T13:09Z",
    "item": "T-066",
    "key": "sync-parked-row",
    "need": "steward: re-attach T-066 to an approved milestone (proposed M-bunyan-06 is absent from docs/MILESTONES.toml) and make it ready, so agent_finish.py --seat zayd T-066 --continue can merge origin/main into PR #149 before the named-save re-run",
