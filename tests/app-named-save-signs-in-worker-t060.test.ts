@@ -19,12 +19,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   MemoryStore,
-  cacheInputKey,
-  cacheKeyTables,
   emptyScene,
   saveBnn,
   signGeometryCache,
-  type Element,
   type SaveOptions,
   type Scene,
   type UnsignedGeometryCache,
@@ -39,7 +36,11 @@ import {
   type ZipRequest,
 } from '../apps/web/src/storage/bnnZip';
 import { saveDocument } from '../apps/web/src/storage/documentStorage';
-import { KERNEL_BUILD_ID, buildD29CacheFixture } from './fixtures/d29-cache-fixture.js';
+import {
+  KERNEL_BUILD_ID,
+  buildD29CacheFixture,
+  replicateD29Fixture,
+} from './fixtures/d29-cache-fixture.js';
 
 // Every exported signing function, spied: a call from any other module (bnn.ts, the app) is counted.
 vi.mock('@bunyan/document/cachesign', async (importOriginal) => {
@@ -155,56 +156,12 @@ describe('T-060 — a named save signs in the worker and stores saveBnn bytes', 
   it.runIf(process.env['BUNYAN_T060_BNN_OUT'] !== undefined)(
     'writes the 16k-solid .bnn, scene and cache, for the browser check',
     () => {
-      const ids = Object.keys(scene.elements);
-      const copyOf = (text: string, copy: number): string =>
-        ids.reduce((t, id) => t.replaceAll(id, `x${String(copy)}-${id}`), text);
-      // Each copy 100 m east of the last, so no wall joins a wall of another copy.
-      const shift = (e: Element, dx: number): Element => {
-        const params = { ...e.params } as Record<string, unknown>;
-        for (const name of ['start', 'end', 'origin']) {
-          const p = params[name];
-          if (Array.isArray(p)) params[name] = [(p[0] as number) + dx, ...p.slice(1)];
-        }
-        const placement = e.placement?.map((step) =>
-          step.kind === 'translate'
-            ? { ...step, by: [step.by[0] + dx, step.by[1], step.by[2]] }
-            : step,
-        );
-        return {
-          ...e,
-          params,
-          ...(placement === undefined ? {} : { placement }),
-        } as Element;
-      };
-      const solids = Object.keys(unsigned.files).length;
-      const copies = Math.ceil(16_000 / solids);
-      const elements: Record<string, Element> = {};
-      const records: Record<string, unknown> = {};
-      const files: Record<string, Uint8Array> = {};
-      for (let copy = 0; copy < copies; copy++) {
-        for (const e of Object.values(scene.elements)) {
-          const row = shift(JSON.parse(copyOf(JSON.stringify(e), copy)) as Element, copy * 100_000);
-          elements[row.id] = row;
-        }
-        for (const [root, record] of Object.entries(unsigned.records)) {
-          const id = `x${String(copy)}-${root}`;
-          records[id] = JSON.parse(copyOf(JSON.stringify(record), copy));
-          for (const [name, bytes] of Object.entries(unsigned.files)) {
-            if (name.startsWith(`${root}/`)) files[`${id}/${name.slice(root.length + 1)}`] = bytes;
-          }
-        }
-      }
-      expect(Object.keys(scene.constraints), 'no constraint rows to replicate').toEqual([]);
-      const big: Scene = { ...scene, elements };
-      const tables = cacheKeyTables(big);
-      for (const [root, record] of Object.entries(records)) {
-        records[root] = { ...(record as object), key: cacheInputKey(big, root, tables) };
-      }
-      const cache = signGeometryCache({ ...unsigned, records, files });
+      const { scene: big, cache: replicated } = replicateD29Fixture(scene, unsigned);
+      const cache = signGeometryCache(replicated);
       const bytes = saveBnn(big, { kernelBuildId: KERNEL_BUILD_ID, journal: [], cache });
       writeFileSync(process.env['BUNYAN_T060_BNN_OUT']!, bytes);
       console.log(
-        `[T-060] ${String(Object.keys(files).length)} solids, ${String(Object.keys(records).length)} roots, ${String(bytes.length)} B`,
+        `[T-060] ${String(Object.keys(replicated.files).length)} solids, ${String(Object.keys(replicated.records).length)} roots, ${String(bytes.length)} B`,
       );
     },
     600_000,

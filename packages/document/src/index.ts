@@ -41,6 +41,7 @@ export * from './agent.js';
 export * from './bnn.js';
 export * from './bnnzip.js';
 export * from './cachekey.js';
+export { summarizeRecord, summaryCarries, type RecordSummary } from './cacherecord.js';
 export * from './cacherestore.js';
 export * from './cacheexport.js';
 export * from './cachetrust.js';

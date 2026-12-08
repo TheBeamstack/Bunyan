@@ -22,6 +22,7 @@ import {
   loadBnn,
   newInstallSecret,
   type CacheIndexOpener,
+  type CacheKeyer,
   type DocumentContext,
   type SaveOptions,
   type Scene,
@@ -29,6 +30,7 @@ import {
 } from '@bunyan/document';
 
 import { createBnnZipper, type BnnZipper, type ZipStep } from './bnnZip';
+import { cacheKeyerOn } from './cacheKey';
 import { cacheIndexOpenerOn } from './cacheOpen';
 import { IndexedDbStore } from './indexeddb';
 import type { InitialDocument } from '../bootstrap';
@@ -90,15 +92,29 @@ export const openCacheIndexInWorker: CacheIndexOpener = async (request) => {
   }
 };
 
+/** A document's key worker (T-081), spawned with it; `terminate` when the document is disposed. */
+export function spawnCacheKeyer(): { keyer: CacheKeyer; terminate: () => void } {
+  const worker = new Worker(new URL('./cacheKeyWorker.ts', import.meta.url), { type: 'module' });
+  return {
+    keyer: cacheKeyerOn(worker),
+    terminate: () => {
+      worker.terminate();
+    },
+  };
+}
+
 /**
  * A named save's options: the journal, never the undo stack (file header), and the geometry cache the idle
  * exporter built (`idleCacheExport.ts`, D29 §5). Autosave never calls this: it stays cache-less (R7).
+ * Carried roots are by-name stubs (T-080), which only `saveDocument`'s zip worker writes; `byName: false`
+ * gives options `saveBnn` accepts. Await `doc.keyGeometryCache()` first, so it keys nothing (T-081).
  */
 export function namedSaveOptions(
   doc: Pick<DocumentContext, 'changeFeed' | 'revision' | 'geometryCacheFiles'>,
   kernelBuildId: string,
+  byName = true,
 ): SaveOptions {
-  const cache = doc.geometryCacheFiles();
+  const cache = doc.geometryCacheFiles({ byName });
   return {
     kernelBuildId,
     journal: doc.changeFeed(),

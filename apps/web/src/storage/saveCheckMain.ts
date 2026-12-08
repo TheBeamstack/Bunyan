@@ -4,8 +4,9 @@
 /**
  * The named-save responsiveness check (`save-check.html`, T-058, T-060): opens `/save-check.bnn` into a
  * `DocumentContext` whose cache source is that file, and exposes `window.__saveCheck(mode)`, which runs one
- * named save and reports the longest main-thread task. `worker` is the app's save (`namedSaveOptions`, so
- * `doc.geometryCacheFiles()`, then `saveDocument` + the zip worker, into IndexedDB); `main` is `saveBnn`
+ * named save and reports the longest main-thread task. `worker` is the app's save (`doc.keyGeometryCache()` on
+ * the key worker, `namedSaveOptions`, then `saveDocument` + the zip worker, into IndexedDB); the first timed
+ * save is the first after the open (T-081). `main` is `saveBnn`
  * of the same options on the main thread, the control that shows the observer sees the deflate and the
  * HMAC. A worker save reports its main-thread steps as timed inside it (T-065). Driven by
  * `tools/browser-check/named-save.mjs`, whose file is signed with the fixture's secret.
@@ -26,6 +27,7 @@ import {
   openCacheIndexInWorker,
   saveDocument,
   spawnBnnZipper,
+  spawnCacheKeyer,
 } from './documentStorage';
 
 export interface SaveCheckResult {
@@ -40,8 +42,12 @@ export interface SaveCheckResult {
   readonly split: SaveSplit;
 }
 
-/** `namedSaveOptions` (`geometryCacheFiles()`), `assembleUnsignedBnnEntries`, then the zipper's steps. */
+/**
+ * `keyGeometryCache()` end to end (T-081: mostly the key worker's time, the main thread free), then
+ * `namedSaveOptions` (`geometryCacheFiles()`), `assembleUnsignedBnnEntries`, then the zipper's steps.
+ */
 export interface SaveSplit {
+  keyMs: number;
   geometryCacheFilesMs: number;
   assembleMs: number;
   serializeRecordsMs: number;
@@ -63,6 +69,7 @@ const log = (line: string): void => {
 };
 
 const emptySplit = (): SaveSplit => ({
+  keyMs: 0,
   geometryCacheFilesMs: 0,
   assembleMs: 0,
   serializeRecordsMs: 0,
@@ -96,12 +103,13 @@ async function main(): Promise<void> {
       installSecret: new Uint8Array(32).fill(7),
       openIndex: openCacheIndexInWorker,
     },
+    geometryCacheKeyer: spawnCacheKeyer().keyer,
   });
-  // The open alone, as `bootstrap`'s: the first timed save is the first `geometryCacheFiles()` (T-066).
+  // The open alone: the first timed save is the first after it (T-081).
   const opened = performance.now();
   await doc.openGeometryCache();
   const openMs = performance.now() - opened;
-  const roots = Object.values(pkg.scene.elements).filter((e) => e.hostId === undefined).length;
+  const roots = Object.values(doc.scene.elements).filter((e) => e.hostId === undefined).length;
   const kernelBuildId = pkg.manifest.kernelBuildId;
   const store = createStore();
   let split: SaveSplit = emptySplit();
@@ -131,14 +139,17 @@ async function main(): Promise<void> {
     let bytes: number;
     split = emptySplit();
     if (mode === 'worker') {
+      await doc.keyGeometryCache();
+      const keyed = performance.now();
+      split.keyMs = keyed - start;
       const options = namedSaveOptions(doc, kernelBuildId);
-      split.geometryCacheFilesMs = performance.now() - start;
+      split.geometryCacheFilesMs = performance.now() - keyed;
       const key = await saveDocument(store, 'save-check', doc.scene, options, zipper, (_, ms) => {
         split.assembleMs += ms;
       });
       bytes = (await store.read(key))!.length;
     } else {
-      bytes = saveBnn(doc.scene, namedSaveOptions(doc, kernelBuildId)).length;
+      bytes = saveBnn(doc.scene, namedSaveOptions(doc, kernelBuildId, false)).length;
     }
     const ms = performance.now() - start;
     await frame();

@@ -95,10 +95,21 @@ export function signedCacheIndex(
   );
 }
 
-/** The cache's files with `index.json` signed and last — the order `geometryCacheFiles` always wrote. */
+/**
+ * The cache's files with `index.json` signed and last — the order `geometryCacheFiles` always wrote. A
+ * by-name stub (`keepCarriedStub`) throws: signing it would write an empty `.brep` or a bare `{ key }` record.
+ */
 export function signGeometryCache(
   unsigned: UnsignedGeometryCache,
 ): Readonly<Record<string, Uint8Array>> {
+  for (const [name, value] of [
+    ...Object.entries(unsigned.files),
+    ...Object.entries(unsigned.records),
+  ]) {
+    if (isCarriedStub(value)) {
+      throw new Error(`refusing to sign a cache holding the by-name stub "${name}"`);
+    }
+  }
   return {
     ...unsigned.files,
     'index.json': signedCacheIndex(unsigned.envelope, unsigned.records, unsigned.secret),
@@ -166,9 +177,13 @@ export interface SerializedCacheRecords {
   readonly json: Uint8Array;
 }
 
-/** An opened index, its records still serialized (T-063). */
+/**
+ * An opened index, its records still serialized (T-063). `summaries` (T-081): UTF-8 JSON, one
+ * `RecordSummary` (`cacherecord.ts`) per root in `roots` order, the rest of `json`'s one buffer.
+ */
 export interface OpenedCacheRecords extends SerializedCacheRecords {
   readonly envelope: SignedCacheEnvelope;
+  readonly summaries?: Uint8Array;
 }
 
 /** `CacheSigning` as the named save posts it to the zip worker (T-064): the records as one buffer. */
@@ -210,6 +225,22 @@ export function keepCarried(value: object, file: Uint8Array, name: string): void
 /** `keepCarried`'s mark on `value`, if any. */
 export function carriedFrom(value: unknown): CarriedFrom | undefined {
   return typeof value === 'object' && value !== null ? carriedValues.get(value) : undefined;
+}
+
+/** Stubs standing in for carried values never read (`keepCarriedStub`). */
+const carriedStubs = new WeakSet();
+
+/**
+ * `keepCarried` for a stub (T-080): a zero-length `.brep` or a `{ key }` record put where the carried value
+ * would be, so only the zip worker, which reads it from `file`, can write it. `signGeometryCache` refuses one.
+ */
+export function keepCarriedStub(value: object, file: Uint8Array, name: string): void {
+  keepCarried(value, file, name);
+  carriedStubs.add(value);
+}
+
+function isCarriedStub(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && carriedStubs.has(value);
 }
 
 const NO_BYTES = new Uint8Array(0);
@@ -271,11 +302,6 @@ export function deserializeRecords(
 export type CacheIndexOpener = (
   request: CacheIndexOpenRequest,
 ) => Promise<OpenedCacheRecords | undefined>;
-
-/** An opened index's records, one JSON slice per root in one buffer (`OpenedCacheRecords`). */
-export function serializeCacheRecords(opened: OpenedCacheIndex): OpenedCacheRecords {
-  return { envelope: opened.envelope, ...serializeRecords(opened.records) };
-}
 
 /**
  * Parse `index.json` and check it (§2a, §2e): `undefined` for unparseable bytes, an envelope differing from

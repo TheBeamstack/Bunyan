@@ -127,3 +127,62 @@ export function cacheInputKeys(scene: Scene): ReadonlyMap<ElementId, string> {
   }
   return keys;
 }
+
+/**
+ * What the document posts its key worker (T-081, design §5): one scene value, structured-cloned, and the
+ * `seq` it was posted under. `@bunyan/document/cachekey` is the worker's whole import: no kernel, no build.
+ */
+export interface CacheKeyRequest {
+  readonly seq: number;
+  readonly scene: Scene;
+}
+
+/** The key worker's reply: the request's `seq`, and `cacheKeyReplyJson` of its scene, transferred. */
+export interface CacheKeyReply {
+  readonly seq: number;
+  readonly json: Uint8Array;
+}
+
+/** Posts a request to a key worker; `undefined` when it failed (the save then keys in process). */
+export type CacheKeyer = (request: CacheKeyRequest) => Promise<CacheKeyReply | undefined>;
+
+/** Every root's key and sorted hosted ids, as the key worker's reply reads back. */
+export interface CacheKeyTable {
+  readonly keys: ReadonlyMap<ElementId, string>;
+  readonly hosted: ReadonlyMap<ElementId, readonly ElementId[]>;
+}
+
+/** The worker side: UTF-8 JSON, in scene order, of `[root, key, hosted]` per root, `hosted` sorted. */
+export function cacheKeyReplyJson(scene: Scene): Uint8Array {
+  const tables = cacheKeyTables(scene);
+  const rows: [ElementId, string, ElementId[]][] = [];
+  for (const e of Object.values(scene.elements)) {
+    if (e.hostId !== undefined) continue;
+    const hosted = (tables.hosted.get(e.id) ?? []).map((h) => h.id).sort();
+    rows.push([e.id, cacheInputKey(scene, e.id, tables), hosted]);
+  }
+  return new TextEncoder().encode(JSON.stringify(rows));
+}
+
+/** `cacheKeyReplyJson` read back, or `undefined` for anything else. */
+export function readCacheKeyReply(json: Uint8Array): CacheKeyTable | undefined {
+  let rows: unknown;
+  try {
+    rows = JSON.parse(new TextDecoder().decode(json));
+  } catch {
+    return undefined;
+  }
+  if (!Array.isArray(rows)) return undefined;
+  const keys = new Map<ElementId, string>();
+  const hosted = new Map<ElementId, readonly ElementId[]>();
+  for (const row of rows as unknown[]) {
+    if (!Array.isArray(row) || row.length !== 3) return undefined;
+    const [root, key, ids] = row as unknown[];
+    if (typeof root !== 'string' || typeof key !== 'string' || !Array.isArray(ids))
+      return undefined;
+    if (!ids.every((id) => typeof id === 'string')) return undefined;
+    keys.set(root, key);
+    if (ids.length > 0) hosted.set(root, ids);
+  }
+  return { keys, hosted };
+}

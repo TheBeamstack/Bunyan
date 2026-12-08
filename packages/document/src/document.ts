@@ -56,9 +56,11 @@ import {
 import type { ElementBounds, UnprojectedElement, ViewResult } from './view.js';
 import { isDerivedChildId } from './geometry.js';
 import { affectedAssemblies, assemblyRoot, buildAssembly, childStyleUsers } from './build.js';
-import { cacheInputKey, cacheKeyTables, cacheTablesDigest } from './cachekey.js';
-import { keepRecordJson, sameCacheEnvelope } from './cachesign.js';
-import type { CacheKeyTables } from './cachekey.js';
+import { cacheInputKey, cacheKeyTables, cacheTablesDigest, readCacheKeyReply } from './cachekey.js';
+import { summaryCarries } from './cacherecord.js';
+import { keepCarriedStub, keepRecordJson, sameCacheEnvelope } from './cachesign.js';
+import { GEOMETRY_CACHE_DIR } from './bnn.js';
+import type { CacheKeyTables, CacheKeyer } from './cachekey.js';
 import type { CacheEnvelope, UnsignedGeometryCache } from './cachesign.js';
 import {
   RESTORE_BATCH_ROOTS,
@@ -149,6 +151,10 @@ export interface DocumentOptions {
    * `geometryCache.installSecret`. A write envelope without one throws: no reader would restore it.
    */
   readonly geometryCacheSecret?: Uint8Array | undefined;
+  /**
+   * T-081 — the app's per-document key worker (`keyGeometryCache`); absent ⇒ a save keys in process.
+   */
+  readonly geometryCacheKeyer?: CacheKeyer | undefined;
 }
 
 export interface PartQuantity {
@@ -235,13 +241,30 @@ interface ExportedEntry {
 
 /**
  * What a save derives from one scene value (T-062): each root's key, filled on first use, and each carried
- * root's record and bytes, or `null` when the file has none usable. Valid only for that scene object.
+ * root's record and bytes, or `null` when the file has none usable; `named` holds the by-name stubs instead
+ * (T-080). The key worker's reply fills `keys` and `hosted`, and `tables` is built only when something
+ * keys in process (T-081). Valid only for that scene object.
  */
 interface KeyedScene {
   readonly scene: Scene;
-  readonly tables: CacheKeyTables;
+  tables: CacheKeyTables | undefined;
   readonly keys: Map<ElementId, string>;
   readonly carried: Map<ElementId, ExportedEntry | null>;
+  readonly named: Map<ElementId, ExportedEntry | null>;
+  /** Sorted hosted ids by root, from the key worker; absent ⇒ read from `tables`. */
+  hosted: ReadonlyMap<ElementId, readonly ElementId[]> | undefined;
+  /** The key worker's round trip for this scene value, once. */
+  keying: Promise<void> | undefined;
+}
+
+/** `DocumentContext.geometryCacheFiles`'s options. */
+export interface GeometryCacheFilesOptions {
+  /**
+   * T-080: a carried root gets a zero-length `.brep` stub and a `{ key }` record stub, marked carried, and
+   * nothing is inflated; only the named save's zip worker, which reads them from the opened file, can write
+   * them (`saveBnn` throws). Ignored for a reader without its file's bytes.
+   */
+  readonly byName?: boolean;
 }
 
 export interface ExecuteOptions {
@@ -314,8 +337,13 @@ export class DocumentContext {
    * equals the root's key there, so an edit elsewhere re-inflates nothing. The key, not the scene, decides.
    */
   #carriedKept = new Map<ElementId, ExportedEntry>();
+  /** The same, for the last by-name save's stubs (T-080), which carry no bytes. */
+  #namedKept = new Map<ElementId, ExportedEntry>();
   /** `cacheTablesDigest` of the last committed scene; set only when this document exports. */
   #tablesDigest: string | undefined;
+  readonly #keyer: CacheKeyer | undefined;
+  /** The last `seq` posted to the key worker. */
+  #keySeq = 0;
 
   constructor(options: DocumentOptions) {
     this.#registries = options.registries;
@@ -327,6 +355,7 @@ export class DocumentContext {
     this.#cacheSource = options.geometryCache;
     this.#writeEnvelope = options.geometryCacheEnvelope ?? options.geometryCache?.current;
     this.#writeSecret = options.geometryCacheSecret ?? options.geometryCache?.installSecret;
+    this.#keyer = options.geometryCacheKeyer;
     if (this.#writeEnvelope !== undefined && this.#writeSecret === undefined) {
       throw new Error('a geometry cache envelope needs geometryCacheSecret to sign what it writes');
     }
@@ -729,6 +758,35 @@ export class DocumentContext {
   }
 
   /**
+   * T-081 — key the current scene value on the key worker (`geometryCacheKeyer`), once per scene value, so
+   * the next `geometryCacheFiles` calls no `cacheInputKey`. The app's named save awaits it first. A reply for
+   * a scene that is no longer current, or under another `seq`, is dropped, and the save keys in process.
+   * Never throws; without a keyer, or for a document that writes no cache, it does nothing.
+   */
+  async keyGeometryCache(): Promise<void> {
+    const keyer = this.#keyer;
+    if (keyer === undefined || this.#writeEnvelope === undefined) return;
+    const keyed = this.#keyedFor(this.#scene);
+    keyed.keying ??= (async () => {
+      const seq = ++this.#keySeq;
+      let reply;
+      try {
+        reply = await keyer({ seq, scene: keyed.scene });
+      } catch {
+        return;
+      }
+      if (reply === undefined || reply.seq !== seq || this.#keyed !== keyed) return;
+      const table = readCacheKeyReply(reply.json);
+      if (table === undefined) return;
+      const roots = Object.values(keyed.scene.elements).filter((e) => e.hostId === undefined);
+      if (table.keys.size !== roots.length || !roots.every((e) => table.keys.has(e.id))) return;
+      for (const [root, key] of table.keys) if (!keyed.keys.has(root)) keyed.keys.set(root, key);
+      keyed.hosted = table.hosted;
+    })();
+    await keyed.keying;
+  }
+
+  /**
    * D29 R4 — the `geometry-cache/` for a save of the CURRENT scene (`SaveOptions.cache`), or `undefined`
    * when this document writes no cache. **It calls no kernel op**: a save never exports (design §5).
    *
@@ -740,8 +798,9 @@ export class DocumentContext {
    *
    * ⚠ UNSIGNED (T-060): `index.json` is not written here. `saveBnn` signs it; the app's named save posts
    * the records, envelope and secret to its zip worker, so the ~2 s HMAC at 16k is off the main thread.
+   * `byName` (T-080): carried roots are stubs the zip worker reads from the file, and nothing is inflated.
    */
-  geometryCacheFiles(): UnsignedGeometryCache | undefined {
+  geometryCacheFiles(options: GeometryCacheFilesOptions = {}): UnsignedGeometryCache | undefined {
     const envelope = this.#writeEnvelope;
     const secret = this.#writeSecret;
     if (envelope === undefined || secret === undefined) return undefined;
@@ -754,11 +813,18 @@ export class DocumentContext {
       sameInstallSecret(source.installSecret, secret)
         ? this.#openCache()
         : undefined;
+    const file = options.byName === true ? source?.files.file : undefined;
+    const carriedOf = file === undefined ? keyed.carried : keyed.named;
+    // A by-name stub carries no bytes, so each mode reuses only what that mode kept.
+    const keptOf = file === undefined ? this.#carriedKept : this.#namedKept;
 
     const records: Record<ElementId, CacheRecord> = {};
     const files: Record<string, Uint8Array> = {};
     const carry: ElementId[] = [];
     const unread = new Map<ElementId, CacheRecord>();
+    // T-081: a by-name save decides the carry from the open's summaries, parsing no record.
+    const summarized = new Map<ElementId, { key: string; entries: string[] }>();
+    const summary = file === undefined ? undefined : loaded?.summary;
     for (const element of Object.values(keyed.scene.elements)) {
       if (element.hostId !== undefined) continue;
       const root = element.id;
@@ -772,19 +838,51 @@ export class DocumentContext {
       }
       if (loaded === undefined || this.#builtRoots.has(root)) continue;
       carry.push(root);
-      if (keyed.carried.has(root)) continue;
+      if (carriedOf.has(root)) continue;
       // An equal key covers the same hosted rows, so `usableRecord`'s checks hold for it here too.
-      const kept = this.#carriedKept.get(root);
+      const kept = keptOf.get(root);
       if (kept !== undefined && kept.record.key === key) {
-        keyed.carried.set(root, kept);
+        carriedOf.set(root, kept);
         continue;
       }
-      const record = usableRecord(keyed.scene, root, keyed.tables, loaded, key);
-      if (record === undefined) keyed.carried.set(root, null);
+      if (summary !== undefined) {
+        const s = summary(root);
+        if (s === null || !summaryCarries(s, key, this.#hostedOf(keyed, root))) {
+          carriedOf.set(root, null);
+        } else summarized.set(root, { key, entries: s[3].map((k) => `${root}/${k}.brep`) });
+        continue;
+      }
+      const record = usableRecord(keyed.scene, root, this.#tablesFor(keyed.scene), loaded, key);
+      if (record === undefined) carriedOf.set(root, null);
       else unread.set(root, record);
     }
 
-    if (unread.size > 0 && source !== undefined) {
+    if (file !== undefined && source !== undefined && (unread.size > 0 || summarized.size > 0)) {
+      // The presence check the read below makes, on names alone: the zip worker inflates (T-067).
+      const names = new Set(source.files.names);
+      const named = [
+        ...summarized,
+        ...[...unread].map(
+          ([root, record]) =>
+            [root, { key: record.key, entries: recordEntries(root, record) }] as const,
+        ),
+      ];
+      for (const [root, { key, entries }] of named) {
+        if (!entries.every((name) => names.has(name))) {
+          carriedOf.set(root, null);
+          continue;
+        }
+        const stub = { key } as unknown as CacheRecord;
+        keepCarriedStub(stub, file, root);
+        const files = new Map<string, Uint8Array>();
+        for (const name of entries) {
+          const bytes = new Uint8Array(0);
+          keepCarriedStub(bytes, file, GEOMETRY_CACHE_DIR + name);
+          files.set(name, bytes);
+        }
+        carriedOf.set(root, { record: stub, files });
+      }
+    } else if (unread.size > 0 && source !== undefined) {
       const names = [...unread].flatMap(([root, record]) => recordEntries(root, record));
       const bytes = source.files.readMany(names);
       for (const [root, record] of unread) {
@@ -800,13 +898,14 @@ export class DocumentContext {
     // After every export, in scene order: the order `index.json` and the zip were always written in.
     const kept = new Map<ElementId, ExportedEntry>();
     for (const root of carry) {
-      const entry = keyed.carried.get(root);
+      const entry = carriedOf.get(root);
       if (entry === undefined || entry === null) continue;
       kept.set(root, entry);
       records[root] = entry.record;
       for (const [name, bytes] of entry.files) files[name] = bytes;
     }
-    this.#carriedKept = kept;
+    if (file === undefined) this.#carriedKept = kept;
+    else this.#namedKept = kept;
 
     return { envelope, records, secret, files };
   }
@@ -1619,21 +1718,37 @@ export class DocumentContext {
   /** Once per scene value: a scene is replaced, never mutated, so identity is the test. */
   #keyedFor(scene: Scene): KeyedScene {
     if (this.#keyed?.scene !== scene)
-      this.#keyed = { scene, tables: cacheKeyTables(scene), keys: new Map(), carried: new Map() };
+      this.#keyed = {
+        scene,
+        tables: undefined,
+        keys: new Map(),
+        carried: new Map(),
+        named: new Map(),
+        hosted: undefined,
+        keying: undefined,
+      };
     return this.#keyed;
   }
 
   #tablesFor(scene: Scene): CacheKeyTables {
-    return this.#keyedFor(scene).tables;
+    const keyed = this.#keyedFor(scene);
+    return (keyed.tables ??= cacheKeyTables(scene));
   }
 
   #keyOf(keyed: KeyedScene, root: ElementId): string {
     let key = keyed.keys.get(root);
     if (key === undefined) {
-      key = cacheInputKey(keyed.scene, root, keyed.tables);
+      key = cacheInputKey(keyed.scene, root, this.#tablesFor(keyed.scene));
       keyed.keys.set(root, key);
     }
     return key;
+  }
+
+  /** `root`'s hosted ids, sorted: the key worker's, else the key tables'. */
+  #hostedOf(keyed: KeyedScene, root: ElementId): readonly ElementId[] {
+    if (keyed.hosted !== undefined) return keyed.hosted.get(root) ?? [];
+    const hosted = this.#tablesFor(keyed.scene).hosted.get(root) ?? [];
+    return hosted.map((e) => e.id).sort();
   }
 
   /** The save's carry (`geometryCacheFiles`): the opened index, else opened here in process, once. */
