@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-085
+next: nothing
 
 ## Claims
 
-none
+- T-085 zayd on task/T-085-a-layered-floor-slab-the-opening-that-cu
 
 ## Review
 
