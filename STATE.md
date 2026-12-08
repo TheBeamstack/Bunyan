@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #149 — T-066
+next: nothing
 
 ## Claims
 
@@ -8,7 +8,7 @@ none
 
 ## Review
 
-- T-066 PR #149 by zayd — reviewer (box): PR #149
+none
 
 ## Awaiting approval (R93)
 
