@@ -280,7 +280,9 @@ first after the open. Measured (box, 2026-11-28, three unmodified runs at `b43f1
 opened through `handleCacheOpenRequest` (box, three runs), that first `geometryCacheFiles()` is keying 4,000 roots
 268–409 ms, record parse and checks 327–483 ms, `.brep` inflate 556–571 ms. The 200 ms bar fails for the first save
 after an open. Restore's keys do not seed it: the app's open restores nothing (D66), and T-062's test requires a
-first save after a restore to key each root once.
+first save after a restore to key each root once. Re-measured on T-081's keys and summaries (box, 2026-12-08, three
+unmodified runs at `19f09cd`, Chromium 148.0.7778.0, load 0.9–1.0): the first save after the open holds the main thread
+**128.3–129.0 ms**, the next two 82.9–95.0 ms, exit 0, 0, 0; that save's `geometryCacheFiles()` 29.7–30.6 ms.
 
 **Autosave omits the cache** (`D-20261012-07`, default `omit` applied 2026-10-20; R7, T-045): a five-deep ring
 carrying R4's cache would be ~525 MB inflated, or ~73 MB zipped, of OPFS at 16k. `Autosave.snapshotScene` drops
