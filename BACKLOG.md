@@ -153,6 +153,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-082 | done | A small house's doors and windows are counted by two stored ifcClass-filtered schedules, and recounted when the model changes | backend | box | normal | — |
 | T-083 | done | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
 | T-084 | done | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
+| T-085 | ready | A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled | spec | box | normal | — |
 
 ---
 
@@ -1076,6 +1077,19 @@ informational provenance.
 - milestone: M-bunyan-05
 - from: D-20261126-04
 - requires: browser
+
+### T-085 — A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled
+- outcome: a new docs/design/P5_step3_slab_design.md rules how v1.0.0 builds a layered Slab/Floor on any outline, what cuts it, and how the cut-only plan and elevation draw it, so M-bunyan-07's type, fixture, panel and Chrome rows can be cut against a fixed shape
+- implements: docs/contracts/V1.0.0_spec.md §4.1 (parts; the anti-fuse rule), §5.1 Slab/Floor and Opening rows (D30, D36/D45), §5.2 (one plan, one elevation), §5.4 · docs/contracts/core_logic.md §3.6 (Opening & Host, D12 anchoring) · docs/decisions.md D72 (exposedRefs), D81 (cut-only plan and section), D84 (a void hosts on its host's base part) · docs/design/P5_step0c_design.md §1 (the wall as extruded plan polygon, the pattern) · docs/design/P5_step6C_plan_section_design.md §7 Q1 and §10 · packages/document/src/view.ts cutPlaneFor and straddlesPlane · tests/fixtures/bim-types.ts core.slab.v1 and core.opening.v1 (test-only)
+- done-when: the design records the behaviour measured at main, citing the command: no shipped type models a slab (packages/types/src has none), and a plan at the default cutHeight 1200 over a slab at its level draws no slab curve because straddlesPlane skips it under D81
+- done-when: it rules, with options and one recommendation each: the slab's vertical placement against its level and the walls' bases; the penetration (a void-only slab opening, IfcOpeningElement, or a parameter on core.opening, which builds a door leaf and is IfcDoor) and the face it hosts on under D84; its anchoring under D12 when the outline is edited; the slab's exposedRefs under D72
+- done-when: it rules how the live plan and elevation show a slab under D81 — a slab plan whose cutHeight lies inside the slab, cut+projection, or the elevation as the slab drawing — and how apps/web shows an elevation, which it does not today (App.tsx shows only the first plan view)
+- done-when: every option changing a [frozen_surface] watched file is marked owner-gated, and a D- for the owner is opened where D81 or the spec does not settle a point
+- done-when: no file outside docs/ changes
+- verify: pnpm docs:check
+- depends-on: — · area: spec · machine: box · risk: normal
+- note: design-first, like T-074 and T-077: the design and its D- are the deliverable; the core.slab type row (packages/types/src, a [reseed] source), the slab-house fixture row, the elevation panel row and the Chrome check row are cut after the ruling
+- milestone: M-bunyan-07
 
 ## Discovered
 
