@@ -332,6 +332,13 @@ export class DocumentContext {
   readonly #builtRoots = new Set<ElementId>();
   /** One scene value's key tables, root keys and carried entries (`#keyedFor`). */
   #keyed: KeyedScene | undefined;
+  /**
+   * The entries the last save carried, by root (T-066): a later scene value reuses one whose record key
+   * equals the root's key there, so an edit elsewhere re-inflates nothing. The key, not the scene, decides.
+   */
+  #carriedKept = new Map<ElementId, ExportedEntry>();
+  /** The same, for the last by-name save's stubs (T-080), which carry no bytes. */
+  #namedKept = new Map<ElementId, ExportedEntry>();
   /** `cacheTablesDigest` of the last committed scene; set only when this document exports. */
   #tablesDigest: string | undefined;
   readonly #keyer: CacheKeyer | undefined;
@@ -808,6 +815,8 @@ export class DocumentContext {
         : undefined;
     const file = options.byName === true ? source?.files.file : undefined;
     const carriedOf = file === undefined ? keyed.carried : keyed.named;
+    // A by-name stub carries no bytes, so each mode reuses only what that mode kept.
+    const keptOf = file === undefined ? this.#carriedKept : this.#namedKept;
 
     const records: Record<ElementId, CacheRecord> = {};
     const files: Record<string, Uint8Array> = {};
@@ -830,6 +839,12 @@ export class DocumentContext {
       if (loaded === undefined || this.#builtRoots.has(root)) continue;
       carry.push(root);
       if (carriedOf.has(root)) continue;
+      // An equal key covers the same hosted rows, so `usableRecord`'s checks hold for it here too.
+      const kept = keptOf.get(root);
+      if (kept !== undefined && kept.record.key === key) {
+        carriedOf.set(root, kept);
+        continue;
+      }
       if (summary !== undefined) {
         const s = summary(root);
         if (s === null || !summaryCarries(s, key, this.#hostedOf(keyed, root))) {
@@ -881,12 +896,16 @@ export class DocumentContext {
       }
     }
     // After every export, in scene order: the order `index.json` and the zip were always written in.
+    const kept = new Map<ElementId, ExportedEntry>();
     for (const root of carry) {
       const entry = carriedOf.get(root);
       if (entry === undefined || entry === null) continue;
+      kept.set(root, entry);
       records[root] = entry.record;
       for (const [name, bytes] of entry.files) files[name] = bytes;
     }
+    if (file === undefined) this.#carriedKept = kept;
+    else this.#namedKept = kept;
 
     return { envelope, records, secret, files };
   }
