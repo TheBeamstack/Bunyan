@@ -968,7 +968,7 @@
   },
   "B-20261128-08": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-08T10:39Z",
    "item": "T-066",
    "key": "review-first-save-bar",
    "need": "builder: zayd re-run node tools/browser-check/named-save.mjs on PR #149 for T-066 once T-079's filed build row merges, and send it back to review only on exit 0",
