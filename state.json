@@ -6773,7 +6773,7 @@
    "blockers": [],
    "branch": "task/T-085-a-layered-floor-slab-the-opening-that-cu",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 159,
    "spec": {
     "area": "spec",
     "done_when": [
@@ -6792,7 +6792,7 @@
     "title": "A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled",
     "verify": "pnpm docs:check"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
