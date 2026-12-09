@@ -161,3 +161,13 @@ covers = []
 due = "2026-12-25"
 size = 4
 approved = "2026-12-07"
+
+[[milestone]]
+id = "M-bunyan-08"
+portfolio = "beamstack"
+goal = "a small practice's house gets its named rooms in desktop Chrome: each Space carries a name, a number and a floor area measured live from the walls around it, re-measured when a wall moves"
+done_when = []
+covers = []
+due = "2027-01-14"
+size = 5
+approved = ""
