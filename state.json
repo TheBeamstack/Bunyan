@@ -3193,6 +3193,59 @@
    ],
    "title": "How the live plan shows a floor slab under cut-only drawing (D81)"
   },
+  "D-20261209-02": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-09T04:03Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "queue"
+    ],
+    [
+     "asks",
+     "whether the steward cuts M-bunyan-07's slab rows that do not depend on how the plan shows a slab now, or the box builder idles until D-20261209-01 is answered"
+    ],
+    [
+     "context",
+     "No Bunyan row can be claimed on the box. M-bunyan-06 (the geometry cache) is done. M-bunyan-07's floor slab has one design, T-085 in PR #159, held for your answer to D-20261209-01 (how the plan shows a slab, expires 2026-12-16). M-bunyan-08 (named rooms) is proposed and waits on your approval in docs/MILESTONES.toml. T-023 needs the pc. split-now: the steward cuts rows for the parts of PR #159's design that D-20261209-01 does not touch (the slab type, its layers, openings that cut it, the elevation) and the box builder starts on them, at the risk of rework if the design changes in review. wait: the box builder idles until D-20261209-01 is answered or applies its default on 2026-12-16."
+    ],
+    [
+     "options",
+     "split-now | wait"
+    ],
+    [
+     "default-if-silent",
+     "wait"
+    ],
+    [
+     "expires",
+     "2026-12-23"
+    ],
+    [
+     "sends",
+     "2026-12-14"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
+     "-"
+    ]
+   ],
+   "title": "Nothing is ready for the box builder while M-bunyan-07 waits on D-20261209-01"
+  },
   "P-20261118-01": {
    "fields": [
     [
