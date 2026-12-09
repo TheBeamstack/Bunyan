@@ -3135,6 +3135,59 @@
     ],
     [
      "answered",
+     "2026-12-09T02:03Z refiled: D-20261209-01"
+    ]
+   ],
+   "title": "How the live plan shows a floor slab under cut-only drawing (D81)"
+  },
+  "D-20261209-01": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-09T02:03Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "T-085"
+    ],
+    [
+     "asks",
+     "whether M-bunyan-07's floor slab appears in the live plan as a separate slab plan cut through the slab, by reversing D81 so the floor plan also draws what lies below its cut, or by every plan taking a second cut just below its level"
+    ],
+    [
+     "context",
+     "Re-files the builder's D-20261208-01 (T-085, PR #159). Under D81 a plan draws only what its cut plane passes through; the floor plan cuts 1200 mm above the level, so a slab at the level never appears (measured 0 slab curves at main, docs/design/P5_step3_slab_design.md section 0). slab-plan: a second plan cut inside the slab shows its outline and holes, works with no code and keeps every line clickable, but walls do not appear in it. projection: reverses D81 for plans; the floor plan also shows the slab below, but those lines cannot be clicked or dimensioned and cost grows faster than the model. floor-cut: every plan also cuts just below its level; it changes every existing plan or adds a field to a frozen descriptor. The design recommends slab-plan."
+    ],
+    [
+     "options",
+     "slab-plan | projection | floor-cut"
+    ],
+    [
+     "default-if-silent",
+     "slab-plan"
+    ],
+    [
+     "expires",
+     "2026-12-16"
+    ],
+    [
+     "refiles",
+     "D-20261208-01"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
      "-"
     ]
    ],
