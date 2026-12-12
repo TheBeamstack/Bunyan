@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #159 — T-085
+next: nothing
 
 ## Claims
 
-none
+- T-085 zayd on task/T-085-a-layered-floor-slab-the-opening-that-cu
 
 ## Review
 
-- T-085 PR #159 by zayd — reviewer (box): PR #159
+none
 
 ## Awaiting approval (R93)
 
