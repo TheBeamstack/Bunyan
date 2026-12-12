@@ -769,7 +769,7 @@
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
 - ANSWER: wait
 - free-text: D-20261209-01 is answered (slab-plan) in the same relay, so the wait ends at once.
-- answered: -
+- answered: 2026-12-12T23:34Z
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
