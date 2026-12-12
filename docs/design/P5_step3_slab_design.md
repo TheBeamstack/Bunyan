@@ -117,10 +117,9 @@ as D72 rules for walls. A slab-edge quantity, if wanted, is a separate measured 
 | C      | the elevation is the slab drawing; the floor plan shows no slab                                         | none; works at main (M4); does not show the slab in the plan, which M-bunyan-07's goal names                                         |
 | D      | every plan also cuts a second plane just below its level                                                | `view.ts` with a fixed ε changes every plan's output; a `floorCut?` on `PlanView` is **owner-gated** (`documentation.ts` is watched) |
 
-**Recommended: A for the plan, with the elevation through the house (T-076 `origin` inside it, M4) as
-the vertical view.** Both stay cut-only, move no frozen byte and attribute every curve. D81 does not
-settle whether a separate slab plan meets the milestone's "shown in the live plan", so that is
-**D-20261208-01** (§8), default A.
+**Ruled: A for the plan, with the elevation through the house (T-076 `origin` inside it, M4) as the
+vertical view.** Both stay cut-only, move no frozen byte and attribute every curve. The owner answered
+**D-20261209-01** (refiling D-20261208-01) `slab-plan` on 2026-12-12 (§8).
 
 **apps/web.** `App.tsx:589-593` draws only the first stored plan view in `PlanPanel` (`:947`); no
 elevation is shown. `PlanPanel` takes any `ViewResult`.
@@ -138,9 +137,10 @@ No recommended option changes a `[frozen_surface]` watched file (`.agent.toml`).
 §6 B (reverses D81 Q1) and §6 D with a `PlanView` field (`packages/document/src/documentation.ts`). The
 type row touches `packages/types/src`, a `[reseed]` source: its PR re-seeds the goldens.
 
-## 8. Open decision, and the rows cut after it
+## 8. The ruling, and the rows cut against it
 
-- **D-20261208-01** on T-085: whether the live plan shows the slab as a separate slab plan (§6 A), by reversing D81
-  Q1 for plans (§6 B), or by a second floor cut in every plan (§6 D); default `slab-plan`.
+- **D-20261209-01** on T-085 (refiles D-20261208-01): `ANSWER: slab-plan`, answered 2026-12-12T23:34Z
+  (`git show origin/diwan-state:DECISIONS.md`); the live plan shows the slab as a separate slab plan (§6 A),
+  and §6 B and §6 D are not taken.
 - Rows (steward): `core.slab` + `core.slabOpening` types (§1–§5); the slab-house fixture with a floor plan,
   a slab plan and an elevation (§6); the apps/web elevation panel and plan picker (§6 b); the Chrome check.
