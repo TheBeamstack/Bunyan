@@ -1045,6 +1045,16 @@
    "opened": "2026-12-05T15:12Z",
    "scope": "item",
    "title": "stop rule: T-084, refused twice by agent_start.py: zayd cannot claim T-084: awaits the reviewer's approve (R93)."
+  },
+  "B-20261212-01": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "item": "T-085",
+   "key": "pr159-stale-decision",
+   "need": "builder: zayd: on T-085's PR #159, rewrite docs/design/P5_step3_slab_design.md §6 and §8 to record D-20261209-01 (refiling D-20261208-01) answered slab-plan on 2026-12-12, so §6 A stands ruled and the doc names no open decision",
+   "opened": "2026-12-12T23:36Z",
+   "scope": "item",
+   "title": "PR #159's design reads its plan decision as open after the owner answered it"
   }
  },
  "decisions": {
@@ -6880,7 +6890,9 @@
   },
   "T-085": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20261212-01"
+   ],
    "branch": "task/T-085-a-layered-floor-slab-the-opening-that-cu",
    "holder": "zayd",
    "pr": 159,
