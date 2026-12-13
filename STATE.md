@@ -21,6 +21,7 @@ none
 ## BLOCKED
 
 - T-087 — depends on T-086 (ready)
+- T-088 — depends on T-087 (ready)
 
 ## Open blockers
 

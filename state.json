@@ -4562,7 +4562,7 @@
    ""
   ]
  ],
- "next_id": 88,
+ "next_id": 89,
  "parked": [],
  "retired": [
   {
@@ -6969,6 +6969,32 @@
     "outcome": "apps/web/src/scaffold/seed.ts gains seedSlabHouse: level L00 at elevation 0, a core.slab (style SLAB-280) on a 10 x 8 m outline away from the world origin, four core.walls round it, one core.slabOpening stair void at a fixed [x, y], and three stored views by core.createView: 'Level 00 Plan' (cutHeight 1200), 'Level 00 Slab Plan' (cutHeight -140, inside the slab) and one elevation whose origin lies inside the house (T-076); a real-OCCT test shows what each view draws and that it follows edits",
     "risk": "normal",
     "title": "A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-088": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-087",
+    "done_when": [
+     "test-first: a vitest test of a pure selector in apps/web/src/view/ shows it returns every stored plan view in scene order, the chosen one when its id is present, the first when the chosen id was deleted, and the first elevation or null when there is none",
+     "revert-verified: making the selector ignore the chosen id turns the test red",
+     "App.tsx renders the picker (each option carrying data-view-id) and an elevation panel that is absent when no elevation is stored; a projection error in either panel is shown in it and not thrown; ?fixture=slab-house boots seedSlabHouse, and ?fixture=plan-house and ?fixture=door-window-house boot exactly as at main",
+     "no [frozen_surface] watched file and no [reseed] source changes"
+    ],
+    "from": "D-20261209-01",
+    "implements": "docs/design/P5_step3_slab_design.md §6 apps/web option b · docs/contracts/V1.0.0_spec.md §5.2 (one plan, one elevation) · apps/web/src/App.tsx:589-616 (the first-plan memo and its re-projection effect) and :218-230 (the ?fixture= boot) · apps/web/src/view/planPaths.ts (the pure-mapping test pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-07",
+    "outcome": "the plan panel gains a picker over every stored plan view (default the first, as at main), a second PlanPanel draws the first stored elevation, both re-projected through the same dispatchView effect on each version bump, and ?fixture=slab-house boots seedSlabHouse",
+    "risk": "normal",
+    "title": "apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit",
     "verify": "pnpm verify"
    },
    "status": "ready"

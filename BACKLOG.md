@@ -156,6 +156,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-085 | done | A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled | spec | box | normal | — |
 | T-086 | ready | A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types | backend | box | **high** | — |
 | T-087 | blocked | A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes | backend | box | normal | T-086 |
+| T-088 | blocked | apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit | frontend | box | normal | T-087 |
 
 ---
 
@@ -1118,6 +1119,18 @@ informational provenance.
 - done-when: no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse, seedDoorWindowHouse and every tools/browser-check script are byte-unchanged
 - verify: pnpm verify
 - depends-on: T-086 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-07
+- from: D-20261209-01
+
+### T-088 — apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit
+- outcome: the plan panel gains a picker over every stored plan view (default the first, as at main), a second PlanPanel draws the first stored elevation, both re-projected through the same dispatchView effect on each version bump, and ?fixture=slab-house boots seedSlabHouse
+- implements: docs/design/P5_step3_slab_design.md §6 apps/web option b · docs/contracts/V1.0.0_spec.md §5.2 (one plan, one elevation) · apps/web/src/App.tsx:589-616 (the first-plan memo and its re-projection effect) and :218-230 (the ?fixture= boot) · apps/web/src/view/planPaths.ts (the pure-mapping test pattern)
+- done-when: test-first: a vitest test of a pure selector in apps/web/src/view/ shows it returns every stored plan view in scene order, the chosen one when its id is present, the first when the chosen id was deleted, and the first elevation or null when there is none
+- done-when: revert-verified: making the selector ignore the chosen id turns the test red
+- done-when: App.tsx renders the picker (each option carrying data-view-id) and an elevation panel that is absent when no elevation is stored; a projection error in either panel is shown in it and not thrown; ?fixture=slab-house boots seedSlabHouse, and ?fixture=plan-house and ?fixture=door-window-house boot exactly as at main
+- done-when: no [frozen_surface] watched file and no [reseed] source changes
+- verify: pnpm verify
+- depends-on: T-087 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-07
 - from: D-20261209-01
 
