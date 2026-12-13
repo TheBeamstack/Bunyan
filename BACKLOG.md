@@ -157,6 +157,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-086 | ready | A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types | backend | box | **high** | — |
 | T-087 | blocked | A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes | backend | box | normal | T-086 |
 | T-088 | blocked | apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit | frontend | box | normal | T-087 |
+| T-089 | blocked | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
 
 ---
 
@@ -1133,6 +1134,18 @@ informational provenance.
 - depends-on: T-087 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-07
 - from: D-20261209-01
+
+### T-089 — A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes
+- outcome: a new tools/browser-check/slab-house.mjs boots apps/web with ?fixture=slab-house in desktop Chrome and proves the slab plan draws the slab and its stair void, the elevation draws the slab, and both redraw after agent edits, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-07 goal · docs/design/P5_step3_slab_design.md §6 · docs/contracts/V1.0.0_spec.md §5.2 · tools/browser-check/plan-view.mjs and door-window-schedule.mjs (the check pattern)
+- done-when: node tools/browser-check/slab-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> picks 'Level 00 Slab Plan' and asserts its paths carry the slab's and the void's data-element-id and no wall's, the default floor plan carries no slab path, and the elevation panel carries the slab's
+- done-when: through window.bunyan.execute it moves the void by core.setParams and the slab plan's void paths change, then moves a slab boundary vertex and the slab outline paths change, with no page reload and no view re-authored
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/slab-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-088 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-07
+- requires: browser
 
 ## Discovered
 

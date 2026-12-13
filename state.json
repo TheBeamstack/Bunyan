@@ -4562,7 +4562,7 @@
    ""
   ]
  ],
- "next_id": 89,
+ "next_id": 90,
  "parked": [],
  "retired": [
   {
@@ -6996,6 +6996,32 @@
     "risk": "normal",
     "title": "apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-089": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-088",
+    "done_when": [
+     "node tools/browser-check/slab-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> picks 'Level 00 Slab Plan' and asserts its paths carry the slab's and the void's data-element-id and no wall's, the default floor plan carries no slab path, and the elevation panel carries the slab's",
+     "through window.bunyan.execute it moves the void by core.setParams and the slab plan's void paths change, then moves a slab boundary vertex and the slab outline paths change, with no page reload and no view re-authored",
+     "no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body",
+     "a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes"
+    ],
+    "implements": "docs/MILESTONES.toml M-bunyan-07 goal · docs/design/P5_step3_slab_design.md §6 · docs/contracts/V1.0.0_spec.md §5.2 · tools/browser-check/plan-view.mjs and door-window-schedule.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-07",
+    "outcome": "a new tools/browser-check/slab-house.mjs boots apps/web with ?fixture=slab-house in desktop Chrome and proves the slab plan draws the slab and its stair void, the elevation draws the slab, and both redraw after agent edits, with no console error",
+    "requires": "browser",
+    "risk": "normal",
+    "title": "A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes",
+    "verify": "pnpm verify && node tools/browser-check/slab-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "ready"
   }
