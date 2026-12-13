@@ -155,6 +155,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-084 | done | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
 | T-085 | done | A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled | spec | box | normal | — |
 | T-086 | ready | A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types | backend | box | **high** | — |
+| T-087 | blocked | A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes | backend | box | normal | T-086 |
 
 ---
 
@@ -1107,6 +1108,18 @@ informational provenance.
 - milestone: M-bunyan-07
 - from: D-20261209-01
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-087 — A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes
+- outcome: apps/web/src/scaffold/seed.ts gains seedSlabHouse: level L00 at elevation 0, a core.slab (style SLAB-280) on a 10 x 8 m outline away from the world origin, four core.walls round it, one core.slabOpening stair void at a fixed [x, y], and three stored views by core.createView: 'Level 00 Plan' (cutHeight 1200), 'Level 00 Slab Plan' (cutHeight -140, inside the slab) and one elevation whose origin lies inside the house (T-076); a real-OCCT test shows what each view draws and that it follows edits
+- implements: docs/design/P5_step3_slab_design.md §6 (ruled A, D-20261209-01) and §0 M1-M5 (the measured counts) · docs/contracts/V1.0.0_spec.md §5.2 (one plan, one elevation) · docs/decisions.md D81 (cut-only plan and section) · packages/document/src/view.ts cutPlaneFor and straddlesPlane (read only) · apps/web/src/scaffold/seed.ts seedPlanHouse (the pattern)
+- done-when: test-first, red at main: a real-OCCT test seeds seedSlabHouse and projects each stored view: the floor plan draws the walls and no curve whose element is the slab; the slab plan draws the slab outline and the void's hole, every curve carrying the slab's or the void's element id, and no wall curve; the elevation draws curves of both slab layers
+- done-when: the same test moves the void by core.setParams and the slab plan's hole curves move by the same offset; moves one slab boundary vertex and the slab plan's outline follows while the void's hole stays put; each with no view re-authored (scene views deep-equal before and after)
+- done-when: revert-verified: giving the slab plan cutHeight 1200 turns the slab-plan assertion red (0 slab curves, §0 M1)
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse, seedDoorWindowHouse and every tools/browser-check script are byte-unchanged
+- verify: pnpm verify
+- depends-on: T-086 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-07
+- from: D-20261209-01
 
 ## Discovered
 

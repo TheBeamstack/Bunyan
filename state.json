@@ -4562,7 +4562,7 @@
    ""
   ]
  ],
- "next_id": 87,
+ "next_id": 88,
  "parked": [],
  "retired": [
   {
@@ -6943,6 +6943,32 @@
     "outcome": "packages/types/src gains core.slab (one extrude of the boundary per style layer listed bottom to top, each its own part <id>.<layer.name>, occupying [elevation - t, elevation] + heightOffset, IfcSlab loadBearing, exposedRefs top [cap-end] / bottom [cap-start] / middle []) and core.slabOpening (void-only, IfcOpeningElement, hosted on the top layer's cap-end, placed by at [x, y] world mm or centered, sweeping from 100 mm above that face through the full thickness + 200), both registered beside core.wall and core.opening",
     "risk": "high",
     "title": "A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-087": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-086",
+    "done_when": [
+     "test-first, red at main: a real-OCCT test seeds seedSlabHouse and projects each stored view: the floor plan draws the walls and no curve whose element is the slab; the slab plan draws the slab outline and the void's hole, every curve carrying the slab's or the void's element id, and no wall curve; the elevation draws curves of both slab layers",
+     "the same test moves the void by core.setParams and the slab plan's hole curves move by the same offset; moves one slab boundary vertex and the slab plan's outline follows while the void's hole stays put; each with no view re-authored (scene views deep-equal before and after)",
+     "revert-verified: giving the slab plan cutHeight 1200 turns the slab-plan assertion red (0 slab curves, §0 M1)",
+     "no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse, seedDoorWindowHouse and every tools/browser-check script are byte-unchanged"
+    ],
+    "from": "D-20261209-01",
+    "implements": "docs/design/P5_step3_slab_design.md §6 (ruled A, D-20261209-01) and §0 M1-M5 (the measured counts) · docs/contracts/V1.0.0_spec.md §5.2 (one plan, one elevation) · docs/decisions.md D81 (cut-only plan and section) · packages/document/src/view.ts cutPlaneFor and straddlesPlane (read only) · apps/web/src/scaffold/seed.ts seedPlanHouse (the pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-07",
+    "outcome": "apps/web/src/scaffold/seed.ts gains seedSlabHouse: level L00 at elevation 0, a core.slab (style SLAB-280) on a 10 x 8 m outline away from the world origin, four core.walls round it, one core.slabOpening stair void at a fixed [x, y], and three stored views by core.createView: 'Level 00 Plan' (cutHeight 1200), 'Level 00 Slab Plan' (cutHeight -140, inside the slab) and one elevation whose origin lies inside the house (T-076); a real-OCCT test shows what each view draws and that it follows edits",
+    "risk": "normal",
+    "title": "A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes",
     "verify": "pnpm verify"
    },
    "status": "ready"
