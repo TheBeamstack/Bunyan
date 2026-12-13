@@ -6914,7 +6914,7 @@
     "title": "A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled",
     "verify": "pnpm docs:check"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
