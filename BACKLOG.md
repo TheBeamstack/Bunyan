@@ -154,6 +154,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-083 | done | apps/web shows the stored door and window schedules as two tables that re-evaluate on every committed edit | frontend | box | normal | T-082 |
 | T-084 | done | A small practice's house gets its door and window schedule in desktop Chrome, counted live off the model and redrawn when the model changes | frontend | box | normal | T-083 |
 | T-085 | done | A layered floor slab, the opening that cuts it, and how the plan and elevation show it, are ruled | spec | box | normal | — |
+| T-086 | ready | A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types | backend | box | **high** | — |
 
 ---
 
@@ -1090,6 +1091,22 @@ informational provenance.
 - depends-on: — · area: spec · machine: box · risk: normal
 - note: design-first, like T-074 and T-077: the design and its D- are the deliverable; the core.slab type row (packages/types/src, a [reseed] source), the slab-house fixture row, the elevation panel row and the Chrome check row are cut after the ruling
 - milestone: M-bunyan-07
+
+### T-086 — A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types
+- outcome: packages/types/src gains core.slab (one extrude of the boundary per style layer listed bottom to top, each its own part <id>.<layer.name>, occupying [elevation - t, elevation] + heightOffset, IfcSlab loadBearing, exposedRefs top [cap-end] / bottom [cap-start] / middle []) and core.slabOpening (void-only, IfcOpeningElement, hosted on the top layer's cap-end, placed by at [x, y] world mm or centered, sweeping from 100 mm above that face through the full thickness + 200), both registered beside core.wall and core.opening
+- implements: docs/design/P5_step3_slab_design.md §1, §2a, §3a, §4a, §5a (ruled by D-20261209-01) · docs/contracts/V1.0.0_spec.md §4.1 (parts; anti-fuse), §5.1 Slab/Floor and Opening rows · docs/contracts/core_logic.md §3.6 · docs/decisions.md D12, D30, D45, D72, D84 · packages/types/src/wall.ts and opening.ts (the pattern; opening.ts:63-72 the void sweep) · tests/fixtures/bim-types.ts core.slab.v1 (test-only, the measured fixture)
+- done-when: test-first, real OCCT: a core.slab on a 10 x 8 m outline with style SLAB-280 (structure 250 + finish.floor 30) on a level at elevation 0 builds two parts whose z bounds are -280..-30 and -30..0 (§2a), heightOffset 500 moves both by +500, it classifies IfcSlab with loadBearing true, and each part's discipline comes from its layer
+- done-when: exposedRefs per §5a: the top layer declares [cap-end], the bottom layer [cap-start], a single-layer slab both, and the middle layer of a three-layer style [] (never absent)
+- done-when: a core.slabOpening on the top layer's cap-end at [x, y] builds no part, classifies IfcOpeningElement, and a plan cut inside each layer (cutHeight -140 and -15) shows the hole; after core.setParams moves the slab's boundary the hole stays at the same world position, a boundary that no longer covers it gives no hole while the slab still builds, and centered follows the top face's centre
+- done-when: a boundary with fewer than 3 points or self-intersecting is refused with a validation failure before any extrude
+- done-when: revert-verified: placing the slab at [elevation, elevation + t] turns the z-bounds assertion red
+- done-when: the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: **high**
+- note: risk high: packages/types/src is a [reseed] source; the slab's §2 placement is new geometry under a level
+- milestone: M-bunyan-07
+- from: D-20261209-01
+- command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
 
 ## Discovered
 

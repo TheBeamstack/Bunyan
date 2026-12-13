@@ -4562,7 +4562,7 @@
    ""
   ]
  ],
- "next_id": 86,
+ "next_id": 87,
  "parked": [],
  "retired": [
   {
@@ -6915,6 +6915,37 @@
     "verify": "pnpm docs:check"
    },
    "status": "done"
+  },
+  "T-086": {
+   "approved": "not asked: risk: high alone (R94)",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "commands": [
+     "uv run --directory tools/oracle seed-goldens ../../tests/goldens"
+    ],
+    "done_when": [
+     "test-first, real OCCT: a core.slab on a 10 x 8 m outline with style SLAB-280 (structure 250 + finish.floor 30) on a level at elevation 0 builds two parts whose z bounds are -280..-30 and -30..0 (§2a), heightOffset 500 moves both by +500, it classifies IfcSlab with loadBearing true, and each part's discipline comes from its layer",
+     "exposedRefs per §5a: the top layer declares [cap-end], the bottom layer [cap-start], a single-layer slab both, and the middle layer of a three-layer style [] (never absent)",
+     "a core.slabOpening on the top layer's cap-end at [x, y] builds no part, classifies IfcOpeningElement, and a plan cut inside each layer (cutHeight -140 and -15) shows the hole; after core.setParams moves the slab's boundary the hole stays at the same world position, a boundary that no longer covers it gives no hole while the slab still builds, and centered follows the top face's centre",
+     "a boundary with fewer than 3 points or self-intersecting is refused with a validation failure before any extrude",
+     "revert-verified: placing the slab at [elevation, elevation + t] turns the z-bounds assertion red",
+     "the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261209-01",
+    "implements": "docs/design/P5_step3_slab_design.md §1, §2a, §3a, §4a, §5a (ruled by D-20261209-01) · docs/contracts/V1.0.0_spec.md §4.1 (parts; anti-fuse), §5.1 Slab/Floor and Opening rows · docs/contracts/core_logic.md §3.6 · docs/decisions.md D12, D30, D45, D72, D84 · packages/types/src/wall.ts and opening.ts (the pattern; opening.ts:63-72 the void sweep) · tests/fixtures/bim-types.ts core.slab.v1 (test-only, the measured fixture)",
+    "machine": "box",
+    "milestone": "M-bunyan-07",
+    "note": "risk high: packages/types/src is a [reseed] source; the slab's §2 placement is new geometry under a level",
+    "outcome": "packages/types/src gains core.slab (one extrude of the boundary per style layer listed bottom to top, each its own part <id>.<layer.name>, occupying [elevation - t, elevation] + heightOffset, IfcSlab loadBearing, exposedRefs top [cap-end] / bottom [cap-start] / middle []) and core.slabOpening (void-only, IfcOpeningElement, hosted on the top layer's cap-end, placed by at [x, y] world mm or centered, sweeping from 100 mm above that face through the full thickness + 200), both registered beside core.wall and core.opening",
+    "risk": "high",
+    "title": "A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1
