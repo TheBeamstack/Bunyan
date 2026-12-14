@@ -6919,8 +6919,8 @@
   "T-086": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-086-a-layered-floor-slab-on-any-outline-and",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -6945,7 +6945,7 @@
     "title": "A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-087": {
    "approved": "",
