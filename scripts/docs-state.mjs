@@ -27,11 +27,16 @@ export function readCurrentState(root) {
   return readFileSync(join(root, 'docs/CURRENT_STATE.md'), 'utf8');
 }
 
-/** `§7 … §8` — the entry-abstract section, exclusive of the generated block. */
+/**
+ * `§7 … §8` — the entry-abstract section, exclusive of the generated block.
+ *
+ * §7 is retired from `docs/CURRENT_STATE.md` (a turn's handoff is its PR body, `$DIWAN/AGENTS.md`);
+ * a file without it has no live abstracts, and its last window is sealed at `ARCHIVE_TAG`.
+ */
 export function section7(src) {
   const start = src.indexOf('## §7 — Entry abstracts');
   const end = src.indexOf('## §8 — Generated');
-  if (start < 0) throw new Error('docs/CURRENT_STATE.md: §7 heading not found');
+  if (start < 0) return '';
   if (end < 0) throw new Error('docs/CURRENT_STATE.md: §8 heading not found');
   return src.slice(start, end);
 }
@@ -233,6 +238,18 @@ export function archiveText(root) {
   }
 }
 
+/** `docs/CURRENT_STATE.md` as sealed at `ARCHIVE_TAG`, with the last §7 — or '' if the tag is absent. */
+export function sealedCurrentState(root) {
+  try {
+    return execFileSync('git', ['-C', root, 'show', `${ARCHIVE_TAG}:docs/CURRENT_STATE.md`], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+  } catch {
+    return '';
+  }
+}
+
 /** `p` is in the working tree, or was archived at `ARCHIVE_TAG`. */
 export function existsOrArchived(root, p) {
   if (existsSync(join(root, p))) return true;
@@ -269,7 +286,9 @@ export function existsOrArchived(root, p) {
  */
 export function recordedAbstracts(root) {
   const live = parseAbstracts(readCurrentState(root));
-  const archive = archiveText(root);
+  const archive = live.length
+    ? archiveText(root)
+    : `${archiveText(root)}\n${section7(sealedCurrentState(root))}`;
   const archived = [];
   for (const line of archive.split(/\r?\n/)) {
     const nu = NEW_HEADING.exec(line);

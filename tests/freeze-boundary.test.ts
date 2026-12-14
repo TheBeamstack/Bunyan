@@ -438,9 +438,11 @@ describe('the baseline names an entry, not a position (T-024)', () => {
     expect(
       baselineEntryIssues({ _baselinedAtEntry: rotated.key, _baselinedAt: rotated.date }, recorded),
     ).toEqual([]);
-    // …and the archive is what makes that true, not the function being lenient.
+    // …and the archive is what makes that true, not the function being lenient. (§7 is retired, so
+    // `live` is empty; the record without the key stands in for it.)
+    const without = recorded.filter((a) => a.key !== rotated.key);
     expect(
-      baselineEntryIssues({ _baselinedAtEntry: rotated.key, _baselinedAt: rotated.date }, live),
+      baselineEntryIssues({ _baselinedAtEntry: rotated.key, _baselinedAt: rotated.date }, without),
     ).toEqual([`_baselinedAtEntry ${String(rotated.key)} names no abstract in the record`]);
   });
 

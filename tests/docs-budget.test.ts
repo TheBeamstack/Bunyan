@@ -16,7 +16,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   BUDGET,
-  ABSTRACT_FIELDS,
   readCurrentState,
   section7,
   parseAbstracts,
@@ -26,8 +25,7 @@ import {
   existsOrArchived,
   entryBodies,
   unindexedBodies,
-  generatedBlock,
-  MARKERS,
+  sealedCurrentState,
   type EntryAbstract,
 } from '../scripts/docs-state.mjs';
 
@@ -102,34 +100,6 @@ describe('the handoff docs stay within budget', () => {
 });
 
 describe('every §7 abstract is well formed', () => {
-  it('there is at least one abstract', () => {
-    expect(abstracts.length).toBeGreaterThan(0);
-  });
-
-  it('carries all mandatory fields — FOUND and OWES are the point of the schema', () => {
-    // ⚠ These two fields did not exist before 2026-07-31. What a recent entry uniquely contributes
-    // is *what is now known that was not* and *what is owed to whom* — and both used to be buried
-    // inside 12–22 KB of prose where an agent could pass straight over them.
-    for (const a of abstracts) {
-      for (const f of ABSTRACT_FIELDS) {
-        expect(
-          Object.keys(a.fields),
-          `Entry ${String(a.key)} is missing the ${f}: field`,
-        ).toContain(f);
-        expect(
-          a.fields[f]?.length ?? 0,
-          `Entry ${String(a.key)}'s ${f}: field is empty`,
-        ).toBeGreaterThan(0);
-      }
-    }
-  });
-
-  it('declares a RISK the freeze gate understands', () => {
-    for (const a of abstracts) {
-      expect(a.fields.RISK, `Entry ${String(a.key)}`).toMatch(/^(additive|contract-touching)/);
-    }
-  });
-
   it('points at a body that exists, and every body has an abstract or is archived', () => {
     for (const a of abstracts) {
       const p = (a.fields.FULL ?? '').replace(/`/g, '').trim();
@@ -225,53 +195,6 @@ describe('every §7 abstract is well formed', () => {
     expect(outOfDateOrder(sameDay('T-002', 'T-001'))).toEqual([]);
   });
 
-  /* ============================================================================================
-   * ⚠⚠ THE AUTHOR MUST NOT MERGE THEIR OWN ENTRY — the hole Entry 74 fell through.
-   * ========================================================================================= */
-
-  /**
-   * ⚠⚠ WHAT THIS CATCHES, AND WHY IT IS WORTH A TEST.
-   *
-   * The owner ruled (`git show 5a4b9aa:docs/design/handoff_system_design.md` §11, decision 5) that **the REVIEWING agent merges**
-   * an additive PR. The reviewer is by construction a LATER session — `REVIEW.md`'s own justification
-   * is that *"a fresh session has genuinely lost the author's working state, which is what makes a
-   * self-review worth doing at all."* So an entry is supposed to land as an OPEN PR and be merged by
-   * the session that follows it.
-   *
-   * **Entry 74 was merged by its own author, minutes after opening it, and nothing objected.** The
-   * prompt's step 3 says *"RISK: additive + approving + CI green → MERGE it"* without scoping "it" to
-   * the PR that existed at t=0, and step 10(b) ended at `gh pr create` without ever saying *stop*.
-   * Composed, those two read as permission. The ruling that forbids it lived only in the design doc —
-   * §1e's *"a copy is a claim nobody will re-read"*, one more time.
-   *
-   * THE CHECK: the `AWAITING REVIEW` marker means *"this entry is the currently-open PR."* Only the
-   * NEWEST abstract may carry it. The moment a later entry exists, the earlier one must have been
-   * reviewed — so a stale marker proves either that step 3 was skipped, or that the author merged
-   * their own work and never came back to record who reviewed it.
-   *
-   * ⚠ It cannot fire in the session that commits the violation — merging is a GitHub action, invisible
-   * to a test in this repo. It fires at the NEXT entry, which is the first moment the evidence exists
-   * locally. That is late, but it is not useless: it is exactly how the *"nine of eighteen rules
-   * dirty"* sweeps were caught, and it converts a silent lapse into a loud one.
-   */
-  it('⚠⚠ only the NEWEST entry may be AWAITING REVIEW — the author never merges their own', () => {
-    const newest = newestAbstract(abstracts);
-    for (const a of abstracts) {
-      if (a.n === newest.n) continue;
-      const review = reviewText(a);
-      // Entries written before the PR flow existed are exempt, and say so in those words.
-      if (/pre-dates the PR flow/i.test(review)) continue;
-      expect(
-        /AWAITING REVIEW/i.test(review),
-        `Entry ${String(a.key)} still says AWAITING REVIEW, but entry ${String(newest.key)} exists.\n` +
-          `Either step 3 was skipped, or entry ${String(a.key)} was merged by its own author.\n` +
-          `The reviewing session must rewrite entry ${String(a.key)}'s REVIEW: line to record who reviewed ` +
-          `it and what they found.\n` +
-          `  REVIEW: ${review}`,
-      ).toBe(false);
-    }
-  });
-
   /**
    * ⚠⚠ THE GUARD ABOVE READ ONLY THE FIELD'S FIRST PHYSICAL LINE — found by Entry 76's review.
    *
@@ -317,32 +240,6 @@ describe('every §7 abstract is well formed', () => {
     // ...and the field is still ONE entry's worth: the next abstract must not bleed into it.
     expect(reviewText(stale as EntryAbstract)).not.toMatch(/§8|Generated/);
   });
-});
-
-describe('the generated blocks are present and current', () => {
-  it('docs/CURRENT_STATE.md §8 has been generated', () => {
-    const g = generatedBlock(src, MARKERS.state.begin, MARKERS.state.end);
-    expect(g, 'docs/CURRENT_STATE.md is missing its GENERATED markers').not.toBeNull();
-    expect(
-      g!.body,
-      'docs/CURRENT_STATE.md §8 has never been generated — run `pnpm state`.',
-    ).not.toMatch(/not yet generated/);
-    expect(g!.body).toMatch(/newest entry/);
-  });
-
-  it('§8 agrees with §7 about which entry is newest', () => {
-    // The one place the generator and the hand-written section can disagree. If they do, someone
-    // hand-edited §8 or added an abstract without re-running `pnpm state`.
-    const g = generatedBlock(src, MARKERS.state.begin, MARKERS.state.end)!;
-    const newest = newestAbstract(abstracts);
-    expect(g.body, `§8 does not name entry ${newest.id} as newest — run \`pnpm state\`.`).toContain(
-      `${newest.id} (${newest.seat}`,
-    );
-  });
-
-  // ⚠⚠ SUPERSEDED 2026-08-14 (D82, Entry 91): 'both prompts still carry their FRESH markers' is
-  // retired along with the §2 DYNAMIC block it guarded. Prompts are stateless now — see
-  // `docs/CURRENT_STATE.md §1d` and `AGENTS.md` for what replaced the mechanism this test protected.
 });
 
 describe('the doc tree is intact', () => {
@@ -448,8 +345,10 @@ describe('the entry key collides, and every collision is a turn-PAIR', () => {
 });
 
 describe('the doc parser reads the file as it is CHECKED OUT, not as it was committed', () => {
-  const lf = src.replace(/\r?\n/g, '\n');
-  const crlf = src.replace(/\r?\n/g, '\r\n');
+  // §7 is retired from the live file; the parser is measured on the last real §7, sealed at the tag.
+  const sealed = sealedCurrentState(ROOT);
+  const lf = sealed.replace(/\r?\n/g, '\n');
+  const crlf = sealed.replace(/\r?\n/g, '\r\n');
   const identity = (a: EntryAbstract) => `${a.n}|${a.date}|${a.agent}|${a.headline}`;
 
   it('finds the same abstracts whichever line ending the working tree has', () => {
