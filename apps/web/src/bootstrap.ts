@@ -38,6 +38,8 @@ import {
   curtainWallMullionType,
   curtainWallPanelType,
   openingType,
+  slabOpeningType,
+  slabType,
   wallType,
 } from '@bunyan/types';
 
@@ -67,6 +69,8 @@ import type { QueryGateway } from './tool/QueryGateway';
 const SHIPPED_TYPES = [
   wallType,
   openingType,
+  slabType,
+  slabOpeningType,
   curtainWallType,
   curtainWallColumnType,
   curtainWallPanelType,
