@@ -7133,7 +7133,7 @@
     "title": "A small house's two rooms are measured from the walls around them and re-measured when the partition moves",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
