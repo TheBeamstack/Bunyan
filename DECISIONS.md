@@ -771,6 +771,24 @@
 - free-text: D-20261209-01 is answered (slab-plan) in the same relay, so the wait ends at once.
 - answered: 2026-12-12T23:34Z
 
+## D-20261215-01 how a small practice's house shows its named rooms in the app
+- opened: 2026-12-15T07:01Z
+- by: brahim
+- item: M-bunyan-08
+- asks: whether M-bunyan-08 shows each room as a rooms list beside the plan, as a name, number and area label drawn on the plan, or both
+- context: M-bunyan-08 gives each room (a Space) a name, a number and a floor area measured live from its walls. The measuring is already built; T-090 and T-091 make it work on a seeded house and need no answer.
+    The last two rows, the app's display and its desktop-Chrome check, depend on how rooms are shown.
+    list: a rooms panel beside the plan, one line per room (number, name, area), the same shape as the door and window schedule; the cheapest option.
+    plan-label: each room's name, number and area drawn inside the room on the plan, drawn by the app only, so the frozen document contract is unchanged.
+    both: the panel and the labels, about one more builder turn.
+    Either way, area is shown in m2 to two decimals and a room the walls do not close reads 'not enclosed', never 0; say otherwise in free-text.
+- options: list | plan-label | both
+- default-if-silent: list
+- expires: 2026-12-22
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
