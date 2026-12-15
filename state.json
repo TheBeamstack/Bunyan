@@ -7089,7 +7089,7 @@
    "blockers": [],
    "branch": "task/T-090-a-space-s-seed-point-is-set-through-core",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 166,
    "spec": {
     "area": "backend",
     "done_when": [
@@ -7107,7 +7107,7 @@
     "title": "A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-091": {
    "approved": "",
