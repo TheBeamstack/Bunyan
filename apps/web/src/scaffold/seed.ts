@@ -366,12 +366,15 @@ export interface RoomHouse {
   readonly door: ElementId;
   /** The Spaces west and east of the partition. */
   readonly spaces: readonly [string, string];
+  /** The stored `Level 00 Plan` (T-092). */
+  readonly planId: string;
 }
 
 /**
  * The two-room fixture house (T-091, `P5_step1_room_bounding_design.md` §7): a 10 x 8 m shell of
  * `EXT-315` walls on L00, a 100 mm partition at x = 4000 whose ends land mid-span on the south and north
- * walls (the D69 T-junction), a door in the partition, L01 above, and a named Space either side.
+ * walls (the D69 T-junction), a door in the partition, L01 above, a named Space either side and a plan
+ * cut at 1200 mm. Booted by `?fixture=room-house` (T-092).
  */
 export async function seedRoomHouse(doc: DocumentContext): Promise<RoomHouse> {
   await seedWallStyle(doc);
@@ -440,13 +443,18 @@ export async function seedRoomHouse(doc: DocumentContext): Promise<RoomHouse> {
     });
     return id;
   };
-  return {
-    walls,
-    partition,
-    door,
-    spaces: [
-      await space('S01', 'Living', '001', [2000, 4000]),
-      await space('S02', 'Bedroom', '002', [7000, 4000]),
-    ],
-  };
+  const spaces = [
+    await space('S01', 'Living', '001', [2000, 4000]),
+    await space('S02', 'Bedroom', '002', [7000, 4000]),
+  ] as const;
+  const planId = (
+    await doc.execute('core.createView', {
+      kind: 'plan',
+      name: 'Level 00 Plan',
+      scale: 100,
+      levelId: 'L00',
+      cutHeight: 1200,
+    })
+  ).changes[0]!.id;
+  return { walls, partition, door, spaces, planId };
 }

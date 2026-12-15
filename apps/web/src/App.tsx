@@ -24,7 +24,13 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 
 import { bootstrap } from './bootstrap';
 import type { BunyanApp, InitialDocument } from './bootstrap';
-import { seedDemoScene, seedDoorWindowHouse, seedPlanHouse, seedSlabHouse } from './scaffold/seed';
+import {
+  seedDemoScene,
+  seedDoorWindowHouse,
+  seedPlanHouse,
+  seedRoomHouse,
+  seedSlabHouse,
+} from './scaffold/seed';
 import {
   createStore,
   docName,
@@ -62,6 +68,8 @@ import { PropertyPanel } from './ui/PropertyPanel';
 import { LicensesScreen } from './ui/LicensesScreen';
 import { PlanPanel } from './ui/PlanPanel';
 import { SchedulePanel, type ScheduleEntry } from './ui/SchedulePanel';
+import { RoomsPanel, type RoomEntry } from './ui/RoomsPanel';
+import { roomLine } from './view/roomList';
 import { formatError, isSuperseded } from './edit/runner';
 import { createDocLock, type DocLock } from './edit/docLock';
 import { pickViews } from './view/viewPick';
@@ -222,7 +230,7 @@ export function App() {
         if (initial === undefined) {
           // `?fixture=plan-house` seeds the plan-view fixture (T-075, `tools/browser-check/plan-view.mjs`);
           // `?fixture=door-window-house` the door and window schedule house (T-082/T-083);
-          // `?fixture=slab-house` the slab house (T-087/T-088).
+          // `?fixture=slab-house` the slab house (T-087/T-088); `?fixture=room-house` the two-room house (T-092).
           const fixture = new URLSearchParams(window.location.search).get('fixture');
           selectId =
             fixture === 'plan-house'
@@ -231,7 +239,9 @@ export function App() {
                 ? (await seedDoorWindowHouse(bunyan.doc)).walls[0]!
                 : fixture === 'slab-house'
                   ? (await seedSlabHouse(bunyan.doc)).slab
-                  : await seedDemoScene(bunyan.doc);
+                  : fixture === 'room-house'
+                    ? (await seedRoomHouse(bunyan.doc)).walls[0]!
+                    : await seedDemoScene(bunyan.doc);
         } else {
           // An opened file: select its first element so the panel has something to show.
           selectId = Object.keys(bunyan.doc.scene.elements)[0] ?? null;
@@ -644,6 +654,47 @@ export function App() {
     };
   }, [app, version, docLock]);
 
+  const [rooms, setRooms] = useState<readonly RoomEntry[]>([]);
+
+  /**
+   * Every Space, re-measured on every committed edit as the schedules are (design §1: the room is a query,
+   * nothing stored). Under the doc lock so no edit lands mid-measure. One Space's error is shown on its
+   * own line and costs no other.
+   */
+  useEffect(() => {
+    if (app === null) {
+      setRooms([]);
+      return;
+    }
+    let live = true;
+    const spaces = Object.values(app.doc.scene.containers).filter((c) => c.kind === 'space');
+    void Promise.all(
+      spaces.map((space) =>
+        docLock
+          .run(() => Promise.resolve().then(() => app.doc.roomMetrics(space.id)))
+          .then(
+            (metrics): RoomEntry => ({
+              spaceId: space.id,
+              name: space.name,
+              line: roomLine(space, metrics),
+              error: null,
+            }),
+            (error: unknown): RoomEntry => ({
+              spaceId: space.id,
+              name: space.name,
+              line: null,
+              error: formatError(error),
+            }),
+          ),
+      ),
+    ).then((entries) => {
+      if (live) setRooms(entries);
+    });
+    return () => {
+      live = false;
+    };
+  }, [app, version, docLock]);
+
   // Quantities for the selected element — measured from the B-Rep (async), refreshed on every edit.
   useEffect(() => {
     if (app === null || selected === null) {
@@ -959,6 +1010,7 @@ export function App() {
               isElement={isElement}
             />
           )}
+          {app !== null && <RoomsPanel rooms={rooms} />}
           {app !== null && <SchedulePanel schedules={schedules} />}
           <ProblemsPanel
             unbuildable={problems.unbuildable}
