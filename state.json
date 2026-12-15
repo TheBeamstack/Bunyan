@@ -1058,7 +1058,7 @@
   },
   "B-20261215-01": {
    "by": "stop-rule",
-   "cleared": "-",
+   "cleared": "2026-12-15T04:03Z",
    "item": "lane bunyan",
    "key": "515c62f610f7",
    "need": "steward: remove what makes agent_merge.py refuse in this lane",
