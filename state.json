@@ -6988,7 +6988,7 @@
    "blockers": [],
    "branch": "task/T-088-apps-web-lets-the-user-pick-which-plan-t",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 164,
    "spec": {
     "area": "frontend",
     "depends_on": "T-087",
@@ -7007,7 +7007,7 @@
     "title": "apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-089": {
    "approved": "",
