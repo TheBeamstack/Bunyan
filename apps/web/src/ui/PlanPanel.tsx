@@ -18,6 +18,7 @@ export function PlanPanel({
   name,
   result,
   error,
+  isElement,
   children,
 }: {
   /** The panel's heading, `Plan` or `Elevation` (T-088); any `ViewResult` draws the same way. */
@@ -26,10 +27,12 @@ export function PlanPanel({
   readonly name: string | null;
   readonly result: ViewResult | null;
   readonly error: string | null;
+  /** Whether an id is an authored element — a void's hole edges are drawn as the void's (`planPaths`). */
+  readonly isElement?: (id: string) => boolean;
   /** Controls under the heading — the plan picker. */
   readonly children?: ReactNode;
 }) {
-  const paths = result === null ? [] : planPaths(result);
+  const paths = result === null ? [] : planPaths(result, isElement);
   const bounds = planBounds(paths);
   return (
     <section className="panel-section plan-panel" data-view-kind={title.toLowerCase()}>

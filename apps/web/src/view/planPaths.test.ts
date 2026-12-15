@@ -65,6 +65,35 @@ describe('planPaths — every drawn point equals the ViewResult point it came fr
     expect(planPaths(result([curve('a', [1, 2]), curve('b', [])]))).toEqual([]);
   });
 
+  // T-089: the slab plan's stair-void edges are cut from the SLAB's parts, so the kernel reports them
+  // under the slab's `elementId`; only `ref.nodeId` says the void made them. Revert-verify: drawing
+  // `elementId` alone turns this red (the void draws no path of its own).
+  it('attributes an edge an authored void made to that void, and every other edge to its element', () => {
+    const cut = (elementId: string, nodeId: string): ViewCurve => ({
+      elementId,
+      rootId: elementId,
+      curve: {
+        kind: 'cut',
+        points: [0, 0, 1, 1],
+        closed: false,
+        ref: { nodeId, kind: 'face', role: 'lateral', occurrence: 0 },
+      },
+    });
+    const authored = new Set(['slab', 'void']);
+    const paths = planPaths(
+      result([
+        cut('slab', 'slab.structure'),
+        cut('slab', 'void'),
+        cut('slab', 'slab'),
+        curve('w', [0, 0, 1, 1]),
+      ]),
+      (id) => authored.has(id),
+    );
+    expect(paths.map((p) => p.elementId)).toEqual(['slab', 'void', 'slab', 'w']);
+    // A node that is no authored element (a part, a derived child) never re-attributes.
+    expect(planPaths(result([cut('slab', 'void')]), () => false)[0]!.elementId).toBe('slab');
+  });
+
   it('bounds cover every drawn point, and an empty drawing has none', () => {
     const paths = planPaths(result([curve('a', [-10, 5, 30, -2]), curve('b', [0, 40, 1, 1])]));
     expect(planBounds(paths)).toEqual({ minX: -10, minY: -2, maxX: 30, maxY: 40 });
