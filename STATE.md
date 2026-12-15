@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-093 (claimed) — T-094
+next: reviewer (box): PR #169 — T-093
 
 ## Claims
 
-- T-093 zayd on task/T-093-apps-web-draws-each-room-s-number-name-a
+none
 
 ## Review
 
-none
+- T-093 PR #169 by zayd — reviewer (box): PR #169
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-094 — depends on T-093 (claimed)
+- T-094 — depends on T-093 (review)
 
 ## Open blockers
 

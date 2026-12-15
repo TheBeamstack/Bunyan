@@ -161,7 +161,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-090 | done | A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute | backend | box | normal | — |
 | T-091 | done | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
 | T-092 | done | apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit | frontend | box | normal | T-091 |
-| T-093 | claimed | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
+| T-093 | review | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
 | T-094 | blocked | A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves | frontend | box | normal | T-093 |
 
 ---
