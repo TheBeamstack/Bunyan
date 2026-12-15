@@ -158,6 +158,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-087 | done | A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes | backend | box | normal | T-086 |
 | T-088 | done | apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit | frontend | box | normal | T-087 |
 | T-089 | done | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
+| T-090 | ready | A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute | backend | box | normal | — |
 
 ---
 
@@ -1146,6 +1147,18 @@ informational provenance.
 - depends-on: T-088 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-07
 - requires: browser
+
+### T-090 — A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute
+- outcome: core.createContainer and core.updateContainer take an optional location ([x, y] in the Level's plane, mm, entities.ts:219-224) for a space, using an existing arg kind, so DocumentContext.roomMetrics measures a Space authored only through execute
+- implements: docs/design/P5_step1_room_bounding_design.md §0, §6 and the Q3/Q4 rulings · packages/document/src/entities.ts:198-232 (the Space, read only) · packages/document/src/commands.ts core.createContainer (:1401-1438) and core.updateContainer (:1851-1878) · packages/document/src/room.ts assembleRoomInput (:398-431) · packages/document/src/schema.ts the existing 'array' arg kind (read only) · docs/decisions.md D35, D55
+- done-when: test-first, red at main: a level, four walls and core.createContainer {kind:'space', parentId, name, number, location} through execute give a roomMetrics area equal to the hand-computed inner-finish-face area
+- done-when: core.updateContainer {location} moving the seed outside the walls gives {enclosed:false}, and undo restores the previous location and area
+- done-when: a location that is not two finite numbers is refused with a validation failure before any edit
+- done-when: revert-verified: dropping location from the created container turns the area assertion red
+- done-when: no [frozen_surface] watched file changes (schema.ts and entities.ts untouched: only an existing arg kind is used) and no [reseed] source changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-08
 
 ## Discovered
 
