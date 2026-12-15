@@ -10,7 +10,6 @@ diwan    = "../diwan"
 state     = "docs/CURRENT_STATE.md"
 backlog   = "docs/BACKLOG.md"
 docs      = "docs"
-lock      = "docs/.turn-lock"
 stop      = "docs/.loop-stop"          # the live kill switch, named by both orchestrator prompts
 seats     = "docs/seats/README.md"     # diwan's `read_registry` gates claims on this copy
 blockers  = "docs/BLOCKERS.md"
@@ -35,9 +34,30 @@ allow = ["Bash(uv *)", "Bash(podman *)"]
 read_dirs = ["/home/brahim/occt-wasm-spike"]
 
 [review]
-# D88: a `risk: high` row gets two review turns in separate sessions. Not owner-gated — step 2 merges.
+# R94: a diff touching `high` gets two review turns in separate sessions. Not owner-gated — step 2 merges.
+# `high` is `[frozen_surface] watched` plus the kernel packages.
 two_step_high_risk = true
 step1_label        = "review/step-1"
+high = [
+  "packages/protocol/src/subshape.ts",
+  "packages/protocol/src/ops.ts",
+  "packages/protocol/src/envelope.ts",
+  "packages/protocol/src/failures.ts",
+  "packages/protocol/src/mesh.ts",
+  "packages/protocol/src/version.ts",
+  "packages/document/src/entities.ts",
+  "packages/document/src/scene.ts",
+  "packages/document/src/schema.ts",
+  "packages/document/src/types.ts",
+  "packages/document/src/undo.ts",
+  "packages/document/src/revision.ts",
+  "packages/document/src/documentation.ts",
+  "packages/document/src/families.ts",
+  "packages/document/src/systems.ts",
+  "packages/document/src/designoptions.ts",
+  "packages/kernel-core/",
+  "packages/kernel-occt/",
+]
 
 # R47: evidence = the paths this lane's steward cycle changes (routing/sequencing work, no task branch).
 [cycle]

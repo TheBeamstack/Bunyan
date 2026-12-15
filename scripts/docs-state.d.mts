@@ -109,6 +109,7 @@ export declare function existsOrArchived(root: string, p: string): boolean;
 
 export declare function readCurrentState(root: string): string;
 export declare function section7(src: string): string;
+export declare function sealedCurrentState(root: string): string;
 export declare function parseAbstracts(src: string): EntryAbstract[];
 /**
  * The highest-numbered abstract. **Throws** on an empty array rather than returning `null` — see the

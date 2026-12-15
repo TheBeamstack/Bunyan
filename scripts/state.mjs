@@ -3,7 +3,8 @@
 
 /**
  * `pnpm state` — regenerate the machine-knowable facts into `docs/CURRENT_STATE.md` §8, between the
- * GENERATED markers, and nothing else.
+ * GENERATED markers, and nothing else. Once §7/§8 are retired from that file, only `--rebaseline` writes
+ * anything (the baseline, naming the newest abstract sealed at `ARCHIVE_TAG`); every mode exits 0.
  *
  * Usage:
  *   pnpm state                 measure and write §8
@@ -45,6 +46,8 @@ import {
   BUDGET,
   entryBodies,
   generatedBlock,
+  section7,
+  sealedCurrentState,
 } from './docs-state.mjs';
 
 const SELF_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -207,7 +210,11 @@ const {
 // ── the docs ─────────────────────────────────────────────────────────────────────────────────────
 const csPath = join(ROOT, 'docs/CURRENT_STATE.md');
 let cs = readFileSync(csPath, 'utf8');
-const abstracts = parseAbstracts(cs);
+// §7 and §8 are retired from `docs/CURRENT_STATE.md` (a turn's handoff is its PR body). Without a §7
+// heading the newest abstract is the last one sealed at `ARCHIVE_TAG`, as `recordedAbstracts` reads it,
+// so `--rebaseline` still names an entry the freeze gate resolves; with no tag it still throws below.
+const retired = section7(cs) === '';
+const abstracts = parseAbstracts(retired ? sealedCurrentState(ROOT) : cs);
 // ⚠ THROWS on an empty parse rather than writing `(none)` / `ENTRY ?` into main's prompt — see
 // `newestAbstract` in `docs-state.mjs` for the failure it is standing in front of (Entry 80).
 const newest = newestAbstract(abstracts);
@@ -229,6 +236,13 @@ if (rebaselining) {
     `⚠ frozen-surface baseline REWRITTEN (${next._declarationCount} declarations, entry ${next._baselinedAtEntry}). ` +
       'This is owner-gated after the freeze.',
   );
+}
+// With §7 retired there is no §8 to write or to compare against: the RISK verdict is the reserved-class
+// label (`reserved-classes.mjs`), and `--rebaseline` has done its one write above.
+if (retired) {
+  console.log(`✔ §7/§8 retired from docs/CURRENT_STATE.md — nothing to regenerate.`);
+  console.log(`  newest sealed entry ${newest.id} (${newest.seat}) · RISK: ${riskLabel}`);
+  process.exit(0);
 }
 const bodies = entryBodies(ROOT);
 // ⚠ NORMALISE CRLF BEFORE MEASURING, so §8 reports the same number the gate enforces. A CRLF working
