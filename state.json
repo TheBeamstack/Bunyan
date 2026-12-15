@@ -6945,7 +6945,7 @@
     "title": "A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-087": {
    "approved": "",
