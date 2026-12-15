@@ -24,7 +24,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 
 import { bootstrap } from './bootstrap';
 import type { BunyanApp, InitialDocument } from './bootstrap';
-import { seedDemoScene, seedDoorWindowHouse, seedPlanHouse } from './scaffold/seed';
+import { seedDemoScene, seedDoorWindowHouse, seedPlanHouse, seedSlabHouse } from './scaffold/seed';
 import {
   createStore,
   docName,
@@ -63,7 +63,8 @@ import { LicensesScreen } from './ui/LicensesScreen';
 import { PlanPanel } from './ui/PlanPanel';
 import { SchedulePanel, type ScheduleEntry } from './ui/SchedulePanel';
 import { formatError, isSuperseded } from './edit/runner';
-import { createDocLock } from './edit/docLock';
+import { createDocLock, type DocLock } from './edit/docLock';
+import { pickViews } from './view/viewPick';
 import { buildKeepLive } from './view/keepLive';
 import type { CameraView } from './view/keepLive';
 import type { Dispatch } from './edit/runner';
@@ -220,14 +221,17 @@ export function App() {
         let selectId: ElementId | null;
         if (initial === undefined) {
           // `?fixture=plan-house` seeds the plan-view fixture (T-075, `tools/browser-check/plan-view.mjs`);
-          // `?fixture=door-window-house` the door and window schedule house (T-082/T-083).
+          // `?fixture=door-window-house` the door and window schedule house (T-082/T-083);
+          // `?fixture=slab-house` the slab house (T-087/T-088).
           const fixture = new URLSearchParams(window.location.search).get('fixture');
           selectId =
             fixture === 'plan-house'
               ? await seedPlanHouse(bunyan.doc)
               : fixture === 'door-window-house'
                 ? (await seedDoorWindowHouse(bunyan.doc)).walls[0]!
-                : await seedDemoScene(bunyan.doc);
+                : fixture === 'slab-house'
+                  ? (await seedSlabHouse(bunyan.doc)).slab
+                  : await seedDemoScene(bunyan.doc);
         } else {
           // An opened file: select its first element so the panel has something to show.
           selectId = Object.keys(bunyan.doc.scene.elements)[0] ?? null;
@@ -586,40 +590,14 @@ export function App() {
     [dragTargets, dispatch],
   );
 
-  /** The first stored plan view — what the plan panel draws. */
-  const planView = useMemo<ViewDescriptor | null>(() => {
-    if (app === null) return null;
-    return Object.values(app.doc.scene.views ?? {}).find((v) => v.kind === 'plan') ?? null;
-  }, [app, version]);
-  const [plan, setPlan] = useState<{
-    readonly result: ViewResult | null;
-    readonly error: string | null;
-  }>({ result: null, error: null });
-
-  /**
-   * The plan, re-projected through the views registry on every committed edit (imp plan :752 — the
-   * plan updates when the model changes). Under the doc lock: `projectView` FORCEs the build (D66 §3c).
-   */
-  useEffect(() => {
-    if (app === null || planView === null) {
-      setPlan({ result: null, error: null });
-      return;
-    }
-    let live = true;
-    docLock
-      .run(() => dispatchView(app.doc.registries, app.doc, planView))
-      .then(
-        (result) => {
-          if (live) setPlan({ result, error: null });
-        },
-        (error: unknown) => {
-          if (live) setPlan({ result: null, error: formatError(error) });
-        },
-      );
-    return () => {
-      live = false;
-    };
-  }, [app, planView, version, docLock]);
+  /** The plan the picker chose (T-088); `null` or a deleted id falls back to the first plan. */
+  const [chosenPlanId, setChosenPlanId] = useState<string | null>(null);
+  const views = useMemo(
+    () => pickViews(app?.doc.scene.views, chosenPlanId),
+    [app, chosenPlanId, version],
+  );
+  const plan = useProjection(app, views.plan, version, docLock);
+  const elevation = useProjection(app, views.elevation, version, docLock);
 
   const [schedules, setSchedules] = useState<readonly ScheduleEntry[]>([]);
 
@@ -944,7 +922,32 @@ export function App() {
             />
           )}
           {app !== null && (
-            <PlanPanel name={planView?.name ?? null} result={plan.result} error={plan.error} />
+            <PlanPanel name={views.plan?.name ?? null} result={plan.result} error={plan.error}>
+              {views.plans.length > 0 && (
+                <select
+                  className="plan-picker"
+                  aria-label="Choose plan view"
+                  value={views.plan?.id ?? ''}
+                  onChange={(e) => {
+                    setChosenPlanId(e.target.value);
+                  }}
+                >
+                  {views.plans.map((v) => (
+                    <option key={v.id} value={v.id} data-view-id={v.id}>
+                      {v.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </PlanPanel>
+          )}
+          {app !== null && views.elevation !== null && (
+            <PlanPanel
+              title="Elevation"
+              name={views.elevation.name}
+              result={elevation.result}
+              error={elevation.error}
+            />
           )}
           {app !== null && <SchedulePanel schedules={schedules} />}
           <ProblemsPanel
@@ -1025,6 +1028,44 @@ export function App() {
       )}
     </div>
   );
+}
+
+/**
+ * One stored view, re-projected through the views registry on every committed edit (imp plan :752 —
+ * the plan updates when the model changes). Under the doc lock: `projectView` FORCEs the build (D66
+ * §3c). A projection error is returned for the panel to show, never thrown.
+ */
+function useProjection(
+  app: BunyanApp | null,
+  view: ViewDescriptor | null,
+  version: number,
+  docLock: DocLock,
+): { readonly result: ViewResult | null; readonly error: string | null } {
+  const [projection, setProjection] = useState<{
+    readonly result: ViewResult | null;
+    readonly error: string | null;
+  }>({ result: null, error: null });
+  useEffect(() => {
+    if (app === null || view === null) {
+      setProjection({ result: null, error: null });
+      return;
+    }
+    let live = true;
+    docLock
+      .run(() => dispatchView(app.doc.registries, app.doc, view))
+      .then(
+        (result) => {
+          if (live) setProjection({ result, error: null });
+        },
+        (error: unknown) => {
+          if (live) setProjection({ result: null, error: formatError(error) });
+        },
+      );
+    return () => {
+      live = false;
+    };
+  }, [app, view, version, docLock]);
+  return projection;
 }
 
 /**
