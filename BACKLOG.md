@@ -160,6 +160,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-089 | done | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
 | T-090 | done | A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute | backend | box | normal | — |
 | T-091 | done | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
+| T-092 | ready | apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit | frontend | box | normal | T-091 |
 
 ---
 
@@ -1172,6 +1173,19 @@ informational provenance.
 - verify: pnpm verify
 - depends-on: T-090 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-08
+
+### T-092 — apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit
+- outcome: a RoomsPanel (apps/web/src/ui/RoomsPanel.tsx) shows one line per Space in scene order (number, name, area in m2 to two decimals, or 'not enclosed' when roomMetrics reports {enclosed:false}), each line carrying data-space-id; App.tsx re-measures every Space through doc.roomMetrics under docLock on each version bump, as it evaluates the schedules; seedRoomHouse gains a stored 'Level 00 Plan' (core.createView plan, L00, cutHeight 1200) and ?fixture=room-house boots it
+- implements: D-20261215-01 (ANSWER both: the list half; m2 to two decimals; 'not enclosed', never 0) · docs/design/P5_step1_room_bounding_design.md §1 (the room is a query, nothing stored), §6 (DocumentContext.roomMetrics) and Q4 (not enclosed is unavailable, never 0) · docs/decisions.md D45, D55 · apps/web/src/ui/SchedulePanel.tsx and apps/web/src/view/scheduleTable.ts (the panel and pure-mapping pattern, T-083) · apps/web/src/App.tsx:218-235 (the ?fixture= boot) and :603-645 (the version-keyed re-evaluation) · apps/web/src/scaffold/seed.ts seedRoomHouse
+- done-when: test-first: a vitest test of a pure Space-to-line mapping in apps/web/src/view/ shows each line's number and name equal the Space's, an enclosed area of 29298262.5 mm2 renders '29.30 m²', 44708262.5 renders '44.71 m²', and {enclosed:false} renders 'not enclosed'
+- done-when: revert-verified: rendering {enclosed:false} as area 0 in the mapping turns the test red
+- done-when: App.tsx renders the panel only when the document has a Space, and a roomMetrics error is shown in the panel and not thrown; ?fixture=room-house boots seedRoomHouse, and ?fixture=plan-house, ?fixture=door-window-house and ?fixture=slab-house boot exactly as at main
+- done-when: seedRoomHouse's added view is authored through core.createView and returned by id; tests/room-house-t091.test.ts passes unmodified
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; nothing under packages/ changes
+- verify: pnpm verify
+- depends-on: T-091 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-08
+- from: D-20261215-01
 
 ## Discovered
 
