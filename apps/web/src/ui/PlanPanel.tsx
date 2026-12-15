@@ -6,6 +6,7 @@
  * member returns. It holds no drawing of its own; `App` re-projects on every model change.
  */
 
+import type { ReactNode } from 'react';
 import type { ViewResult } from '@bunyan/document';
 import { planBounds, planPaths } from '../view/planPaths';
 
@@ -13,21 +14,31 @@ import { planBounds, planPaths } from '../view/planPaths';
 const MARGIN_MM = 500;
 
 export function PlanPanel({
+  title = 'Plan',
   name,
   result,
   error,
+  children,
 }: {
-  /** The stored plan view's name, or `null` when the document has none. */
+  /** The panel's heading, `Plan` or `Elevation` (T-088); any `ViewResult` draws the same way. */
+  readonly title?: string;
+  /** The stored view's name, or `null` when the document has none. */
   readonly name: string | null;
   readonly result: ViewResult | null;
   readonly error: string | null;
+  /** Controls under the heading — the plan picker. */
+  readonly children?: ReactNode;
 }) {
   const paths = result === null ? [] : planPaths(result);
   const bounds = planBounds(paths);
   return (
-    <section className="panel-section plan-panel">
-      <h2>Plan{name === null ? '' : ` · ${name}`}</h2>
-      {name === null && <p className="hint">This document has no plan view.</p>}
+    <section className="panel-section plan-panel" data-view-kind={title.toLowerCase()}>
+      <h2>
+        {title}
+        {name === null ? '' : ` · ${name}`}
+      </h2>
+      {children}
+      {name === null && <p className="hint">This document has no {title.toLowerCase()} view.</p>}
       {error !== null && <p className="hint plan-error">{error}</p>}
       {result !== null && result.unprojected.length > 0 && (
         <p className="hint plan-error">
@@ -41,7 +52,7 @@ export function PlanPanel({
         <svg
           className="plan-svg"
           role="img"
-          aria-label="Plan view"
+          aria-label={`${title} view`}
           viewBox={[
             bounds.minX - MARGIN_MM,
             -bounds.maxY - MARGIN_MM,
