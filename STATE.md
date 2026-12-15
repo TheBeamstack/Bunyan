@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-087 (claimed) — T-088
+next: reviewer (box): PR #163 — T-087
 
 ## Claims
 
-- T-087 zayd on task/T-087-a-small-house-s-floor-slab-and-its-stair
+none
 
 ## Review
 
-none
+- T-087 PR #163 by zayd — reviewer (box): PR #163
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-088 — depends on T-087 (claimed)
+- T-088 — depends on T-087 (review)
 - T-089 — depends on T-088 (ready)
 
 ## Open blockers
