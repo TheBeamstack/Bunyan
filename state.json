@@ -6981,7 +6981,7 @@
     "title": "A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-088": {
    "approved": "",
