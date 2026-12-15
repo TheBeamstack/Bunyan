@@ -7187,7 +7187,7 @@
     "title": "apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-094": {
    "approved": "",
