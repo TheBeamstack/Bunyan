@@ -7007,7 +7007,7 @@
     "title": "apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-089": {
    "approved": "",

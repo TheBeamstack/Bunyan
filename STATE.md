@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #164 — T-088
+next: reviewer (box): approve — T-089
 
 ## Claims
 
@@ -8,11 +8,11 @@ none
 
 ## Review
 
-- T-088 PR #164 by zayd — reviewer (box): PR #164
+none
 
 ## Awaiting approval (R93)
 
-none
+- T-089 A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes
 
 ## Waits for the owner's session
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-089 — depends on T-088 (review)
+none
 
 ## Open blockers
 
