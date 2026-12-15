@@ -7138,8 +7138,8 @@
   "T-092": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-092-apps-web-lists-a-small-house-s-rooms-bes",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -7160,7 +7160,7 @@
     "title": "apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-093": {
    "approved": "",
