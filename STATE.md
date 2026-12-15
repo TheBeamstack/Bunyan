@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-090
+next: blocked: depends on T-090 (claimed) — T-091
 
 ## Claims
 
-none
+- T-090 zayd on task/T-090-a-space-s-seed-point-is-set-through-core
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-091 — depends on T-090 (ready)
+- T-091 — depends on T-090 (claimed)
 
 ## Open blockers
 
