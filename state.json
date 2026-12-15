@@ -6960,8 +6960,8 @@
   "T-087": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-087-a-small-house-s-floor-slab-and-its-stair",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -6981,7 +6981,7 @@
     "title": "A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-088": {
    "approved": "",
