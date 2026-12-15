@@ -7165,8 +7165,8 @@
   "T-093": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-093-apps-web-draws-each-room-s-number-name-a",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -7187,7 +7187,7 @@
     "title": "apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-094": {
    "approved": "",
