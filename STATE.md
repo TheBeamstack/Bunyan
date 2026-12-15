@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: reviewer (box): PR #170 — T-094
 
 ## Claims
 
-- T-094 zayd on task/T-094-a-small-practice-s-house-gets-its-named
+none
 
 ## Review
 
-none
+- T-094 PR #170 by zayd — reviewer (box): PR #170
 
 ## Awaiting approval (R93)
 

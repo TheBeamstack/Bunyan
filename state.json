@@ -7194,7 +7194,7 @@
    "blockers": [],
    "branch": "task/T-094-a-small-practice-s-house-gets-its-named",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 170,
    "spec": {
     "area": "frontend",
     "depends_on": "T-093",
@@ -7214,7 +7214,7 @@
     "title": "A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves",
     "verify": "pnpm verify && node tools/browser-check/room-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
