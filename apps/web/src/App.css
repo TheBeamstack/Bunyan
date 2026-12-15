@@ -136,6 +136,10 @@ body,
   stroke-width: 1.5px;
 }
 
+.plan-svg .room-label {
+  fill: #2f5d8a;
+}
+
 .panel .plan-error {
   color: #c45b5b;
 }
