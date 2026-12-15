@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-088
+next: blocked: depends on T-088 (claimed) — T-089
 
 ## Claims
 
-none
+- T-088 zayd on task/T-088-apps-web-lets-the-user-pick-which-plan-t
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-089 — depends on T-088 (ready)
+- T-089 — depends on T-088 (claimed)
 
 ## Open blockers
 
