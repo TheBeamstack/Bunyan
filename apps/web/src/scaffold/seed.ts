@@ -357,3 +357,96 @@ export async function seedSlabHouse(doc: DocumentContext): Promise<SlabHouse> {
     }),
   };
 }
+
+/** What `seedRoomHouse` authored, by id. */
+export interface RoomHouse {
+  /** The four outer walls, counter-clockwise from the south wall. */
+  readonly walls: readonly ElementId[];
+  readonly partition: ElementId;
+  readonly door: ElementId;
+  /** The Spaces west and east of the partition. */
+  readonly spaces: readonly [string, string];
+}
+
+/**
+ * The two-room fixture house (T-091, `P5_step1_room_bounding_design.md` §7): a 10 x 8 m shell of
+ * `EXT-315` walls on L00, a 100 mm partition at x = 4000 whose ends land mid-span on the south and north
+ * walls (the D69 T-junction), a door in the partition, L01 above, and a named Space either side.
+ */
+export async function seedRoomHouse(doc: DocumentContext): Promise<RoomHouse> {
+  await seedWallStyle(doc);
+  await doc.execute('core.createStyle', {
+    id: 'INT-100',
+    name: 'Partition 100mm',
+    typeId: WALL_TYPE_ID,
+    layers: [
+      { name: 'structure', materialId: 'blockwork', thickness: 100, discipline: 'structural' },
+    ],
+  });
+  for (const [id, elevation] of [
+    ['L00', 0],
+    ['L01', DEFAULT_WALL_HEIGHT_MM],
+  ] as const) {
+    await doc.execute('core.createContainer', {
+      id,
+      kind: 'level',
+      name: `Level ${id.slice(1)}`,
+      elevation,
+    });
+  }
+
+  const corners: readonly (readonly [number, number])[] = [
+    [0, 0],
+    [10000, 0],
+    [10000, 8000],
+    [0, 8000],
+  ];
+  const wall = async (name: string, styleId: string, params: Record<string, unknown>) =>
+    (
+      await doc.execute('core.createElement', {
+        typeId: WALL_TYPE_ID,
+        styleId,
+        containerId: 'L00',
+        name,
+        params: { ...params, height: DEFAULT_WALL_HEIGHT_MM },
+      })
+    ).changes[0]!.id;
+  const walls: ElementId[] = [];
+  for (const [i, start] of corners.entries()) {
+    walls.push(await wall(`Wall ${i + 1}`, DEMO_STYLE_ID, { start, end: corners[(i + 1) % 4]! }));
+  }
+  const partition = await wall('Partition', 'INT-100', { start: [4000, 0], end: [4000, 8000] });
+
+  const door = (
+    await doc.execute('core.createElement', {
+      typeId: OPENING_TYPE_ID,
+      name: 'Door 1',
+      mark: 'D1',
+      hostId: partition,
+      hostRef: doc.partsOf(partition)![0]!.refs.find((r) => r.includes('/face/lateral.1#'))!,
+      containerId: 'L00',
+      params: { width: DEFAULT_OPENING_WIDTH_MM, height: DEFAULT_OPENING_HEIGHT_MM, offsetU: 3000 },
+    })
+  ).changes[0]!.id;
+
+  const space = async (id: string, name: string, number: string, location: [number, number]) => {
+    await doc.execute('core.createContainer', {
+      id,
+      kind: 'space',
+      name,
+      number,
+      parentId: 'L00',
+      location,
+    });
+    return id;
+  };
+  return {
+    walls,
+    partition,
+    door,
+    spaces: [
+      await space('S01', 'Living', '001', [2000, 4000]),
+      await space('S02', 'Bedroom', '002', [7000, 4000]),
+    ],
+  };
+}
