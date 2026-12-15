@@ -36,7 +36,7 @@ and every change to it is owner-merged. The active milestone is M-bunyan-07 (flo
 
 ## What is broken or absent
 
-- No floor slab type yet: M-bunyan-07 is ruled (`docs/design/P5_step3_slab_design.md`, slab shown by its own plan cut) and unbuilt.
+- Floor slabs (M-bunyan-07): `core.slab` and `core.slabOpening` ship; no fixture house, plan or elevation panel shows one yet.
 - The kernel booting on the pc's system Chrome is unconfirmed; it waits for the owner's pc session.
 - The web app draws no elevation panel and has no view picker.
 - Named rooms (M-bunyan-08): no Space with a name, number and live floor area.
@@ -44,5 +44,5 @@ and every change to it is owner-merged. The active milestone is M-bunyan-07 (flo
 
 ## What is next
 
-- M-bunyan-07: the slab type, its fixture house, plan and elevation panels for it, then the desktop-Chrome proof.
+- M-bunyan-07: the slab fixture house, plan and elevation panels for it, then the desktop-Chrome proof.
 - M-bunyan-08 (named rooms), then the P5 step 6 freeze when the owner makes it.
