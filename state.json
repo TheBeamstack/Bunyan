@@ -1055,6 +1055,16 @@
    "opened": "2026-12-12T23:36Z",
    "scope": "item",
    "title": "PR #159's design reads its plan decision as open after the owner answered it"
+  },
+  "B-20261215-01": {
+   "by": "stop-rule",
+   "cleared": "-",
+   "item": "lane bunyan",
+   "key": "515c62f610f7",
+   "need": "steward: remove what makes agent_merge.py refuse in this lane",
+   "opened": "2026-12-15T04:02Z",
+   "scope": "item",
+   "title": "stop rule: lane bunyan, refused twice by agent_merge.py: the preflight REFUSED PR #161 — nothing here overrides it."
   }
  },
  "decisions": {

@@ -25,4 +25,4 @@ none
 
 ## Open blockers
 
-none
+- B-20261215-01 stop rule: lane bunyan, refused twice by agent_merge.py: the preflight REFUSED PR #161 — nothing here overrides it. — need: steward: remove what makes agent_merge.py refuse in this lane
