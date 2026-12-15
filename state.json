@@ -4621,7 +4621,7 @@
    ""
   ]
  ],
- "next_id": 93,
+ "next_id": 94,
  "parked": [],
  "retired": [
   {
@@ -7158,6 +7158,33 @@
     "outcome": "a RoomsPanel (apps/web/src/ui/RoomsPanel.tsx) shows one line per Space in scene order (number, name, area in m2 to two decimals, or 'not enclosed' when roomMetrics reports {enclosed:false}), each line carrying data-space-id; App.tsx re-measures every Space through doc.roomMetrics under docLock on each version bump, as it evaluates the schedules; seedRoomHouse gains a stored 'Level 00 Plan' (core.createView plan, L00, cutHeight 1200) and ?fixture=room-house boots it",
     "risk": "normal",
     "title": "apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-093": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-092",
+    "done_when": [
+     "test-first, real OCCT: a test seeds seedRoomHouse and projects its 'Level 00 Plan'; the mapping gives exactly two labels, S01 '001' 'Living' '29.30 m²' and S02 '002' 'Bedroom' '44.71 m²', each anchor inside its own room's roomMetrics boundary mapped into the plan frame by the same function, and that function maps a wall corner of the fixture onto a vertex the plan's curves for that wall carry",
+     "the same test moves the partition by core.setParams and both labels read '37.00 m²'; deletes the west outer wall and S01's label reads 'not enclosed', never 0; a Space whose level is not the plan's level gets no label, and the elevation panel draws none",
+     "revert-verified: anchoring S02's label at S01's seed turns the inside-its-room assertion red",
+     "labels add no path and no data-element-id, so planPaths and planBounds results are unchanged; ?fixture=plan-house, ?fixture=door-window-house and ?fixture=slab-house draw exactly as at main",
+     "no [frozen_surface] watched file and no [reseed] source changes; nothing under packages/ changes"
+    ],
+    "from": "D-20261215-01",
+    "implements": "D-20261215-01 (ANSWER both: the plan-label half, drawn by the app only, frozen document contract unchanged; m2 to two decimals; 'not enclosed', never 0) · docs/design/P5_step1_room_bounding_design.md §0 (the seed point is inside the room it names), §1, §6 and Q4 · packages/document/src/view.ts CutPlane and ViewResult.plane (the 2D frame annotations use; read only) · apps/web/src/ui/PlanPanel.tsx and apps/web/src/view/planPaths.ts (the y-flip group and the pure-mapping test pattern) · docs/decisions.md D45, D55",
+    "machine": "box",
+    "milestone": "M-bunyan-08",
+    "outcome": "a pure label mapping in apps/web/src/view/ turns the plan's ViewResult and the Spaces on its level into one label per Space (spaceId, number, name and the same area text as the rooms panel), anchored at the Space's seed location expressed in the ViewResult.plane 2D frame; PlanPanel draws each as upright SVG text carrying data-space-id; the app alone draws them, nothing is stored and the document layer is untouched",
+    "risk": "normal",
+    "title": "apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
    "status": "ready"

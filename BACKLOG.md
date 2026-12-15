@@ -161,6 +161,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-090 | done | A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute | backend | box | normal | — |
 | T-091 | done | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
 | T-092 | ready | apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit | frontend | box | normal | T-091 |
+| T-093 | blocked | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
 
 ---
 
@@ -1184,6 +1185,19 @@ informational provenance.
 - done-when: no [frozen_surface] watched file and no [reseed] source changes; nothing under packages/ changes
 - verify: pnpm verify
 - depends-on: T-091 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-08
+- from: D-20261215-01
+
+### T-093 — apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit
+- outcome: a pure label mapping in apps/web/src/view/ turns the plan's ViewResult and the Spaces on its level into one label per Space (spaceId, number, name and the same area text as the rooms panel), anchored at the Space's seed location expressed in the ViewResult.plane 2D frame; PlanPanel draws each as upright SVG text carrying data-space-id; the app alone draws them, nothing is stored and the document layer is untouched
+- implements: D-20261215-01 (ANSWER both: the plan-label half, drawn by the app only, frozen document contract unchanged; m2 to two decimals; 'not enclosed', never 0) · docs/design/P5_step1_room_bounding_design.md §0 (the seed point is inside the room it names), §1, §6 and Q4 · packages/document/src/view.ts CutPlane and ViewResult.plane (the 2D frame annotations use; read only) · apps/web/src/ui/PlanPanel.tsx and apps/web/src/view/planPaths.ts (the y-flip group and the pure-mapping test pattern) · docs/decisions.md D45, D55
+- done-when: test-first, real OCCT: a test seeds seedRoomHouse and projects its 'Level 00 Plan'; the mapping gives exactly two labels, S01 '001' 'Living' '29.30 m²' and S02 '002' 'Bedroom' '44.71 m²', each anchor inside its own room's roomMetrics boundary mapped into the plan frame by the same function, and that function maps a wall corner of the fixture onto a vertex the plan's curves for that wall carry
+- done-when: the same test moves the partition by core.setParams and both labels read '37.00 m²'; deletes the west outer wall and S01's label reads 'not enclosed', never 0; a Space whose level is not the plan's level gets no label, and the elevation panel draws none
+- done-when: revert-verified: anchoring S02's label at S01's seed turns the inside-its-room assertion red
+- done-when: labels add no path and no data-element-id, so planPaths and planBounds results are unchanged; ?fixture=plan-house, ?fixture=door-window-house and ?fixture=slab-house draw exactly as at main
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; nothing under packages/ changes
+- verify: pnpm verify
+- depends-on: T-092 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-08
 - from: D-20261215-01
 
