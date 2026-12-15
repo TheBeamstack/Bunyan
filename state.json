@@ -7112,8 +7112,8 @@
   "T-091": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-091-a-small-house-s-two-rooms-are-measured-f",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -7133,7 +7133,7 @@
     "title": "A small house's two rooms are measured from the walls around them and re-measured when the partition moves",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1
