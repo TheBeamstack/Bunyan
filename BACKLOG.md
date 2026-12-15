@@ -159,7 +159,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-088 | done | apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit | frontend | box | normal | T-087 |
 | T-089 | done | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
 | T-090 | done | A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute | backend | box | normal | — |
-| T-091 | claimed | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
+| T-091 | review | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
 
 ---
 

@@ -7114,7 +7114,7 @@
    "blockers": [],
    "branch": "task/T-091-a-small-house-s-two-rooms-are-measured-f",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 167,
    "spec": {
     "area": "backend",
     "depends_on": "T-090",
@@ -7133,7 +7133,7 @@
     "title": "A small house's two rooms are measured from the walls around them and re-measured when the partition moves",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
