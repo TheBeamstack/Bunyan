@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): approve — T-094
+next: builder (box) — T-094
 
 ## Claims
 
@@ -12,7 +12,7 @@ none
 
 ## Awaiting approval (R93)
 
-- T-094 A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves
+none
 
 ## Waits for the owner's session
 
