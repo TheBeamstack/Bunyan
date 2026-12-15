@@ -787,7 +787,7 @@
 - expires: 2026-12-22
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
 - ANSWER: both
-- answered: -
+- answered: 2026-12-15T17:10Z
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
