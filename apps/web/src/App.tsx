@@ -70,6 +70,7 @@ import { PlanPanel } from './ui/PlanPanel';
 import { SchedulePanel, type ScheduleEntry } from './ui/SchedulePanel';
 import { RoomsPanel, type RoomEntry } from './ui/RoomsPanel';
 import { roomLine } from './view/roomList';
+import { planLabels } from './view/planLabels';
 import { formatError, isSuperseded } from './edit/runner';
 import { createDocLock, type DocLock } from './edit/docLock';
 import { pickViews } from './view/viewPick';
@@ -695,6 +696,14 @@ export function App() {
     };
   }, [app, version, docLock]);
 
+  /** Each room's line drawn inside it on the plan (T-093): the rooms panel's text, nothing re-measured. */
+  const labels = useMemo(() => {
+    if (app === null || plan.result === null || views.plan === null) return [];
+    const spaces = Object.values(app.doc.scene.containers);
+    const lines = new Map(rooms.map((entry) => [entry.spaceId, entry.line]));
+    return planLabels(plan.result, views.plan, spaces, (space) => lines.get(space.id) ?? null);
+  }, [app, plan.result, views.plan, rooms]);
+
   // Quantities for the selected element — measured from the B-Rep (async), refreshed on every edit.
   useEffect(() => {
     if (app === null || selected === null) {
@@ -982,6 +991,7 @@ export function App() {
               result={plan.result}
               error={plan.error}
               isElement={isElement}
+              labels={labels}
             >
               {views.plans.length > 0 && (
                 <select
