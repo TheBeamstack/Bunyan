@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #166 — T-090
+next: builder (box) — T-091
 
 ## Claims
 
@@ -8,7 +8,7 @@ none
 
 ## Review
 
-- T-090 PR #166 by zayd — reviewer (box): PR #166
+none
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-091 — depends on T-090 (review)
+none
 
 ## Open blockers
 
