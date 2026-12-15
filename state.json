@@ -7012,8 +7012,8 @@
   "T-089": {
    "approved": "hmdnah 2026-12-15T05:21Z",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-089-a-small-practice-s-house-gets-its-floor",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -7033,7 +7033,7 @@
     "title": "A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes",
     "verify": "pnpm verify && node tools/browser-check/slab-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1

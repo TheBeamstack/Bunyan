@@ -157,7 +157,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-086 | done | A layered floor slab on any outline, and the void-only opening that cuts it, are shipped types | backend | box | **high** | — |
 | T-087 | done | A small house's floor slab and its stair void are drawn by a slab plan and an elevation, and redrawn when the model changes | backend | box | normal | T-086 |
 | T-088 | done | apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit | frontend | box | normal | T-087 |
-| T-089 | ready | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
+| T-089 | claimed | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
 
 ---
 
