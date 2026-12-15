@@ -596,6 +596,10 @@ export function App() {
     () => pickViews(app?.doc.scene.views, chosenPlanId),
     [app, chosenPlanId, version],
   );
+  const isElement = useCallback(
+    (id: string): boolean => app?.doc.scene.elements[id] !== undefined,
+    [app],
+  );
   const plan = useProjection(app, views.plan, version, docLock);
   const elevation = useProjection(app, views.elevation, version, docLock);
 
@@ -922,7 +926,12 @@ export function App() {
             />
           )}
           {app !== null && (
-            <PlanPanel name={views.plan?.name ?? null} result={plan.result} error={plan.error}>
+            <PlanPanel
+              name={views.plan?.name ?? null}
+              result={plan.result}
+              error={plan.error}
+              isElement={isElement}
+            >
               {views.plans.length > 0 && (
                 <select
                   className="plan-picker"
@@ -947,6 +956,7 @@ export function App() {
               name={views.elevation.name}
               result={elevation.result}
               error={elevation.error}
+              isElement={isElement}
             />
           )}
           {app !== null && <SchedulePanel schedules={schedules} />}

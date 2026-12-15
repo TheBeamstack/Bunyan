@@ -25,8 +25,17 @@ export interface PlanBounds {
   readonly maxY: number;
 }
 
-/** One path per curve with at least two points; a shorter one has no segment to draw. */
-export function planPaths(result: ViewResult): PlanPath[] {
+/**
+ * One path per curve with at least two points; a shorter one has no segment to draw.
+ *
+ * ⚠ A void cuts its host's parts, so the edges of the hole are reported under the HOST's `elementId`;
+ * only `ref.nodeId` names the void that made them (T-089). A curve whose `ref.nodeId` is another
+ * authored element (`isElement`) is drawn as that element's, so the hole is selectable as the void.
+ */
+export function planPaths(
+  result: ViewResult,
+  isElement: (id: string) => boolean = () => false,
+): PlanPath[] {
   const paths: PlanPath[] = [];
   for (const { elementId, curve } of result.curves) {
     const p = curve.points;
@@ -34,7 +43,9 @@ export function planPaths(result: ViewResult): PlanPath[] {
     let d = `M ${String(p[0])} ${String(p[1])}`;
     for (let i = 2; i + 1 < p.length; i += 2) d += ` L ${String(p[i])} ${String(p[i + 1])}`;
     if (curve.closed) d += ' Z';
-    paths.push({ elementId, kind: curve.kind, d });
+    const node = curve.ref?.nodeId;
+    const owner = node !== undefined && node !== elementId && isElement(node) ? node : elementId;
+    paths.push({ elementId: owner, kind: curve.kind, d });
   }
   return paths;
 }
