@@ -171,3 +171,13 @@ covers = []
 due = "2027-01-14"
 size = 5
 approved = "2026-12-12"
+
+[[milestone]]
+id = "M-bunyan-09"
+portfolio = "beamstack"
+goal = "a small practice's house gets its dimensions in desktop Chrome: a linear dimension anchored to two wall faces on the plan, its number measured live from the model and re-measured when a wall moves"
+done_when = []
+covers = []
+due = "2027-01-28"
+size = 5
+approved = ""
