@@ -7160,7 +7160,7 @@
     "title": "apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-093": {
    "approved": "",
