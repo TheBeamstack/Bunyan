@@ -21,6 +21,7 @@ none
 ## BLOCKED
 
 - T-093 — depends on T-092 (ready)
+- T-094 — depends on T-093 (ready)
 
 ## Open blockers
 

@@ -4621,7 +4621,7 @@
    ""
   ]
  ],
- "next_id": 94,
+ "next_id": 95,
  "parked": [],
  "retired": [
   {
@@ -7186,6 +7186,33 @@
     "risk": "normal",
     "title": "apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-094": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-093",
+    "done_when": [
+     "node tools/browser-check/room-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the rooms panel has exactly the lines for S01 (001, Living, 29.30 m²) and S02 (002, Bedroom, 44.71 m²) by data-space-id, and the plan carries one label per Space by data-space-id with the same number, name and area",
+     "through window.bunyan.execute it moves the partition by core.setParams and both the panel and the labels read 37.00 m² for each room, then deletes the west outer wall and S01 reads 'not enclosed' in both and no text anywhere reads 0.00 m², with no page reload and nothing re-seeded",
+     "no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body",
+     "a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261215-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-08 goal · D-20261215-01 (ANSWER both) · docs/design/P5_step1_room_bounding_design.md §6, §7 items 4 and 6, Q4 · tools/browser-check/door-window-schedule.mjs and slab-house.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-08",
+    "outcome": "a new tools/browser-check/room-house.mjs boots apps/web with ?fixture=room-house in desktop Chrome and proves the rooms panel and the plan labels show each Space's number, name and measured area, and both follow agent edits, with no console error",
+    "requires": "browser",
+    "risk": "normal",
+    "title": "A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves",
+    "verify": "pnpm verify && node tools/browser-check/room-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "ready"
   }

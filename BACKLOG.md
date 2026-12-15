@@ -162,6 +162,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-091 | done | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
 | T-092 | ready | apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit | frontend | box | normal | T-091 |
 | T-093 | blocked | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
+| T-094 | blocked | A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves | frontend | box | normal | T-093 |
 
 ---
 
@@ -1200,6 +1201,19 @@ informational provenance.
 - depends-on: T-092 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-08
 - from: D-20261215-01
+
+### T-094 — A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves
+- outcome: a new tools/browser-check/room-house.mjs boots apps/web with ?fixture=room-house in desktop Chrome and proves the rooms panel and the plan labels show each Space's number, name and measured area, and both follow agent edits, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-08 goal · D-20261215-01 (ANSWER both) · docs/design/P5_step1_room_bounding_design.md §6, §7 items 4 and 6, Q4 · tools/browser-check/door-window-schedule.mjs and slab-house.mjs (the check pattern)
+- done-when: node tools/browser-check/room-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the rooms panel has exactly the lines for S01 (001, Living, 29.30 m²) and S02 (002, Bedroom, 44.71 m²) by data-space-id, and the plan carries one label per Space by data-space-id with the same number, name and area
+- done-when: through window.bunyan.execute it moves the partition by core.setParams and both the panel and the labels read 37.00 m² for each room, then deletes the west outer wall and S01 reads 'not enclosed' in both and no text anywhere reads 0.00 m², with no page reload and nothing re-seeded
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/room-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-093 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-08
+- from: D-20261215-01
+- requires: browser
 
 ## Discovered
 
