@@ -159,6 +159,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-088 | done | apps/web lets the user pick which plan to show and draws the first elevation beside it, both redrawn on every committed edit | frontend | box | normal | T-087 |
 | T-089 | done | A small practice's house gets its floor slab in desktop Chrome, shown in the slab plan and the elevation and redrawn when the model changes | frontend | box | normal | T-088 |
 | T-090 | ready | A Space's seed point is set through core.createContainer and core.updateContainer, so roomMetrics measures a Space created only through execute | backend | box | normal | — |
+| T-091 | blocked | A small house's two rooms are measured from the walls around them and re-measured when the partition moves | backend | box | normal | T-090 |
 
 ---
 
@@ -1158,6 +1159,18 @@ informational provenance.
 - done-when: no [frozen_surface] watched file changes (schema.ts and entities.ts untouched: only an existing arg kind is used) and no [reseed] source changes
 - verify: pnpm verify
 - depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-08
+
+### T-091 — A small house's two rooms are measured from the walls around them and re-measured when the partition moves
+- outcome: apps/web/src/scaffold/seed.ts gains seedRoomHouse: level L00 (and L01 above), four outer walls, one partition ending mid-span on two outer walls (the D69 T-junction), a door in the partition, and two Spaces with names, numbers and seeds authored through execute; a test proves both rooms' areas and that they follow edits
+- implements: docs/design/P5_step1_room_bounding_design.md §3, §7 items 1, 3, 4, 6, Q1 (inner finish face) · packages/document/src/room.ts footprintOf and assembleRoomInput (:360-431) · packages/document/src/document.ts roomMetrics (:1395-1416) · docs/decisions.md D55, D68, D69 · apps/web/src/scaffold/seed.ts seedSlabHouse (the pattern)
+- done-when: test-first, red at main: each Space's roomMetrics area equals its hand-computed inner-finish-face area, and the door changes neither area
+- done-when: moving the partition by core.setParams changes both areas by the hand-computed amounts, with nothing re-seeded; deleting one outer wall makes the room it bounded {enclosed:false}, never area 0
+- done-when: revert-verified: forcing footprintOf to the wall centreline (half thickness 0) turns the area assertion red
+- done-when: if the T-junction stubs break the trace, the fix is in packages/document/src/room.ts with a pure solver test that fails first
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse, seedDoorWindowHouse, seedSlabHouse and every tools/browser-check script are byte-unchanged
+- verify: pnpm verify
+- depends-on: T-090 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-08
 
 ## Discovered
