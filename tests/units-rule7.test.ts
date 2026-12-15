@@ -38,6 +38,8 @@ import {
   curtainWallPanelType,
   curtainWallType,
   openingType,
+  slabOpeningType,
+  slabType,
   wallType,
 } from '@bunyan/types';
 
@@ -94,6 +96,8 @@ function numericLeaves(owner: string, schema: ParamSchema, path = ''): Leaf[] {
 const SHIPPED_TYPES: readonly BimObjectType[] = [
   wallType,
   openingType,
+  slabType,
+  slabOpeningType,
   curtainWallType,
   curtainWallColumnType,
   curtainWallPanelType,
