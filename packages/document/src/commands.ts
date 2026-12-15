@@ -1397,6 +1397,26 @@ export const createSectionCommand: Command = {
   },
 };
 
+/** A Space's seed point (D55): `'array'` checks each item is finite; `seedLocation` checks there are two. */
+const SEED_LOCATION_ARG: ParamField = {
+  kind: 'array',
+  label: 'Seed point',
+  unit: 'mm',
+  description: "For a space — [x, y] in its Level's plane, inside the room it names",
+  items: { kind: 'number', label: 'Coordinate', unit: 'mm' },
+};
+
+function seedLocation(raw: ParamValue | undefined): readonly [number, number] | undefined {
+  if (raw === undefined) return undefined;
+  const xy = raw as readonly number[];
+  if (xy.length !== 2) {
+    throw new CommandFailure('INVALID_ARGS', 'location must be [x, y] in mm', [
+      `"location" must have 2 numbers, got ${xy.length}`,
+    ]);
+  }
+  return [xy[0]!, xy[1]!];
+}
+
 /** D35 — `Site → Building → Level → Space`. ⚠ A two-tower project was unmodellable without this. */
 export const createContainerCommand: Command = {
   id: 'core.createContainer',
@@ -1415,9 +1435,11 @@ export const createContainerCommand: Command = {
     parentId: { kind: 'ref', refTo: 'container', label: 'Parent' },
     elevation: { kind: 'number', label: 'Elevation', unit: 'mm', description: 'For a level' },
     number: { kind: 'string', label: 'Number', description: 'For a space — "214"' },
+    location: SEED_LOCATION_ARG,
   },
   execute(ctx, rawArgs) {
     const args = checkArgs(createContainerCommand, rawArgs);
+    const location = seedLocation(args['location']);
     const id = text(args['id']);
     if (ctx.scene.containers[id] !== undefined) {
       throw new CommandFailure('REFUSED', `container "${id}" already exists`);
@@ -1433,6 +1455,7 @@ export const createContainerCommand: Command = {
       ...(parentId === undefined ? {} : { parentId }),
       ...(args['elevation'] === undefined ? {} : { elevation: num(args['elevation']) }),
       ...(args['number'] === undefined ? {} : { number: text(args['number']) }),
+      ...(location === undefined ? {} : { location }),
     };
     return ctx.edit(
       `Create ${container.kind} ${container.name}`,
@@ -1852,15 +1875,17 @@ export const updateContainerCommand: Command = {
   id: 'core.updateContainer',
   label: 'Edit container',
   description:
-    "Edit a Level/Space (elevation, name, number). Changing a Level's elevation re-stages every element on it — the building follows.",
+    "Edit a Level/Space (elevation, name, number, seed location). Changing a Level's elevation re-stages every element on it — the building follows.",
   argsSchema: {
     id: { kind: 'ref', refTo: 'container', label: 'Container', required: true },
     name: { kind: 'string', label: 'Name' },
     elevation: { kind: 'number', label: 'Elevation', unit: 'mm' },
     number: { kind: 'string', label: 'Number' },
+    location: SEED_LOCATION_ARG,
   },
   execute(ctx, rawArgs) {
     const args = checkArgs(updateContainerCommand, rawArgs);
+    const location = seedLocation(args['location']);
     const id = text(args['id']);
     const before = ctx.scene.containers[id];
     if (before === undefined) throw new CommandFailure('NOT_FOUND', `unknown container "${id}"`);
@@ -1869,6 +1894,7 @@ export const updateContainerCommand: Command = {
       ...(args['name'] === undefined ? {} : { name: text(args['name']) }),
       ...(args['elevation'] === undefined ? {} : { elevation: num(args['elevation']) }),
       ...(args['number'] === undefined ? {} : { number: text(args['number']) }),
+      ...(location === undefined ? {} : { location }),
     };
     return ctx.edit(
       `Edit ${before.kind} ${after.name}`,
