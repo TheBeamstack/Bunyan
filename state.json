@@ -1068,7 +1068,7 @@
   },
   "B-20261216-01": {
    "by": "zayd",
-   "cleared": "-",
+   "cleared": "2026-12-16T08:57Z",
    "evidence": "on task/T-096-the-document-measures-a-linear-dimension, set value = Math.hypot(d[0],d[1],d[2]) in packages/document/src/dimension.ts and run npx vitest run tests/dimension-measure-t096.test.ts: the 2800 test passes; only the extra offset-wall test fails (3440.93 vs 2800)",
    "item": "T-096",
    "key": "t096-revert-fixture",

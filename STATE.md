@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #172 — T-095
+next: builder (box) — T-096
 
 ## Claims
 
@@ -20,11 +20,10 @@ none
 
 ## BLOCKED
 
-- T-096 — B-20261216-01 open
 - T-097 — depends on T-095 (review); depends on T-096 (ready)
 - T-098 — depends on T-097 (ready)
 - T-099 — depends on T-098 (ready)
 
 ## Open blockers
 
-- B-20261216-01 T-096 done-when 4 cannot turn red on its own fixture — need: steward: fix T-096 done-when 4 so the point-distance revert-verify runs on faces offset along the wall (e.g. wall B [3000,2000]->[3000,5000]), not the 2800 fixture whose face origins coincide in y and z
+none
