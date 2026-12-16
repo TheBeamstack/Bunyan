@@ -166,6 +166,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-095 | ready | A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit | backend | box | **high** | — |
 | T-096 | ready | The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move | backend | box | normal | — |
 | T-097 | blocked | A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves | backend | box | normal | T-095,T-096 |
+| T-098 | blocked | apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit | frontend | box | normal | T-097 |
 
 ---
 
@@ -1254,6 +1255,18 @@ informational provenance.
 - done-when: no [frozen_surface] watched file and no [reseed] source changes; seedRoomHouse, seedPlanHouse, seedDoorWindowHouse, seedSlabHouse and every tools/browser-check script are byte-unchanged
 - verify: pnpm verify
 - depends-on: T-095,T-096 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-09
+
+### T-098 — apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit
+- outcome: a pure apps/web/src/view/planDimensions.ts maps the plan's ViewResult, its view, the scene's dimensions whose viewId is that plan and their measurements to {id, text, from, to} in the plan's 2D frame, the ends on the cut curves whose ref equals each anchor token; PlanPanel.tsx draws each with data-dimension-id; App.tsx re-measures under docLock on each version bump and ?fixture=dimension-house boots seedDimensionHouse
+- implements: the owner's answer to the D- whose item is T-098 (the number format) · docs/design/P5_step5A_documentation_anchoring_design.md §3 · apps/web/src/view/planLabels.ts:27-71 (the plan-frame mapping, T-093) · apps/web/src/ui/PlanPanel.tsx:26-38, :87 · apps/web/src/App.tsx:234-244 (fixture boot), :660-705 (re-measure pattern) · packages/protocol/src/ops.ts:658-674 (SectionCurve.ref, read only) · docs/decisions.md D1, D45, D58
+- done-when: test-first: a vitest test of the pure mapping on a hand-built plan result gives one dimension whose ends differ by 3802.5 along the measured axis and share the other coordinate, with the text the D- answer gives for 3802.5 and for 4802.5
+- done-when: a dimension whose viewId is another view, or a ViewResult of another view, draws nothing; the elevation panel draws none
+- done-when: {measured:false} draws the unresolved text the D- answer gives, never 0 and never the last number
+- done-when: revert-verified: placing the ends on the finish layer's lateral.1 (3817.5 apart) turns the first item red
+- done-when: dimensions add no path and no data-element-id, so planPaths and planBounds results are unchanged; ?fixture=plan-house, door-window-house, slab-house and room-house boot and draw exactly as at main; no [frozen_surface] watched file and no [reseed] source changes; nothing under packages/ changes
+- verify: pnpm verify
+- depends-on: T-097 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-09
 
 ## Discovered
