@@ -163,6 +163,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-092 | done | apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit | frontend | box | normal | T-091 |
 | T-093 | done | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
 | T-094 | done | A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves | frontend | box | normal | T-093 |
+| T-095 | ready | A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit | backend | box | **high** | — |
 
 ---
 
@@ -1214,6 +1215,20 @@ informational provenance.
 - milestone: M-bunyan-08
 - from: D-20261215-01
 - requires: browser
+
+### T-095 — A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit
+- outcome: 'annotations' becomes an undoable scene collection with core.createDimension and core.deleteDimension; the stored definition carries no value (D58), and nothing is rebuilt when a dimension changes
+- implements: docs/design/P5_step5A_documentation_anchoring_design.md §6, §7 · docs/decisions.md D58, D79, D85, D97, D51 · packages/document/src/documentation.ts:53-89 (read only) · packages/document/src/scene.ts:213-255 (SceneCollection, add 'annotations') · packages/document/src/dependency.ts:161-189 · packages/document/src/bnn.ts:327-342 · packages/document/src/commands.ts:2570-2672 (createView/deleteView pattern), :3423 (CORE_COMMANDS), :455-476 (layerRenameReferrers) · docs/INVARIANTS.md §2.1
+- done-when: test-first, red at main: core.createDimension {dimensionKind:'linear', viewId, anchors:[ref, ref]} through execute writes scene.annotations[id] as the stored definition with no value field; undo removes it and redo restores it; core.deleteDimension removes it and undo restores it
+- done-when: each is refused with a validation failure and leaves the scene unchanged: fewer than 2 anchors, a point anchor (D97), an anchor elementId not in scene.elements, an unknown dimensionKind, a viewId not in scene.views
+- done-when: a document with no dimension saves byte-identical to main; a .bnn with "annotations": null is refused naming annotations; a .bnn with one dimension saves and reloads unchanged; tests/documentation-anchoring.test.ts passes unmodified
+- done-when: creating or deleting a dimension rebuilds no element (dependents returns []), covered in tests/dependency-graph.test.ts
+- done-when: core.updateStyle removing or renaming the layer whose face a dimension anchors is refused naming the dimension unless given retargetMap (which rewrites the token) or acknowledge (D51)
+- done-when: revert-verified: dropping 'annotations' from the bnn.ts check turns the null test red, and un-registering core.createDimension turns the first item red
+- done-when: the only watched declaration changed is type SceneCollection in scene.ts; tests/frozen-surface.snapshot.json is re-baselined in the PR, which reports the freeze-boundary verdict as measured and goes to the owner's merge (docs/INVARIANTS.md §2.1); documentation.ts unchanged, no SCENE_SCHEMA_VERSION bump, no [reseed] source changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: **high**
+- milestone: M-bunyan-09
 
 ## Discovered
 
