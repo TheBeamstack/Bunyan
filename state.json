@@ -7310,8 +7310,16 @@
     "B-20261216-01"
    ],
    "branch": "task/T-096-the-document-measures-a-linear-dimension",
-   "holder": "zayd",
+   "holder": "",
    "pr": 0,
+   "released": [
+    {
+     "at": "2026-12-16T08:57Z",
+     "by": "brahim",
+     "holder": "zayd",
+     "reason": "B-20261216-01: done-when 4 fixed by the steward; branch task/T-096-the-document-measures-a-linear-dimension at ca75942f kept for the next claim"
+    }
+   ],
    "spec": {
     "area": "backend",
     "done_when": [
@@ -7329,7 +7337,7 @@
     "title": "The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "ready"
   },
   "T-097": {
    "approved": "",
