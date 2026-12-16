@@ -1088,6 +1088,9 @@
    "to": "lane"
   }
  ],
+ "board_read": {
+  "hmdnah": 1
+ },
  "decisions": {
   "D-20261006-01": {
    "fields": [
