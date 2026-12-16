@@ -7390,7 +7390,7 @@
     "title": "The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-097": {
    "approved": "",
