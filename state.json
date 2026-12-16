@@ -7364,7 +7364,7 @@
    ],
    "branch": "task/T-096-the-document-measures-a-linear-dimension",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 173,
    "released": [
     {
      "at": "2026-12-16T08:57Z",
@@ -7390,7 +7390,7 @@
     "title": "The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-097": {
    "approved": "",

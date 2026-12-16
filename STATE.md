@@ -4,11 +4,12 @@ next: reviewer (box): PR #172 — T-095
 
 ## Claims
 
-- T-096 zayd on task/T-096-the-document-measures-a-linear-dimension
+none
 
 ## Review
 
 - T-095 PR #172 by zayd — reviewer (box): PR #172
+- T-096 PR #173 by zayd — reviewer (box): PR #173
 
 ## Awaiting approval (R93)
 
@@ -20,7 +21,7 @@ none
 
 ## BLOCKED
 
-- T-097 — depends on T-095 (review); depends on T-096 (claimed)
+- T-097 — depends on T-095 (review); depends on T-096 (review)
 - T-098 — depends on T-097 (ready)
 - T-099 — depends on T-098 (ready)
 
