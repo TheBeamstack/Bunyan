@@ -803,7 +803,7 @@
 - default-if-silent: mm-whole
 - expires: 2026-12-23
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
-- ANSWER:
+- ANSWER: mm-whole
 - answered: -
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
