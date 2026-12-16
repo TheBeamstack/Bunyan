@@ -164,6 +164,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-093 | done | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
 | T-094 | done | A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves | frontend | box | normal | T-093 |
 | T-095 | ready | A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit | backend | box | **high** | — |
+| T-096 | ready | The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move | backend | box | normal | — |
 
 ---
 
@@ -1228,6 +1229,18 @@ informational provenance.
 - done-when: the only watched declaration changed is type SceneCollection in scene.ts; tests/frozen-surface.snapshot.json is re-baselined in the PR, which reports the freeze-boundary verdict as measured and goes to the owner's merge (docs/INVARIANTS.md §2.1); documentation.ts unchanged, no SCENE_SCHEMA_VERSION bump, no [reseed] source changes
 - verify: pnpm verify
 - depends-on: — · area: backend · machine: box · risk: **high**
+- milestone: M-bunyan-09
+
+### T-096 — The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move
+- outcome: DocumentContext.measureDimension(dim) (document.ts, helper in a new unwatched packages/document/src/dimension.ts) returns {measured:true, value, a, b} with a and b world points on each face, or {measured:false, reason}; it takes the definition, not a stored id, measures with the kernel's faceFrame (|(o2-o1)·n1|), and stores or caches nothing
+- implements: docs/design/P5_step5A_documentation_anchoring_design.md §1, §3 · packages/document/src/documentation.ts:66-89 (read only) · packages/document/src/document.ts:721 (#forceBuild), :1376-1385 (faceArea, the pattern) · packages/protocol/src/ops.ts:425-434 (faceFrame, read only) · packages/types/src/wall.ts:97-122, :209-220 (wall face refs) · docs/decisions.md D26, D45, D58
+- done-when: test-first, real OCCT, red at main: walls A [0,0]->[0,3000] and B [3000,0]->[3000,3000], 200 thick, no style; a linear dimension from A /face/lateral.1# (x=100) to B /face/lateral.3# (x=2900) measures 2800; after core.setParams moves B to x=5000 it measures 4800, and both anchor tokens are byte-identical before and after
+- done-when: non-parallel faces and a deleted anchored wall each give {measured:false, reason}, never 0 and never the previous value
+- done-when: a dimensionKind other than linear, or an anchor other than ref, gives {measured:false, reason}; measuring writes no undoable edit and caches nothing
+- done-when: revert-verified: dropping the parallel check turns the non-parallel assertion red, and measuring the point distance |o2-o1| instead of the normal projection turns the 2800 assertion red
+- done-when: no [frozen_surface] watched file and no [reseed] source changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-09
 
 ## Discovered
