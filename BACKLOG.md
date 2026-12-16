@@ -1240,7 +1240,7 @@ informational provenance.
 - done-when: test-first, real OCCT, red at main: walls A [0,0]->[0,3000] and B [3000,0]->[3000,3000], 200 thick, no style; a linear dimension from A /face/lateral.1# (x=100) to B /face/lateral.3# (x=2900) measures 2800; after core.setParams moves B to x=5000 it measures 4800, and both anchor tokens are byte-identical before and after
 - done-when: non-parallel faces and a deleted anchored wall each give {measured:false, reason}, never 0 and never the previous value
 - done-when: a dimensionKind other than linear, or an anchor other than ref, gives {measured:false, reason}; measuring writes no undoable edit and caches nothing
-- done-when: revert-verified: dropping the parallel check turns the non-parallel assertion red, and measuring the point distance |o2-o1| instead of the normal projection turns the 2800 assertion red
+- done-when: with B offset along the wall to [3000,2000]->[3000,5000] the same dimension measures 2800; revert-verified: dropping the parallel check turns the non-parallel assertion red, and measuring the point distance |o2-o1| instead of the normal projection turns this offset assertion red (3440.93 != 2800)
 - done-when: no [frozen_surface] watched file and no [reseed] source changes
 - verify: pnpm verify
 - depends-on: — · area: backend · machine: box · risk: normal
