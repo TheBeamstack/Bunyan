@@ -4,11 +4,11 @@ next: builder (box) — T-096
 
 ## Claims
 
-- T-095 zayd on task/T-095-a-linear-dimension-between-two-wall-face
+none
 
 ## Review
 
-none
+- T-095 PR #172 by zayd — reviewer (box): PR #172
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-097 — depends on T-095 (claimed); depends on T-096 (ready)
+- T-097 — depends on T-095 (review); depends on T-096 (ready)
 - T-098 — depends on T-097 (ready)
 - T-099 — depends on T-098 (ready)
 
