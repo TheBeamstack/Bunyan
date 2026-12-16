@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-095
+next: builder (box) — T-096
 
 ## Claims
 
-none
+- T-095 zayd on task/T-095-a-linear-dimension-between-two-wall-face
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-097 — depends on T-095 (ready); depends on T-096 (ready)
+- T-097 — depends on T-095 (claimed); depends on T-096 (ready)
 - T-098 — depends on T-097 (ready)
 - T-099 — depends on T-098 (ready)
 
