@@ -3319,6 +3319,55 @@
    ],
    "title": "how a small practice's house shows its named rooms in the app"
   },
+  "D-20261216-01": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-16T06:11Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "T-098"
+    ],
+    [
+     "asks",
+     "whether a plan dimension's number reads in whole millimetres, millimetres to one decimal, or metres to two decimals"
+    ],
+    [
+     "context",
+     "M-bunyan-09 draws a dimension on the plan between two wall faces, its number measured live from the model. In the test house the Living room's clear width is 3802.5 mm, and 4802.5 mm after the partition moves.\n  mm-whole: reads 3803, then 4803 (Revit's metric default; halves round up).\n  mm-one-decimal: reads 3802.5, then 4802.5.\n  m-two-decimals: reads 3.80, then 4.80, like the room areas in m2 (D-20261215-01).\n  Whatever you choose, a dimension whose wall is deleted reads 'unresolved', never 0 and never its old number, as a room reads 'not enclosed'; say otherwise in free-text. T-098 and T-099 wait on this; T-095 to T-097 do not."
+    ],
+    [
+     "options",
+     "mm-whole | mm-one-decimal | m-two-decimals"
+    ],
+    [
+     "default-if-silent",
+     "mm-whole"
+    ],
+    [
+     "expires",
+     "2026-12-23"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
+     "-"
+    ]
+   ],
+   "title": "how a plan dimension shows its measured length"
+  },
   "P-20261118-01": {
    "fields": [
     [
