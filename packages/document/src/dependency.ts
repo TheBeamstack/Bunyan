@@ -187,6 +187,10 @@ export function dependents(
       // writes no `scene.json` byte, mints no `UndoableEdit`, caches nothing). The `.bnn` carries the
       // descriptor, never the drawing. That is precisely what lets this line stay empty.
       return [];
+    case 'annotations':
+      // NO ELEMENT-GEOMETRY EDGE — a declared "nothing", the `views` argument verbatim (T-095): a
+      // dimension stores anchors and derives its number on draw, and no solid reads an annotation.
+      return [];
     case 'roomSeparators':
       // NO ELEMENT-GEOMETRY EDGE — a declared "nothing", like `materials` (P5 step 0g). A separator re-bounds
       // a SPACE (a query the room-bounding solver recomputes on demand), never an element's SOLID — no wall,

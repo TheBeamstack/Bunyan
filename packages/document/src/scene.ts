@@ -232,7 +232,7 @@ export type SceneCollection =
    * `schedules` above, deliberately: a view is now AUTHORED (`core.createView`/`updateView`/
    * `deleteView`), so its creation/rename/deletion is an ordinary undoable `SceneChange`, and adding
    * this member forced its rebuild edge to be declared in `dependency.ts` before this file would
-   * compile. `annotations`/`sheets` remain reservations and follow the same way when their bodies land.
+   * compile. `sheets` remains a reservation and follows the same way when its body lands.
    *
    * ⚠⚠ AND NOTE WHAT DID NOT HAPPEN: no `emptyScene()` entry. Entry 68 predicted one and MEASURED that
    * it was wrong (see the comment in `emptyScene` above); this unit did not re-litigate it. A document
@@ -252,7 +252,12 @@ export type SceneCollection =
    * that argument does not transfer here: the join resolver and the room solver (D68) read the ACTIVE
    * option selection while BUILDING, so which option is primary changes a built B-Rep.
    */
-  | 'designOptions';
+  | 'designOptions'
+  /**
+   * PROMOTED FROM A RESERVATION (T-095, D58 row Ⓐ): `core.createDimension`/`deleteDimension` author it,
+   * on the `views` terms above — no `emptyScene()` entry, a declared "nothing" dependency edge.
+   */
+  | 'annotations';
 
 /**
  * One atomic change to the scene — and the unit undo is built from.

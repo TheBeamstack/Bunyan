@@ -44,11 +44,14 @@ import type {
 } from './entities.js';
 import { isDatumConstraint, isJoinConstraint } from './entities.js';
 import type {
+  Dimension,
+  ModelAnchor,
   ScheduleColumn,
   ScheduleDefinition,
   ScheduleFilter,
   ViewDescriptor,
 } from './documentation.js';
+import { dimensionIssues } from './dimension.js';
 import { joinOverridesOf, wallsMeet } from './joins.js';
 import type { MotionField } from './placement.js';
 import {
@@ -476,6 +479,56 @@ function layerRenameReferrers(
   return out;
 }
 
+/**
+ * D51 for dimensions (T-095): a dimension anchored to a face of a disappearing layer. One referrer per
+ * (dimension, lost layer); each `redirect` rewrites EVERY mapped lost-layer anchor of that dimension, so
+ * the redirects for one dimension are identical changes and `updateStyle` keeps one of them.
+ */
+function dimensionLayerReferrers(
+  scene: Scene,
+  style: ElementStyle,
+  newLayers: ElementStyle['layers'],
+  retargetMap: Readonly<Record<string, string>>,
+): readonly Referrer[] {
+  const kept = new Set((newLayers ?? []).map((l) => l.name));
+  const lost = new Set((style.layers ?? []).map((l) => l.name).filter((n) => !kept.has(n)));
+  if (lost.size === 0) return [];
+  const instances = new Set(instancesOfStyle(scene, style.id).map((e) => e.id));
+  const lostLayerOf = (a: ModelAnchor): string | undefined => {
+    if (a.kind === 'element' || !instances.has(a.elementId)) return undefined;
+    const layer = layerNameOfRef(a.elementId, a.token);
+    return layer !== undefined && lost.has(layer) ? layer : undefined;
+  };
+  const out: Referrer[] = [];
+  for (const annotation of Object.values(scene.annotations ?? {})) {
+    if (annotation.kind !== 'dimension') continue;
+    const dim = annotation;
+    const layers = new Set(dim.anchors.map(lostLayerOf).filter((l) => l !== undefined));
+    for (const layer of layers) {
+      out.push({
+        describe: `dimension "${dim.id}" is anchored to layer "${layer}"`,
+        retargetKey: layer,
+        redirect: () => ({
+          collection: 'annotations',
+          id: dim.id,
+          before: dim,
+          after: {
+            ...dim,
+            anchors: dim.anchors.map((a) => {
+              const from = lostLayerOf(a);
+              const to = from === undefined ? undefined : retargetMap[from];
+              return to === undefined || a.kind === 'element'
+                ? a
+                : { ...a, token: rewriteLayerInRef(a.elementId, a.token, to) };
+            }),
+          },
+        }),
+      });
+    }
+  }
+  return out;
+}
+
 /** The layer name inside a hosted opening's `SubShapeRef` — `<hostId>.<layerName>/face/…` → `layerName`. */
 function layerNameOfRef(hostId: ElementId, ref: string): string | undefined {
   const slash = ref.indexOf('/');
@@ -487,6 +540,17 @@ function layerNameOfRef(hostId: ElementId, ref: string): string | undefined {
 function rewriteLayerInRef(hostId: ElementId, ref: string, newName: string): string {
   const slash = ref.indexOf('/');
   return `${hostId}.${newName}${slash === -1 ? '' : ref.slice(slash)}`;
+}
+
+/** The first change per `collection`/`id` — for referrers whose redirects for one entity are identical. */
+function uniqueChanges(changes: readonly SceneChange[]): readonly SceneChange[] {
+  const seen = new Set<string>();
+  return changes.filter((c) => {
+    const key = JSON.stringify([c.collection, c.id]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 function bumpStyle(style: ElementStyle, patch: Partial<ElementStyle>): SceneChange {
@@ -939,10 +1003,20 @@ export const updateStyleCommand: Command = {
     const orphanRetargets =
       layers === undefined
         ? []
-        : guardReferences(
-            `style "${styleId}" layer rename`,
-            layerRenameReferrers(ctx.scene, style, layers),
-            args,
+        : uniqueChanges(
+            guardReferences(
+              `style "${styleId}" layer rename`,
+              [
+                ...layerRenameReferrers(ctx.scene, style, layers),
+                ...dimensionLayerReferrers(
+                  ctx.scene,
+                  style,
+                  layers,
+                  (args['retargetMap'] ?? {}) as Record<string, string>,
+                ),
+              ],
+              args,
+            ),
           );
 
     const after: ElementStyle = {
@@ -2672,6 +2746,98 @@ export const deleteViewCommand: Command = {
 };
 
 /* ================================================================================================
+ * THE DIMENSION CRUD (T-095 — `P5_step5A_documentation_anchoring_design.md` §6–§7, D97)
+ *
+ * The stored definition is anchors + a kind, never a value (rule 17); the grammar lives in
+ * `dimension.ts`, and nothing rebuilds (`dependency.ts` declares `annotations` as "nothing").
+ * ============================================================================================= */
+
+const DIMENSION_ANCHOR_ARG: ParamField = {
+  kind: 'object',
+  label: 'Anchor',
+  fields: {
+    kind: {
+      kind: 'enum',
+      label: 'Anchor kind',
+      required: true,
+      options: ['ref', 'vertex', 'element'],
+      description: 'A model anchor; a free paper point is not one (D97).',
+    },
+    elementId: { kind: 'ref', refTo: 'element', label: 'Element', required: true },
+    token: {
+      kind: 'subShapeRef',
+      label: 'Face / edge / vertex',
+      description: 'ref / vertex only.',
+    },
+  },
+};
+
+export const createDimensionCommand: Command = {
+  id: 'core.createDimension',
+  label: 'Create dimension',
+  description:
+    'Create a dimension over ≥ 2 model anchors. The number is DERIVED from live geometry on draw; no value is stored (D58, rule 17).',
+  argsSchema: {
+    dimensionKind: {
+      kind: 'enum',
+      label: 'Kind',
+      required: true,
+      options: ['linear', 'angular', 'radial'],
+    },
+    anchors: {
+      kind: 'array',
+      label: 'Anchors',
+      required: true,
+      description: 'At least 2.',
+      items: DIMENSION_ANCHOR_ARG,
+    },
+    viewId: { kind: 'ref', refTo: 'view', label: 'View', description: 'The view it is drawn in.' },
+  },
+  execute(ctx, rawArgs) {
+    const args = checkArgs(createDimensionCommand, rawArgs);
+    const id = ctx.mintId('dimension');
+    const anchors = (args['anchors'] as readonly Record<string, ParamValue>[]).map(
+      (a) =>
+        ({
+          kind: text(a['kind']),
+          elementId: text(a['elementId']),
+          ...(a['token'] === undefined ? {} : { token: text(a['token']) }),
+        }) as ModelAnchor,
+    );
+    const dimension = {
+      id,
+      kind: 'dimension',
+      dimensionKind: text(args['dimensionKind']),
+      ...(args['viewId'] === undefined ? {} : { viewId: text(args['viewId']) }),
+      anchors,
+    } as Dimension;
+    const issues = dimensionIssues(dimension, ctx.scene);
+    if (issues.length > 0) {
+      throw new CommandFailure('INVALID_ARGS', 'this dimension cannot be stored', issues);
+    }
+    return ctx.edit('Create dimension', [{ collection: 'annotations', id, after: dimension }], []);
+  },
+};
+
+export const deleteDimensionCommand: Command = {
+  id: 'core.deleteDimension',
+  label: 'Delete dimension',
+  description: 'Delete a dimension. Nothing references one, so nothing is guarded or rebuilt.',
+  argsSchema: {
+    id: { kind: 'ref', refTo: 'annotation', label: 'Dimension', required: true },
+  },
+  execute(ctx, rawArgs) {
+    const args = checkArgs(deleteDimensionCommand, rawArgs);
+    const id = text(args['id']);
+    const before = ctx.scene.annotations?.[id];
+    if (before?.kind !== 'dimension') {
+      throw new CommandFailure('NOT_FOUND', `unknown dimension "${id}"`);
+    }
+    return ctx.edit('Delete dimension', [{ collection: 'annotations', id, before }], []);
+  },
+};
+
+/* ================================================================================================
  * THE DESIGN-OPTION CRUD (D85/Q17a — `P5_step6D_design_options_crud_design.md` §4)
  *
  * ⚠⚠ 0 OF 40 COMMANDS COULD AUTHOR AN OPTION BEFORE THIS. `core.createElement` has accepted a
@@ -3458,6 +3624,9 @@ export const CORE_COMMANDS: readonly Command[] = [
   createViewCommand,
   updateViewCommand,
   deleteViewCommand,
+  // T-095: the dimension CRUD, `scene.annotations` promoted to a `SceneCollection`.
+  createDimensionCommand,
+  deleteDimensionCommand,
   // ⚠ D85/Q17a: the design-option CRUD — closes 0-of-40-commands-can-author-an-option.
   createDesignOptionCommand,
   updateDesignOptionCommand,

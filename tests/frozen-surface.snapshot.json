@@ -148,7 +148,7 @@
       "interface ProjectGeoreference": "1f26a00a72d205e0",
       "interface Scene": "d4178ed70bcb4cb3",
       "function emptyScene": "9358922e30ef1110",
-      "type SceneCollection": "5c7011c98882e2ac",
+      "type SceneCollection": "80bf95a72a5aecca",
       "interface SceneChange": "a43cf591262727f3",
       "function applyChanges": "1386a4a7c1fbbab1",
       "function revertChanges": "4f13c594e22287f6",
