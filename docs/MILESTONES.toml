@@ -181,3 +181,13 @@ covers = []
 due = "2027-01-28"
 size = 5
 approved = "2026-12-16"
+
+[[milestone]]
+id = "M-bunyan-10"
+portfolio = "beamstack"
+goal = "a small practice's house gets its columns and beams in desktop Chrome: a LinearMember swept from a catalogued Section, a column hosted on a grid intersection and following it when the grid moves, shown in the live plan and elevation cuts"
+done_when = []
+covers = []
+due = "2027-02-11"
+size = 4
+approved = ""
