@@ -7295,8 +7295,8 @@
   "T-096": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-096-the-document-measures-a-linear-dimension",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -7315,7 +7315,7 @@
     "title": "The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-097": {
    "approved": "",
