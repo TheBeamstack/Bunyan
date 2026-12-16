@@ -167,6 +167,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-096 | ready | The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move | backend | box | normal | — |
 | T-097 | blocked | A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves | backend | box | normal | T-095,T-096 |
 | T-098 | blocked | apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit | frontend | box | normal | T-097 |
+| T-099 | blocked | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
 
 ---
 
@@ -1268,6 +1269,18 @@ informational provenance.
 - verify: pnpm verify
 - depends-on: T-097 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-09
+
+### T-099 — A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves
+- outcome: a new tools/browser-check/dimension-house.mjs boots apps/web with ?fixture=dimension-house in desktop Chrome and proves the plan shows the Living-room dimension with its measured number, and that it follows agent edits, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-09 goal · the owner's answer to the D- whose item is T-098 · tools/browser-check/room-house.mjs (the check pattern) · apps/web/src/scaffold/seed.ts seedDimensionHouse
+- done-when: node tools/browser-check/dimension-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the plan carries exactly one element with data-dimension-id, reading the D- answer's text for 3802.5
+- done-when: through window.bunyan.execute it moves the partition to x=5000 by core.setParams and the dimension reads the text for 4802.5, then deletes the west outer wall and it reads the unresolved text, with no 0 and no stale number on the page, no reload and nothing re-seeded
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/dimension-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-098 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-09
+- requires: browser
 
 ## Discovered
 
