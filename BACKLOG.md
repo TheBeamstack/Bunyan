@@ -165,6 +165,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-094 | done | A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves | frontend | box | normal | T-093 |
 | T-095 | ready | A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit | backend | box | **high** | — |
 | T-096 | ready | The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move | backend | box | normal | — |
+| T-097 | blocked | A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves | backend | box | normal | T-095,T-096 |
 
 ---
 
@@ -1241,6 +1242,18 @@ informational provenance.
 - done-when: no [frozen_surface] watched file and no [reseed] source changes
 - verify: pnpm verify
 - depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-09
+
+### T-097 — A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves
+- outcome: apps/web/src/scaffold/seed.ts gains seedDimensionHouse: seedRoomHouse plus one core.createDimension on its 'Level 00 Plan', linear, from walls[3] finish /face/lateral.3# (x=147.5) to the partition /face/lateral.3# (x=3950); a real-OCCT test proves the number and that it follows edits
+- implements: apps/web/src/scaffold/seed.ts:361-460 (seedRoomHouse, the base) · tests/room-house-t091.test.ts (the pattern) · docs/design/P5_step5A_documentation_anchoring_design.md §3 (the stable-anchor proof) · packages/types/src/wall.ts:97-122, :209-220 · docs/decisions.md D26, D58
+- done-when: test-first, real OCCT, red at main: measureDimension of the seeded dimension gives 3802.5 (3950 - 147.5)
+- done-when: core.setParams moving the partition to start [5000,0], end [5000,8000] gives 4802.5 with nothing re-seeded; the anchor tokens are byte-identical and brokenRefs() is empty
+- done-when: deleting the partition's door changes nothing; deleting walls[3] gives {measured:false}, never 0
+- done-when: revert-verified: anchoring the finish layer's lateral.1 (x=132.5) instead gives 3817.5 and turns the 3802.5 assertion red
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; seedRoomHouse, seedPlanHouse, seedDoorWindowHouse, seedSlabHouse and every tools/browser-check script are byte-unchanged
+- verify: pnpm verify
+- depends-on: T-095,T-096 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-09
 
 ## Discovered

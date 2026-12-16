@@ -4621,7 +4621,7 @@
    ""
   ]
  ],
- "next_id": 97,
+ "next_id": 98,
  "parked": [],
  "retired": [
   {
@@ -7264,6 +7264,32 @@
     "outcome": "DocumentContext.measureDimension(dim) (document.ts, helper in a new unwatched packages/document/src/dimension.ts) returns {measured:true, value, a, b} with a and b world points on each face, or {measured:false, reason}; it takes the definition, not a stored id, measures with the kernel's faceFrame (|(o2-o1)·n1|), and stores or caches nothing",
     "risk": "normal",
     "title": "The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-097": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-095,T-096",
+    "done_when": [
+     "test-first, real OCCT, red at main: measureDimension of the seeded dimension gives 3802.5 (3950 - 147.5)",
+     "core.setParams moving the partition to start [5000,0], end [5000,8000] gives 4802.5 with nothing re-seeded; the anchor tokens are byte-identical and brokenRefs() is empty",
+     "deleting the partition's door changes nothing; deleting walls[3] gives {measured:false}, never 0",
+     "revert-verified: anchoring the finish layer's lateral.1 (x=132.5) instead gives 3817.5 and turns the 3802.5 assertion red",
+     "no [frozen_surface] watched file and no [reseed] source changes; seedRoomHouse, seedPlanHouse, seedDoorWindowHouse, seedSlabHouse and every tools/browser-check script are byte-unchanged"
+    ],
+    "implements": "apps/web/src/scaffold/seed.ts:361-460 (seedRoomHouse, the base) · tests/room-house-t091.test.ts (the pattern) · docs/design/P5_step5A_documentation_anchoring_design.md §3 (the stable-anchor proof) · packages/types/src/wall.ts:97-122, :209-220 · docs/decisions.md D26, D58",
+    "machine": "box",
+    "milestone": "M-bunyan-09",
+    "outcome": "apps/web/src/scaffold/seed.ts gains seedDimensionHouse: seedRoomHouse plus one core.createDimension on its 'Level 00 Plan', linear, from walls[3] finish /face/lateral.3# (x=147.5) to the partition /face/lateral.3# (x=3950); a real-OCCT test proves the number and that it follows edits",
+    "risk": "normal",
+    "title": "A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves",
     "verify": "pnpm verify"
    },
    "status": "ready"
