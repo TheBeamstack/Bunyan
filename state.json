@@ -1079,6 +1079,15 @@
    "why": "faceFrame origins of A lateral.1 and B lateral.3 on the row's fixture are [100,1500,1200] and [2900,1500,1200], so |o2-o1| equals |(o2-o1)·n1| = 2800 and swapping to the point distance leaves every row test green"
   }
  },
+ "board": [
+  {
+   "at": "2026-12-16T19:08Z",
+   "by": "brahim",
+   "id": "N-1",
+   "text": "D-20261216-02 correction: #173 merged at 6d428af after it was filed, so PR #172 now conflicts with main (dimension.ts, index.ts) and needs a zayd main-merge first; 'close' would block T-097..T-099 only, not T-096.",
+   "to": "lane"
+  }
+ ],
  "decisions": {
   "D-20261006-01": {
    "fields": [
