@@ -20,7 +20,7 @@ export function dimensionIssues(dimension: Dimension, scene: Scene): readonly st
   const issues: string[] = [];
   if (!DIMENSION_KINDS.includes(dimension.dimensionKind)) {
     issues.push(
-      `dimensionKind "${String(dimension.dimensionKind)}" is not one of ${DIMENSION_KINDS.join(', ')}`,
+      `dimensionKind "${dimension.dimensionKind}" is not one of ${DIMENSION_KINDS.join(', ')}`,
     );
   }
   if (dimension.viewId !== undefined && scene.views?.[dimension.viewId] === undefined) {
