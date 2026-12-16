@@ -1272,9 +1272,9 @@ informational provenance.
 
 ### T-099 — A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves
 - outcome: a new tools/browser-check/dimension-house.mjs boots apps/web with ?fixture=dimension-house in desktop Chrome and proves the plan shows the Living-room dimension with its measured number, and that it follows agent edits, with no console error
-- implements: docs/MILESTONES.toml M-bunyan-09 goal · the owner's answer to the D- whose item is T-098 · tools/browser-check/room-house.mjs (the check pattern) · apps/web/src/scaffold/seed.ts seedDimensionHouse
-- done-when: node tools/browser-check/dimension-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the plan carries exactly one element with data-dimension-id, reading the D- answer's text for 3802.5
-- done-when: through window.bunyan.execute it moves the partition to x=5000 by core.setParams and the dimension reads the text for 4802.5, then deletes the west outer wall and it reads the unresolved text, with no 0 and no stale number on the page, no reload and nothing re-seeded
+- implements: docs/MILESTONES.toml M-bunyan-09 goal · D-20261216-01 (owner: mm-whole; a lost anchor reads 'unresolved') · tools/browser-check/room-house.mjs (the check pattern) · apps/web/src/scaffold/seed.ts seedDimensionHouse
+- done-when: node tools/browser-check/dimension-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the plan carries exactly one element with data-dimension-id, reading '3803'
+- done-when: through window.bunyan.execute it moves the partition to x=5000 by core.setParams and the dimension reads '4803', then deletes the west outer wall and it reads 'unresolved', with no 0 and no stale number on the page, no reload and nothing re-seeded
 - done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
 - done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
 - verify: pnpm verify && node tools/browser-check/dimension-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
