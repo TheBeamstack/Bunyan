@@ -26,4 +26,4 @@ none
 
 ## Open blockers
 
-none
+- B-20261216-01 T-096 done-when 4 cannot turn red on its own fixture — need: steward: fix T-096 done-when 4 so the point-distance revert-verify runs on faces offset along the wall (e.g. wall B [3000,2000]->[3000,5000]), not the 2800 fixture whose face origins coincide in y and z

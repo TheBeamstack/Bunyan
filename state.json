@@ -1065,6 +1065,18 @@
    "opened": "2026-12-15T04:02Z",
    "scope": "item",
    "title": "stop rule: lane bunyan, refused twice by agent_merge.py: the preflight REFUSED PR #161 — nothing here overrides it."
+  },
+  "B-20261216-01": {
+   "by": "zayd",
+   "cleared": "-",
+   "evidence": "on task/T-096-the-document-measures-a-linear-dimension, set value = Math.hypot(d[0],d[1],d[2]) in packages/document/src/dimension.ts and run npx vitest run tests/dimension-measure-t096.test.ts: the 2800 test passes; only the extra offset-wall test fails (3440.93 vs 2800)",
+   "item": "T-096",
+   "key": "t096-revert-fixture",
+   "need": "steward: fix T-096 done-when 4 so the point-distance revert-verify runs on faces offset along the wall (e.g. wall B [3000,2000]->[3000,5000]), not the 2800 fixture whose face origins coincide in y and z",
+   "opened": "2026-12-16T08:26Z",
+   "scope": "item",
+   "title": "T-096 done-when 4 cannot turn red on its own fixture",
+   "why": "faceFrame origins of A lateral.1 and B lateral.3 on the row's fixture are [100,1500,1200] and [2900,1500,1200], so |o2-o1| equals |(o2-o1)·n1| = 2800 and swapping to the point distance leaves every row test green"
   }
  },
  "decisions": {
@@ -7294,7 +7306,9 @@
   },
   "T-096": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20261216-01"
+   ],
    "branch": "task/T-096-the-document-measures-a-linear-dimension",
    "holder": "zayd",
    "pr": 0,
