@@ -167,7 +167,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-096 | done | The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move | backend | box | normal | — |
 | T-097 | done | A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves | backend | box | normal | T-095,T-096 |
 | T-098 | done | apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit | frontend | box | normal | T-097 |
-| T-099 | claimed | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
+| T-099 | review | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
 
 ---
 
