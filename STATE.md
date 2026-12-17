@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-097
+next: blocked: depends on T-097 (claimed) — T-098
 
 ## Claims
 
-none
+- T-097 zayd on task/T-097-a-small-house-s-living-room-width-is-dim
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-098 — depends on T-097 (ready)
+- T-098 — depends on T-097 (claimed)
 - T-099 — depends on T-098 (ready)
 
 ## Open blockers

@@ -7426,8 +7426,8 @@
   "T-097": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-097-a-small-house-s-living-room-width-is-dim",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -7447,7 +7447,7 @@
     "title": "A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-098": {
    "approved": "",
