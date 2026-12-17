@@ -458,3 +458,34 @@ export async function seedRoomHouse(doc: DocumentContext): Promise<RoomHouse> {
   ).changes[0]!.id;
   return { walls, partition, door, spaces, planId };
 }
+
+/** What `seedDimensionHouse` authored, by id. */
+export interface DimensionHouse extends RoomHouse {
+  /** The Living room's width, in `scene.annotations`. */
+  readonly dimensionId: string;
+}
+
+/**
+ * `seedRoomHouse` plus one linear Dimension on its 'Level 00 Plan' (T-097, D58 row Ⓐ): the Living room's
+ * width, from the west wall's inner finish face (`lateral.3`, x = 147.5) to the partition's west face
+ * (`lateral.3`, x = 3950). It stores the two face tokens, never the 3802.5 they measure.
+ */
+export async function seedDimensionHouse(doc: DocumentContext): Promise<DimensionHouse> {
+  const house = await seedRoomHouse(doc);
+  const face = (elementId: ElementId, part: string) => ({
+    kind: 'ref' as const,
+    elementId,
+    token: doc
+      .partsOf(elementId)!
+      .find((p) => p.name === part)!
+      .refs.find((r) => r.includes('/face/lateral.3#'))!,
+  });
+  const dimensionId = (
+    await doc.execute('core.createDimension', {
+      dimensionKind: 'linear',
+      viewId: house.planId,
+      anchors: [face(house.walls[3]!, 'finish'), face(house.partition, 'structure')],
+    })
+  ).changes[0]!.id;
+  return { ...house, dimensionId };
+}
