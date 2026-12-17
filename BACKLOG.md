@@ -163,7 +163,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-092 | done | apps/web lists a small house's rooms beside the plan, one line per room with its number, name and measured area, re-measured on every committed edit | frontend | box | normal | T-091 |
 | T-093 | done | apps/web draws each room's number, name and measured area inside the room on the plan, redrawn on every committed edit | frontend | box | normal | T-092 |
 | T-094 | done | A small practice's house gets its named rooms in desktop Chrome, listed beside the plan and labelled inside it, re-measured when a wall moves | frontend | box | normal | T-093 |
-| T-095 | review | A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit | backend | box | **high** | — |
+| T-095 | claimed | A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit | backend | box | **high** | — |
 | T-096 | done | The document measures a linear Dimension between two parallel wall faces from the live model, and the number follows a wall move | backend | box | normal | — |
 | T-097 | blocked | A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves | backend | box | normal | T-095,T-096 |
 | T-098 | blocked | apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit | frontend | box | normal | T-097 |

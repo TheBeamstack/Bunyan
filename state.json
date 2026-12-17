@@ -7386,7 +7386,7 @@
     "title": "A linear Dimension between two wall faces is created and deleted through execute, stored in scene.annotations and undone like any other edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "claimed"
   },
   "T-096": {
    "approved": "",
