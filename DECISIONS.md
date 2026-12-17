@@ -817,7 +817,8 @@
 - expires: 2026-12-30
 - sends: 2026-12-21
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
-- ANSWER:
+- ANSWER: merge
+- free-text: The PR conflicts with main since T-096 merged: zayd merges main in first, hmdnah reviews that head, then it merges with this sign-off.
 - answered: -
 
 ## P-20261118-01 what the steward does when a measured performance bar fails

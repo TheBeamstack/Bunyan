@@ -3436,7 +3436,11 @@
     ],
     [
      "ANSWER",
-     ""
+     "merge"
+    ],
+    [
+     "free-text",
+     "The PR conflicts with main since T-096 merged: zayd merges main in first, hmdnah reviews that head, then it merges with this sign-off."
     ],
     [
      "answered",
