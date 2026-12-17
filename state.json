@@ -7478,8 +7478,8 @@
   "T-099": {
    "approved": "hmdnah 2026-12-17T15:29Z",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-099-a-small-practice-s-house-gets-its-dimens",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -7499,7 +7499,7 @@
     "title": "A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves",
     "verify": "pnpm verify && node tools/browser-check/dimension-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1

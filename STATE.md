@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-099
+next: nothing
 
 ## Claims
 
-none
+- T-099 zayd on task/T-099-a-small-practice-s-house-gets-its-dimens
 
 ## Review
 
