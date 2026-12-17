@@ -140,6 +140,16 @@ body,
   fill: #2f5d8a;
 }
 
+.plan-svg .plan-dimension line {
+  stroke: #b05a1a;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan-svg .plan-dimension text {
+  fill: #b05a1a;
+}
+
 .panel .plan-error {
   color: #c45b5b;
 }

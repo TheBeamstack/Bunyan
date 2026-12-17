@@ -26,6 +26,7 @@ import { bootstrap } from './bootstrap';
 import type { BunyanApp, InitialDocument } from './bootstrap';
 import {
   seedDemoScene,
+  seedDimensionHouse,
   seedDoorWindowHouse,
   seedPlanHouse,
   seedRoomHouse,
@@ -71,6 +72,7 @@ import { SchedulePanel, type ScheduleEntry } from './ui/SchedulePanel';
 import { RoomsPanel, type RoomEntry } from './ui/RoomsPanel';
 import { roomLine } from './view/roomList';
 import { planLabels } from './view/planLabels';
+import { planDimensions } from './view/planDimensions';
 import { formatError, isSuperseded } from './edit/runner';
 import { createDocLock, type DocLock } from './edit/docLock';
 import { pickViews } from './view/viewPick';
@@ -85,6 +87,8 @@ import {
   elevationOf,
   type BrokenReference,
   type CommandDescriptor,
+  type Dimension,
+  type DimensionMeasurement,
   type Element,
   type ElementId,
   type ExecuteOptions,
@@ -231,7 +235,8 @@ export function App() {
         if (initial === undefined) {
           // `?fixture=plan-house` seeds the plan-view fixture (T-075, `tools/browser-check/plan-view.mjs`);
           // `?fixture=door-window-house` the door and window schedule house (T-082/T-083);
-          // `?fixture=slab-house` the slab house (T-087/T-088); `?fixture=room-house` the two-room house (T-092).
+          // `?fixture=slab-house` the slab house (T-087/T-088); `?fixture=room-house` the two-room house (T-092);
+          // `?fixture=dimension-house` the room house with the Living room's width dimensioned (T-097/T-098).
           const fixture = new URLSearchParams(window.location.search).get('fixture');
           selectId =
             fixture === 'plan-house'
@@ -242,7 +247,9 @@ export function App() {
                   ? (await seedSlabHouse(bunyan.doc)).slab
                   : fixture === 'room-house'
                     ? (await seedRoomHouse(bunyan.doc)).walls[0]!
-                    : await seedDemoScene(bunyan.doc);
+                    : fixture === 'dimension-house'
+                      ? (await seedDimensionHouse(bunyan.doc)).walls[0]!
+                      : await seedDemoScene(bunyan.doc);
         } else {
           // An opened file: select its first element so the panel has something to show.
           selectId = Object.keys(bunyan.doc.scene.elements)[0] ?? null;
@@ -704,6 +711,54 @@ export function App() {
     return planLabels(plan.result, views.plan, spaces, (space) => lines.get(space.id) ?? null);
   }, [app, plan.result, views.plan, rooms]);
 
+  const [measurements, setMeasurements] = useState<ReadonlyMap<string, DimensionMeasurement>>(
+    () => new Map(),
+  );
+
+  /**
+   * Every stored dimension, re-measured on every committed edit as the rooms are (D58 row Ⓐ §3: the number
+   * is derived, nothing stored). Under the doc lock: `measureDimension` FORCEs the build. A thrown
+   * measurement reads as unmeasured, never as 0 or the last number (D45).
+   */
+  useEffect(() => {
+    if (app === null) {
+      setMeasurements(new Map());
+      return;
+    }
+    let live = true;
+    const dimensions = Object.values(app.doc.scene.annotations ?? {}).filter(
+      (a): a is Dimension => a.kind === 'dimension',
+    );
+    void Promise.all(
+      dimensions.map((dimension) =>
+        docLock
+          .run(() => app.doc.measureDimension(dimension))
+          .then(
+            (m): DimensionMeasurement => m,
+            (error: unknown): DimensionMeasurement => ({
+              measured: false,
+              reason: formatError(error),
+            }),
+          )
+          .then((m) => [dimension.id, m] as const),
+      ),
+    ).then((entries) => {
+      if (live) setMeasurements(new Map(entries));
+    });
+    return () => {
+      live = false;
+    };
+  }, [app, version, docLock]);
+
+  /** Each dimension stored on the drawn plan, as a line between its faces with its number (T-098). */
+  const dimensions = useMemo(() => {
+    if (app === null || plan.result === null || views.plan === null) return [];
+    const stored = Object.values(app.doc.scene.annotations ?? {}).filter(
+      (a): a is Dimension => a.kind === 'dimension',
+    );
+    return planDimensions(plan.result, views.plan, stored, (d) => measurements.get(d.id));
+  }, [app, plan.result, views.plan, measurements]);
+
   // Quantities for the selected element — measured from the B-Rep (async), refreshed on every edit.
   useEffect(() => {
     if (app === null || selected === null) {
@@ -992,6 +1047,7 @@ export function App() {
               error={plan.error}
               isElement={isElement}
               labels={labels}
+              dimensions={dimensions}
             >
               {views.plans.length > 0 && (
                 <select
