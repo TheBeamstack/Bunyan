@@ -44,7 +44,9 @@ import type {
 } from './enumerate.js';
 import { projectSchedule, selectRows } from './schedule.js';
 import type { ScheduleResult, ScheduleSources } from './schedule.js';
-import type { ScheduleDefinition, ViewDescriptor } from './documentation.js';
+import type { Dimension, ScheduleDefinition, ViewDescriptor } from './documentation.js';
+import { measureLinearDimension } from './dimension.js';
+import type { DimensionMeasurement } from './dimension.js';
 import type { GeometryGateway } from './geometry.js';
 import {
   activeForView,
@@ -1382,6 +1384,26 @@ export class DocumentContext {
     }
     const measured = await this.#geometry.request('measure', { handle: part.handle, ref });
     return measured.area;
+  }
+
+  /**
+   * A Dimension's number from the live model (D58 row Ⓐ §1, §3). It takes the DEFINITION, not a stored id,
+   * and stores or caches nothing: no edit, no revision. FORCE first, so an unbuilt wall is measured rather
+   * than reported missing.
+   */
+  async measureDimension(dimension: Dimension): Promise<DimensionMeasurement> {
+    await this.#forceBuild();
+    return measureLinearDimension(dimension, async (elementId, token) => {
+      const part = this.#geometryByElement
+        .get(elementId)
+        ?.parts.find((p) => p.refs.includes(token));
+      if (part === undefined) return { reason: `"${token}" is not a face of "${elementId}"` };
+      try {
+        return await this.#geometry.request('faceFrame', { handle: part.handle, ref: token });
+      } catch (error) {
+        return { reason: error instanceof Error ? error.message : String(error) };
+      }
+    });
   }
 
   /**
