@@ -7473,7 +7473,7 @@
     "title": "apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-099": {
    "approved": "",
