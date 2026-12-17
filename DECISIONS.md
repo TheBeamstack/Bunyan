@@ -821,6 +821,20 @@
 - free-text: The PR conflicts with main since T-096 merged: zayd merges main in first, hmdnah reviews that head, then it merges with this sign-off.
 - answered: 2026-12-17T12:03Z
 
+## D-20261217-01 Nothing is ready for the box builder until M-bunyan-10 is approved
+- opened: 2026-12-17T17:01Z
+- by: brahim
+- item: queue
+- asks: whether the box builder starts on M-bunyan-10 (columns and beams) now, or the lane idles until you approve it in docs/MILESTONES.toml
+- context: No Bunyan row can be claimed on the box: every approved milestone through M-bunyan-09 (dimensions, T-099 merged as PR #177 today) is done, and T-023 needs the pc. M-bunyan-10, a small practice's house gets its columns and beams in desktop Chrome, was proposed on 2026-12-16 with approved left empty, and under P-20261118-02 the steward cuts no row from it until you approve it. start: this answer is your approval of M-bunyan-10; the steward decomposes it into rows next cycle and the box builder starts on them. idle: the lane builds nothing until you approve M-bunyan-10 or another milestone.
+- options: start | idle
+- default-if-silent: idle
+- expires: 2026-12-31
+- sends: 2026-12-21
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
