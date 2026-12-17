@@ -8,6 +8,7 @@
 
 import type { ReactNode } from 'react';
 import type { ViewResult } from '@bunyan/document';
+import type { PlanDimension } from '../view/planDimensions';
 import type { PlanLabel } from '../view/planLabels';
 import { planBounds, planPaths } from '../view/planPaths';
 
@@ -17,6 +18,10 @@ const MARGIN_MM = 500;
 /** A room label's line height, in model mm (T-093). */
 const LABEL_MM = 300;
 
+/** A dimension tick's half-length and its number's height, in model mm (T-098). */
+const TICK_MM = 100;
+const DIMENSION_TEXT_MM = 220;
+
 export function PlanPanel({
   title = 'Plan',
   name,
@@ -24,6 +29,7 @@ export function PlanPanel({
   error,
   isElement,
   labels = [],
+  dimensions = [],
   children,
 }: {
   /** The panel's heading, `Plan` or `Elevation` (T-088); any `ViewResult` draws the same way. */
@@ -36,6 +42,8 @@ export function PlanPanel({
   readonly isElement?: (id: string) => boolean;
   /** Room labels in the result's 2D frame (`planLabels`, T-093); drawn on top, adding no path. */
   readonly labels?: readonly PlanLabel[];
+  /** Dimensions in the result's 2D frame (`planDimensions`, T-098); drawn on top, adding no path. */
+  readonly dimensions?: readonly PlanDimension[];
   /** Controls under the heading — the plan picker. */
   readonly children?: ReactNode;
 }) {
@@ -101,8 +109,57 @@ export function PlanPanel({
               ))}
             </text>
           ))}
+          {dimensions.map((dimension) => (
+            <DimensionLine key={dimension.id} dimension={dimension} />
+          ))}
         </svg>
       )}
+      {dimensions
+        .filter((d) => d.from === null || d.to === null)
+        .map((d) => (
+          // An anchored face is not on this plan: the dimension has nowhere to stand, but is never silent.
+          <p key={d.id} className="hint plan-error" data-dimension-id={d.id}>
+            Dimension {d.id}: {d.text}
+          </p>
+        ))}
     </section>
+  );
+}
+
+/**
+ * A dimension line with a 45° tick at each end and its number beside the middle. Upright like the room
+ * labels: y is flipped by hand rather than by the plan group's transform.
+ */
+function DimensionLine({ dimension }: { readonly dimension: PlanDimension }) {
+  const { from, to } = dimension;
+  if (from === null || to === null) return null;
+  const [x1, y1, x2, y2] = [from[0], -from[1], to[0], -to[1]];
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  // The line's unit direction (`ux`, `uy`) and its left normal; a zero-length line ticks along x.
+  const [ux, uy] = length === 0 ? [1, 0] : [(x2 - x1) / length, (y2 - y1) / length];
+  const [nx, ny] = [-uy, ux];
+  const tick = ([x, y]: readonly [number, number]) => (
+    <line
+      x1={x - (ux + nx) * TICK_MM}
+      y1={y - (uy + ny) * TICK_MM}
+      x2={x + (ux + nx) * TICK_MM}
+      y2={y + (uy + ny) * TICK_MM}
+    />
+  );
+  return (
+    <g className="plan-dimension" data-dimension-id={dimension.id}>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} />
+      {tick([x1, y1])}
+      {tick([x2, y2])}
+      <text
+        x={(x1 + x2) / 2 + nx * DIMENSION_TEXT_MM * 1.5}
+        y={(y1 + y2) / 2 + ny * DIMENSION_TEXT_MM * 1.5}
+        fontSize={DIMENSION_TEXT_MM}
+        textAnchor="middle"
+        dominantBaseline="middle"
+      >
+        {dimension.text}
+      </text>
+    </g>
   );
 }
