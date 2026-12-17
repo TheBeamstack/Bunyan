@@ -7454,7 +7454,7 @@
    "blockers": [],
    "branch": "task/T-098-apps-web-draws-each-plan-dimension-as-a",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 176,
    "spec": {
     "area": "frontend",
     "depends_on": "T-097",
@@ -7473,7 +7473,7 @@
     "title": "apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-099": {
    "approved": "",

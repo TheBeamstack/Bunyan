@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-098 (claimed) — T-099
+next: reviewer (box): PR #176 — T-098
 
 ## Claims
 
-- T-098 zayd on task/T-098-apps-web-draws-each-plan-dimension-as-a
+none
 
 ## Review
 
-none
+- T-098 PR #176 by zayd — reviewer (box): PR #176
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-099 — depends on T-098 (claimed)
+- T-099 — depends on T-098 (review)
 
 ## Open blockers
 
