@@ -1077,6 +1077,18 @@
    "scope": "item",
    "title": "T-096 done-when 4 cannot turn red on its own fixture",
    "why": "faceFrame origins of A lateral.1 and B lateral.3 on the row's fixture are [100,1500,1200] and [2900,1500,1200], so |o2-o1| equals |(o2-o1)·n1| = 2800 and swapping to the point distance leaves every row test green"
+  },
+  "B-20261217-01": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "evidence": "scratch vitest at 355b3da (house() of tests/dimension-crud-t095.test.ts): createDimension{viewId}, then core.deleteView{id:viewId} -> ACCEPTED, annotations[id].viewId still set, scene.views[viewId] absent",
+   "item": "T-095",
+   "key": "deleteview-dimension-guard",
+   "need": "builder: zayd add dimensions naming the view to viewReferrers in commands.ts on T-095 PR #172, with a test that core.deleteView is refused naming the dimension unless acknowledge",
+   "opened": "2026-12-17T10:55Z",
+   "scope": "item",
+   "title": "T-095: core.deleteView silently orphans a dimension's viewId",
+   "why": "deleteView guards sheet referrers (D51, viewReferrers) but not dimensions; deleting a view a dimension names is ACCEPTED, the dimension keeps a viewId no view has, and T-098 draws such a dimension nowhere"
   }
  },
  "board": [
@@ -7349,7 +7361,9 @@
   },
   "T-095": {
    "approved": "not asked: risk: high alone (R94)",
-   "blockers": [],
+   "blockers": [
+    "B-20261217-01"
+   ],
    "branch": "task/T-095-a-linear-dimension-between-two-wall-face",
    "holder": "zayd",
    "pr": 172,
