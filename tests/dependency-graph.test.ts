@@ -191,6 +191,21 @@ describe('the typed dependency graph — the rebuild invalidator is a declared g
     expect(dependents(scene, change('materials', 'blockwork-200'))).toEqual([]);
   });
 
+  it('annotations declare NO geometry edge — creating or deleting a dimension re-stages nothing (T-095)', () => {
+    const scene = twoLevelScene();
+    const dim = {
+      id: 'dim-1',
+      kind: 'dimension',
+      dimensionKind: 'linear',
+      anchors: [
+        { kind: 'element', elementId: 'wall-L0' },
+        { kind: 'element', elementId: 'wall-L1' },
+      ],
+    };
+    expect(dependents(scene, { collection: 'annotations', id: 'dim-1', after: dim })).toEqual([]);
+    expect(dependents(scene, { collection: 'annotations', id: 'dim-1', before: dim })).toEqual([]);
+  });
+
   it('section→element (step 0e): a section change re-stages every element whose STYLE names it', () => {
     // A Section is swept into a LinearMember's profile, so `updateSection` must re-stage — the edge that
     // used to be "nothing" (0a's note: "revisit when updateSection lands"). Revert-verifiable.
