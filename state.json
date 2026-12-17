@@ -7499,7 +7499,7 @@
     "title": "A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves",
     "verify": "pnpm verify && node tools/browser-check/dimension-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
