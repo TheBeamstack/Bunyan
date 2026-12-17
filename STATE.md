@@ -26,4 +26,4 @@ none
 
 ## Open blockers
 
-- B-20261217-01 T-095: core.deleteView silently orphans a dimension's viewId — need: builder: zayd add dimensions naming the view to viewReferrers in commands.ts on T-095 PR #172, with a test that core.deleteView is refused naming the dimension unless acknowledge
+none

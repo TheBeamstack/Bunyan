@@ -1080,7 +1080,7 @@
   },
   "B-20261217-01": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-17T11:23Z",
    "evidence": "scratch vitest at 355b3da (house() of tests/dimension-crud-t095.test.ts): createDimension{viewId}, then core.deleteView{id:viewId} -> ACCEPTED, annotations[id].viewId still set, scene.views[viewId] absent",
    "item": "T-095",
    "key": "deleteview-dimension-guard",
