@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * THE DIMENSION GRAMMAR — what `core.createDimension` refuses, in one home beside nothing else (the
- * `schedule.ts`/`view.ts` discipline: the door turns issues into a failure, the grammar lives here).
+ * THE DIMENSION GRAMMAR — what `core.createDimension` refuses, in one home (the `schedule.ts`/`view.ts`
+ * discipline: the door turns issues into a failure, the grammar lives here).
  *
  * The stored `Dimension` (`documentation.ts`) carries anchors and never a value (rule 17, D58); this
  * file checks only that the anchors and the view it names resolve in the scene it is written into.

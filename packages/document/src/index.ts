@@ -35,7 +35,6 @@ export * from './schedule.js';
 export * from './dimension.js';
 // D58 row Ⓐ's third unit (D81) — the view body, its result types and the descriptor validator.
 export * from './view.js';
-export * from './dimension.js';
 export * from './cleandelta.js';
 export * from './dependency.js';
 export * from './document.js';

@@ -2568,6 +2568,21 @@ function viewReferrers(scene: Scene, viewId: string): readonly Referrer[] {
       retargetKey: viewId,
     });
   }
+  // A dimension drawn in this view (T-095); `annotations` is authorable, so this one can be redirected.
+  for (const annotation of Object.values(scene.annotations ?? {})) {
+    if (annotation.kind !== 'dimension' || annotation.viewId !== viewId) continue;
+    const dim = annotation;
+    out.push({
+      describe: `dimension "${dim.id}" is drawn in view "${viewId}"`,
+      retargetKey: viewId,
+      redirect: (to) => ({
+        collection: 'annotations',
+        id: dim.id,
+        before: dim,
+        after: { ...dim, viewId: to },
+      }),
+    });
+  }
   return out;
 }
 
@@ -2726,7 +2741,7 @@ export const deleteViewCommand: Command = {
   id: 'core.deleteView',
   label: 'Delete view',
   description:
-    'Delete a view. REFUSED if a sheet places it, unless retargetMap redirects the viewport or acknowledge:true.',
+    'Delete a view. REFUSED if a sheet places it or a dimension is drawn in it, unless retargetMap redirects them or acknowledge:true.',
   argsSchema: {
     id: { kind: 'ref', refTo: 'view', label: 'View', required: true },
     ...GUARD_ARGS,

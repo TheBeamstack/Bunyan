@@ -247,6 +247,51 @@ describe('T-095 — core.createDimension / core.deleteDimension write scene.anno
       expect(doc.scene.annotations![id]).toEqual(stored);
     }, 180000);
   });
+
+  describe('D51 — deleting a view may not silently orphan a dimension drawn in it', () => {
+    const dimensioned = async () => {
+      const h = await house();
+      const id = (
+        await h.doc.execute('core.createDimension', {
+          dimensionKind: 'linear',
+          viewId: h.viewId,
+          anchors: h.anchors,
+        })
+      ).changes[0]!.id;
+      return { ...h, id };
+    };
+
+    it('is refused naming the dimension', async () => {
+      const { doc, viewId, id } = await dimensioned();
+      const before = doc.scene;
+      const failure = await failureOf(doc.execute('core.deleteView', { id: viewId }));
+      expect(failure.code).toBe('REFUSED');
+      expect(failure.details.join(' ')).toContain(`dimension "${id}"`);
+      expect(doc.scene).toBe(before);
+    }, 180000);
+
+    it('retargetMap moves the dimension to another view', async () => {
+      const { doc, viewId, id } = await dimensioned();
+      const other = (
+        await doc.execute('core.createView', {
+          kind: 'plan',
+          name: 'L0 plan 2',
+          scale: 50,
+          levelId: 'L0',
+        })
+      ).changes[0]!.id;
+      await doc.execute('core.deleteView', { id: viewId, retargetMap: { [viewId]: other } });
+      expect((doc.scene.annotations![id] as Dimension).viewId).toBe(other);
+    }, 180000);
+
+    it('acknowledge deletes the view and leaves the dimension as it was', async () => {
+      const { doc, viewId, id } = await dimensioned();
+      const stored = doc.scene.annotations![id];
+      await doc.execute('core.deleteView', { id: viewId, acknowledge: true });
+      expect(doc.scene.views?.[viewId]).toBeUndefined();
+      expect(doc.scene.annotations![id]).toEqual(stored);
+    }, 180000);
+  });
 });
 
 const NO_DIMENSION_SHA256 = 'd84847bc5a158b0b38011743d83116727281ca847a67adcf2e66d729e6dde49c';
