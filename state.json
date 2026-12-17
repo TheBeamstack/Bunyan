@@ -7447,7 +7447,7 @@
     "title": "A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-098": {
    "approved": "",
