@@ -819,7 +819,7 @@
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
 - ANSWER: merge
 - free-text: The PR conflicts with main since T-096 merged: zayd merges main in first, hmdnah reviews that head, then it merges with this sign-off.
-- answered: -
+- answered: 2026-12-17T12:03Z
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
