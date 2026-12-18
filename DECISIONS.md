@@ -834,7 +834,7 @@
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this
 - ANSWER: start
 - free-text: Owner 2026-12-18 in the coordinator session: M-bunyan-10 (columns and beams) is approved as proposed.
-- answered: -
+- answered: 2026-12-18T11:05Z
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
