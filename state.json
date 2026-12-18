@@ -1089,6 +1089,18 @@
    "scope": "item",
    "title": "T-095: core.deleteView silently orphans a dimension's viewId",
    "why": "deleteView guards sheet referrers (D51, viewReferrers) but not dimensions; deleting a view a dimension names is ACCEPTED, the dimension keeps a viewId no view has, and T-098 draws such a dimension nowhere"
+  },
+  "B-20261218-01": {
+   "by": "brahim",
+   "cleared": "-",
+   "evidence": "grep -A7 'id = \"M-bunyan-10\"' docs/MILESTONES.toml",
+   "item": "queue",
+   "key": "m-bunyan-10-approval",
+   "need": "owner: write approved = \"2026-12-18\" in M-bunyan-10's block of docs/MILESTONES.toml on main, recording the D-20261217-01 start answer",
+   "opened": "2026-12-18T11:05Z",
+   "scope": "item",
+   "title": "M-bunyan-10 approved by D-20261217-01 but not yet recorded on main",
+   "why": "D-20261217-01 ANSWER: start approves M-bunyan-10, yet its approved line in docs/MILESTONES.toml on main is empty, so state.py add --milestone M-bunyan-10 refuses every row (backlog.goals reads only approved blocks) and the steward cannot decompose it"
   }
  },
  "board": [
