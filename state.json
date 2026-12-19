@@ -1092,7 +1092,7 @@
   },
   "B-20261218-01": {
    "by": "brahim",
-   "cleared": "-",
+   "cleared": "2026-12-19T09:34Z",
    "evidence": "grep -A7 'id = \"M-bunyan-10\"' docs/MILESTONES.toml",
    "item": "queue",
    "key": "m-bunyan-10-approval",
