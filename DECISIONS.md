@@ -854,6 +854,23 @@
 - ANSWER:
 - answered: -
 
+## D-20261219-02 whether a beam's ends follow the grid lines it spans
+- opened: 2026-12-19T14:16Z
+- by: zayd
+- item: M-bunyan-10
+- asks: whether a v1.0.0 beam keeps its ends where they were drawn when a grid line moves, or follows the grid intersections its ends are tied to
+- context: M-bunyan-10's columns sit on a grid intersection and follow it when a grid line moves; that already works at main (measured: a column on grids A and 1 moved 2000 mm with A). A beam is drawn from one point to another. This is separate from D-20261219-01, which asks how beams are drawn on the plan.
+      fixed-ends: a beam's ends are points it keeps; moving a grid line moves the columns but not the beams between them, which are then moved by hand; no contract change; meets M-bunyan-10 as you approved it.
+      grid-ends: each beam end may also be tied to a grid intersection and follows it like a column; it adds a new kind of constraint to the document contract that freezes at P5, so its PR waits on your merge, and costs about two more builder turns.
+      Either way a beam's height follows its level, and a column's span follows its base and top levels.
+- options: fixed-ends | grid-ends
+- default-if-silent: fixed-ends
+- expires: 2027-01-12
+- sends: 2026-12-28
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
