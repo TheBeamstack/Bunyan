@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-100
+next: nothing
 
 ## Claims
 
-none
+- T-100 zayd on task/T-100-a-beam-and-a-column-swept-from-a-catalog
 
 ## Review
 

@@ -7573,8 +7573,8 @@
   "T-100": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-100-a-beam-and-a-column-swept-from-a-catalog",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "spec",
@@ -7594,7 +7594,7 @@
     "title": "A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled",
     "verify": "pnpm docs:check"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1
