@@ -168,6 +168,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-097 | done | A small house's Living-room width is dimensioned wall face to wall face and re-measured when the partition moves | backend | box | normal | T-095,T-096 |
 | T-098 | done | apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit | frontend | box | normal | T-097 |
 | T-099 | done | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
+| T-100 | ready | A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled | spec | box | normal | — |
 
 ---
 
@@ -1281,6 +1282,19 @@ informational provenance.
 - depends-on: T-098 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-09
 - requires: browser
+
+### T-100 — A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled
+- outcome: a new docs/design/P5_step3_linear_member_design.md rules the shipped core.linearMember, how a column is hosted on a grid intersection and follows it, and how the cut-only plan and elevation draw columns, beams and grids, so M-bunyan-10's type, fixture, plan and Chrome rows can be cut against a fixed shape
+- implements: docs/contracts/core_logic.md §3.2a, §3.5a, §3.11a · docs/contracts/V1.0.0_spec.md §4.4b, §5.1 LinearMember and Grid rows, D32, D33 · docs/contracts/v1.0.0_imp_plan.md step 1a, step 3 · docs/decisions.md D30-D33, D45, D50, D52, D53, D81 · docs/design/P5_step0b_design.md §3, §5, §6 · docs/design/P5_step6_clean_delta_design.md §4 · docs/design/P5_step6C_plan_section_design.md §10 · docs/design/P5_step3_slab_design.md (the pattern) · tests/fixtures/bim-types.ts core.linearMember.v1 (test-only) · packages/document/src/scene.ts gridPointOf · packages/document/src/commands.ts createStyle, createSection, updateGrid, deleteGrid · packages/document/src/registries.ts sections
+- done-when: the design records the behaviour measured at main, citing the command: no shipped type is a LinearMember (packages/types/src has none), the test fixture core.linearMember.v1 ignores ctx.gridPoint, registries.sections has no registered Section, core.createStyle does not check sectionId while updateStyle does, and gridPointOf returns 0 for an unbound axis
+- done-when: it rules, with options and one recommendation each: the member's axis parameters (length+direction, start/end points, or a column's grid point plus its base/top level span under D52); whether a beam's ends follow grids (any option needing a new Constraint member or BuildContext field is owner-gated); which Section shapes are swept (rectangle, circle, i-beam); what 'catalogued' means (document sections from core.createSection, or a shipped library registered into registries.sections); cardinal point and rotation; how a beam is classified IfcBeam against a column's IfcColumn
+- done-when: it rules how the live plan at cutHeight 1200 and a cut-only elevation show columns and beams under D81, and whether grid axes are drawn on the plan
+- done-when: every option changing a [frozen_surface] watched file is marked owner-gated, and a D- for the owner is opened where D32, D52, D81 or the spec does not settle a point
+- done-when: no file outside docs/ changes
+- verify: pnpm docs:check
+- depends-on: — · area: spec · machine: box · risk: normal
+- note: design-first, like T-085: the design and its D- are the deliverable; the core.linearMember type row (packages/types/src, a [reseed] source), the frame-house fixture row, the plan grid row and the Chrome check row are cut after the ruling
+- milestone: M-bunyan-10
 
 ## Discovered
 
