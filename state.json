@@ -3637,6 +3637,59 @@
    ],
    "title": "whether a beam's ends follow the grid lines it spans"
   },
+  "D-20261219-03": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-19T14:29Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "queue"
+    ],
+    [
+     "asks",
+     "whether the box builder waits for your answer to D-20261219-01 and D-20261219-02 (M-bunyan-10's beam-plan and beam-end questions), or the steward proposes the next milestone so the builder has other work meanwhile"
+    ],
+    [
+     "context",
+     "M-bunyan-10 (columns and beams) is cut design-first: T-100's design is PR #178, held by D-20261219-01 (how beams appear on the plan, default beam-plan) and D-20261219-02 (whether beam ends follow grids, default fixed-ends). Its four build rows are cut only after that design merges. T-023 needs the pc. wait: the box builds nothing until those answers or their defaults land. propose-next: the steward proposes M-bunyan-11 in docs/MILESTONES.toml with approved left empty, for your approval; no row is cut from it before you approve it."
+    ],
+    [
+     "options",
+     "wait | propose-next"
+    ],
+    [
+     "default-if-silent",
+     "wait"
+    ],
+    [
+     "expires",
+     "2027-01-16"
+    ],
+    [
+     "sends",
+     "2026-12-28"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval; none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
+     "-"
+    ]
+   ],
+   "title": "Nothing is ready for the box builder until D-20261219-01 is answered"
+  },
   "P-20261118-01": {
    "fields": [
     [
