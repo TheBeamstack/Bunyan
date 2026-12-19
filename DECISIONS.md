@@ -836,6 +836,24 @@
 - free-text: Owner 2026-12-18 in the coordinator session: M-bunyan-10 (columns and beams) is approved as proposed.
 - answered: 2026-12-18T11:05Z
 
+## D-20261219-01 how the plan shows a small practice's beams
+- opened: 2026-12-19T14:16Z
+- by: zayd
+- item: T-100
+- asks: whether M-bunyan-10's beams are shown in a separate beam plan, only in the elevation, or in every floor plan by reopening the cut-only drawing ruling
+- context: M-bunyan-10 gives the house columns and beams. A floor plan is a horizontal cut 1200 mm above its level, and v1.0.0 draws only what that cut passes through (D81). A column runs floor to floor, so every floor plan cuts it and draws its outline (measured: 4 lines for a square column, 1 for a round one). A beam hangs just under the floor above, so no floor plan cuts it (measured: 0 lines).
+      beam-plan: a second plan of the level above, cut 100 mm below it through the beams, the way you chose to show the slab (D-20261209-01); beams and columns drawn with full identity (measured: 4 lines each); no contract change.
+      elevation-only: beams show only in the elevation through the frame; the floor plan shows columns and grid lines.
+      projection: every plan also draws what lies above or below its cut, as Revit does; it reverses D81, adds kernel work, its lines cannot be clicked or dimensioned, and its PR needs your merge.
+      In all three the grid lines and their names are drawn on the plan by the app only; say otherwise in free-text.
+- options: beam-plan | elevation-only | projection
+- default-if-silent: beam-plan
+- expires: 2027-01-05
+- sends: 2026-12-21
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
