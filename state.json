@@ -4254,6 +4254,16 @@
    "status": "parked",
    "text": "a schedule's count cell is the whole selection's row count on every row even under groupBy (cellFor gets rows.length at :501, groupRows reuses the cells), while documentation.ts:183 says it counts the (grouped) selection; tests/documentation-anchoring.test.ts:190 covers only the ungrouped case; no UI path groups a schedule yet",
    "where": "packages/document/src/schedule.ts:501"
+  },
+  {
+   "at": "2026-12-19T14:17Z",
+   "by": "zayd",
+   "harm": "none",
+   "id": "disc:11",
+   "main": "48ddda8308c5e273aa46a623608e703a1dca76c4",
+   "status": "parked",
+   "text": "gridPointOf places a grid-hosted element from axis+offset even when the Grid carries geometry, which entities.ts:265-267 calls a bug; no command authors a geometry grid today, so only a loaded file reaches it",
+   "where": "packages/document/src/scene.ts:452"
   }
  ],
  "lane": "Bunyan",
