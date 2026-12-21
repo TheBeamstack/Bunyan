@@ -852,7 +852,7 @@
 - sends: 2026-12-21
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
 - ANSWER: beam-plan
-- answered: -
+- answered: 2026-12-21T15:05Z
 
 ## D-20261219-02 whether a beam's ends follow the grid lines it spans
 - opened: 2026-12-19T14:16Z
