@@ -1104,7 +1104,7 @@
   },
   "B-20261221-01": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-21T16:02Z",
    "evidence": "git show origin/diwan-state:DECISIONS.md | grep -A16 'D-20261219-0[12]'",
    "item": "T-100",
    "key": "pr178-rulings",
