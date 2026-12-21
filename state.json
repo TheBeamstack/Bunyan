@@ -5025,7 +5025,7 @@
    ""
   ]
  ],
- "next_id": 107,
+ "next_id": 108,
  "parked": [],
  "retired": [
   {
@@ -7958,6 +7958,32 @@
     "risk": "high",
     "title": "A beam's ends follow the grid intersections they are bound to when a grid moves",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-107": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-105",
+    "done_when": [
+     "node tools/browser-check/frame-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the default floor plan's paths carry each column's data-element-id and no beam's, with four grid lines named A, B, 1, 2; 'Level 01 Beam Plan' carries each beam's; the elevation panel carries the columns and the beam on grid A",
+     "through window.bunyan.execute it moves grid B by core.updateGrid and the floor plan's paths for the columns on B and the B grid line change while those on A do not, with no page reload and no view re-authored",
+     "no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body",
+     "a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes"
+    ],
+    "implements": "docs/MILESTONES.toml M-bunyan-10 goal · docs/design/P5_step3_linear_member_design.md §7 · docs/contracts/V1.0.0_spec.md §5.2 · tools/browser-check/slab-house.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "outcome": "a new tools/browser-check/frame-house.mjs boots apps/web with ?fixture=frame-house in desktop Chrome and proves the floor plan draws the columns and the grid lines, the beam plan draws the beams, the elevation draws the frame on grid A, and a grid moved by an agent edit moves its columns and its line, with no console error",
+    "requires": "browser",
+    "risk": "normal",
+    "title": "A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts",
+    "verify": "pnpm verify && node tools/browser-check/frame-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "ready"
   }

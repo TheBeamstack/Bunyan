@@ -175,6 +175,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-104 | blocked | A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves | backend | box | normal | T-101, T-102 |
 | T-105 | blocked | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
 | T-106 | blocked | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
+| T-107 | blocked | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
 
 ---
 
@@ -1385,6 +1386,18 @@ informational provenance.
 - milestone: M-bunyan-10
 - from: D-20261219-02
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-107 — A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts
+- outcome: a new tools/browser-check/frame-house.mjs boots apps/web with ?fixture=frame-house in desktop Chrome and proves the floor plan draws the columns and the grid lines, the beam plan draws the beams, the elevation draws the frame on grid A, and a grid moved by an agent edit moves its columns and its line, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-10 goal · docs/design/P5_step3_linear_member_design.md §7 · docs/contracts/V1.0.0_spec.md §5.2 · tools/browser-check/slab-house.mjs (the check pattern)
+- done-when: node tools/browser-check/frame-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> asserts the default floor plan's paths carry each column's data-element-id and no beam's, with four grid lines named A, B, 1, 2; 'Level 01 Beam Plan' carries each beam's; the elevation panel carries the columns and the beam on grid A
+- done-when: through window.bunyan.execute it moves grid B by core.updateGrid and the floor plan's paths for the columns on B and the B grid line change while those on A do not, with no page reload and no view re-authored
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/frame-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-105 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-10
+- requires: browser
 
 ## Discovered
 
