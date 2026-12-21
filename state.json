@@ -5025,7 +5025,7 @@
    ""
   ]
  ],
- "next_id": 105,
+ "next_id": 106,
  "parked": [],
  "retired": [
   {
@@ -7901,6 +7901,31 @@
     "outcome": "apps/web/src/scaffold/seed.ts gains seedFrameHouse: levels L00 (0) and L01 (3000), grids A, B (axis y) and 1, 2 (axis x) away from the world origin, a core.linearMember column on each of the four intersections spanning L00 to L01, IPE300 beams between them on L01, and three stored views by core.createView: 'Level 00 Plan' (cutHeight 1200), 'Level 01 Beam Plan' (on L01, cutHeight -100, inside the beam depth) and one elevation whose origin lies on grid A; a real-OCCT test shows what each view draws and that it follows edits",
     "risk": "normal",
     "title": "A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-105": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-104",
+    "done_when": [
+     "test-first, a vitest test in apps/web: for seedFrameHouse's floor plan the overlay returns four grid lines named A, B, 1, 2 at their offsets in the plan frame, each spanning the plan's curve extent, with a name bubble at both ends",
+     "after core.updateGrid moves A by 2000 the overlay's A line moves by 2000 on the next committed edit, and a grid added by core.createGrid appears, with no page reload",
+     "a grid carrying geometry is drawn from its geometry; revert-verified: drawing it from axis+offset turns that assertion red",
+     "no [frozen_surface] watched file and no packages/document/src file changes"
+    ],
+    "implements": "docs/design/P5_step3_linear_member_design.md §7 grid axes option a, §0 M10 · packages/document/src/entities.ts:265-267 (Grid geometry, read only) · apps/web/src/view/planDimensions.ts (the pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "outcome": "apps/web draws each scene.grids line across the plan's curve extent (or its clip) in ViewResult.plane's frame, its name in a bubble at both ends, following planDimensions.ts's pattern; a geometry grid is drawn from geometry, never axis+offset",
+    "risk": "normal",
+    "title": "apps/web draws each grid line and its name on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
    "status": "ready"

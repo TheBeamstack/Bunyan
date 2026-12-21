@@ -173,6 +173,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-102 | ready | A shipped section library is copied into a file when first used, and a style or section with a bad section is refused | backend | box | **high** | — |
 | T-103 | ready | A grid binding can name one end of an element, and the engine resolves each bound end's point | backend | box | **high** | — |
 | T-104 | blocked | A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves | backend | box | normal | T-101, T-102 |
+| T-105 | blocked | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
 
 ---
 
@@ -1357,6 +1358,17 @@ informational provenance.
 - note: beam ends are authored points here; the beam-follows-grid case is the grid-ends row's
 - milestone: M-bunyan-10
 - from: D-20261219-01
+
+### T-105 — apps/web draws each grid line and its name on the plan, redrawn on every committed edit
+- outcome: apps/web draws each scene.grids line across the plan's curve extent (or its clip) in ViewResult.plane's frame, its name in a bubble at both ends, following planDimensions.ts's pattern; a geometry grid is drawn from geometry, never axis+offset
+- implements: docs/design/P5_step3_linear_member_design.md §7 grid axes option a, §0 M10 · packages/document/src/entities.ts:265-267 (Grid geometry, read only) · apps/web/src/view/planDimensions.ts (the pattern)
+- done-when: test-first, a vitest test in apps/web: for seedFrameHouse's floor plan the overlay returns four grid lines named A, B, 1, 2 at their offsets in the plan frame, each spanning the plan's curve extent, with a name bubble at both ends
+- done-when: after core.updateGrid moves A by 2000 the overlay's A line moves by 2000 on the next committed edit, and a grid added by core.createGrid appears, with no page reload
+- done-when: a grid carrying geometry is drawn from its geometry; revert-verified: drawing it from axis+offset turns that assertion red
+- done-when: no [frozen_surface] watched file and no packages/document/src file changes
+- verify: pnpm verify
+- depends-on: T-104 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-10
 
 ## Discovered
 
