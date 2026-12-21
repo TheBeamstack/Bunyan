@@ -1101,6 +1101,18 @@
    "scope": "item",
    "title": "M-bunyan-10 approved by D-20261217-01 but not yet recorded on main",
    "why": "D-20261217-01 ANSWER: start approves M-bunyan-10, yet its approved line in docs/MILESTONES.toml on main is empty, so state.py add --milestone M-bunyan-10 refuses every row (backlog.goals reads only approved blocks) and the steward cannot decompose it"
+  },
+  "B-20261221-01": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "evidence": "git show origin/diwan-state:DECISIONS.md | grep -A16 'D-20261219-0[12]'",
+   "item": "T-100",
+   "key": "pr178-rulings",
+   "need": "builder: zayd, on T-100 (PR #178), amend docs/design/P5_step3_linear_member_design.md to record D-20261219-01 = beam-plan and D-20261219-02 = grid-ends (§3 option b, owner-gated: DatumConstraint/BuildContext), fix §3, §8 and §9 to match, and add the grid-ends rows to §9",
+   "opened": "2026-12-21T15:06Z",
+   "scope": "item",
+   "title": "PR #178 design doc does not record D-20261219-01/02",
+   "why": "the doc still says §3 Recommended a with default fixed-ends, §8 no chosen option touches the frozen surface, and §9 the decisions are held to their weeks, all false since both were answered 2026-12-21T15:05Z"
   }
  },
  "board": [
@@ -7752,7 +7764,9 @@
   },
   "T-100": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20261221-01"
+   ],
    "branch": "task/T-100-a-beam-and-a-column-swept-from-a-catalog",
    "holder": "zayd",
    "pr": 178,

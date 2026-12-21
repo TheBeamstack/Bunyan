@@ -24,4 +24,4 @@ none
 
 ## Open blockers
 
-none
+- B-20261221-01 PR #178 design doc does not record D-20261219-01/02 — need: builder: zayd, on T-100 (PR #178), amend docs/design/P5_step3_linear_member_design.md to record D-20261219-01 = beam-plan and D-20261219-02 = grid-ends (§3 option b, owner-gated: DatumConstraint/BuildContext), fix §3, §8 and §9 to match, and add the grid-ends rows to §9
