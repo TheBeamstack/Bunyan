@@ -4340,6 +4340,16 @@
    "status": "parked",
    "text": "gridPointOf places a grid-hosted element from axis+offset even when the Grid carries geometry, which entities.ts:265-267 calls a bug; no command authors a geometry grid today, so only a loaded file reaches it",
    "where": "packages/document/src/scene.ts:452"
+  },
+  {
+   "at": "2026-12-21T20:49Z",
+   "by": "hmdnah",
+   "harm": "user",
+   "id": "disc:12",
+   "main": "d50c7a45e25e13b369303f60617b986903fc4765",
+   "status": "open",
+   "text": "core.deleteMaterial is not guarded for a material named in a style's params.materialId (core.linearMember) or an element's params.materialId (core.curtainwall): stylesUsingMaterial reads only style.layers, so deleting it succeeds silently and the part's mass goes absent (measured by a temp vitest probe in the T-101 review: deleteMaterial 'steel' -> ok, quantities mass undefined)",
+   "where": "packages/document/src/scene.ts:330"
   }
  ],
  "lane": "Bunyan",
