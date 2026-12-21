@@ -7830,7 +7830,7 @@
     "title": "A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-102": {
    "approved": "not asked: risk: high alone (R94)",

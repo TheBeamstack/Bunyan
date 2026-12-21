@@ -8,7 +8,7 @@ none
 
 ## Review
 
-- T-101 PR #180 by zayd — reviewer (box): PR #180
+none
 
 ## Awaiting approval (R93)
 
@@ -20,9 +20,9 @@ none
 
 ## BLOCKED
 
-- T-104 — depends on T-101 (review); depends on T-102 (ready)
+- T-104 — depends on T-102 (ready)
 - T-105 — depends on T-104 (ready)
-- T-106 — depends on T-101 (review); depends on T-103 (ready); depends on T-104 (ready)
+- T-106 — depends on T-103 (ready); depends on T-104 (ready)
 - T-107 — depends on T-105 (ready)
 
 ## Open blockers
