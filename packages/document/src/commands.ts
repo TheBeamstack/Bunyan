@@ -1409,6 +1409,10 @@ export const createStyleCommand: Command = {
     // creates a style was the unguarded one, and a dangling materialId reached `quantities()` as
     // `0 kg, basis: 'exact'`. Both now go through the same check.
     checkLayers(ctx.scene, layers);
+    const sectionId = args['sectionId'] as string | undefined;
+    if (sectionId !== undefined && ctx.scene.sections[sectionId] === undefined) {
+      throw new CommandFailure('NOT_FOUND', `unknown section "${sectionId}"`);
+    }
     const style: ElementStyle = {
       id,
       name: text(args['name']),

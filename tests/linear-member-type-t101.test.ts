@@ -240,6 +240,22 @@ describe('T-101 — core.linearMember', () => {
     ]);
   }, 180000);
 
+  it('core.createStyle refuses an unknown sectionId, as core.updateStyle does (design §1, M2)', async () => {
+    const doc = await newDoc();
+    const failure = await failureOf(
+      doc.execute('core.createStyle', {
+        id: 'NOPE',
+        name: 'NOPE',
+        typeId: 'core.linearMember',
+        sectionId: 'NO-SUCH-SECTION',
+        params: { materialId: 'steel' },
+      }),
+    );
+    expect(failure.code).toBe('NOT_FOUND');
+    expect(failure.message).toMatch(/NO-SUCH-SECTION/);
+    expect(doc.scene.styles['NOPE']).toBeUndefined();
+  }, 180000);
+
   it('a custom section refuses at build with a typed failure', async () => {
     const doc = await newDoc();
     const failure = await failureOf(column(doc, 'FREE'));
