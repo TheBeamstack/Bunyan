@@ -5025,7 +5025,7 @@
    ""
   ]
  ],
- "next_id": 102,
+ "next_id": 103,
  "parked": [],
  "retired": [
   {
@@ -7818,6 +7818,35 @@
     "outcome": "packages/types/src gains core.linearMember (one structure part, structural discipline, style sectionId and materialId required, loadBearing true): role column at [x, y] spanning its base to top level, hosted by gridPoint ?? at; role beam from start to end [x, y] at its level plus zOffset; a rectangle or i-beam profile (root radius r optional) extruded along the axis or a circle as a cylinder, placed by a cardinal point and rotation; core.createElement takes ifcClass IfcColumn or IfcBeam for it, and refuses a column bound to anything but one x and one y grid",
     "risk": "high",
     "title": "A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-102": {
+   "approved": "not asked: risk: high alone (R94)",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "commands": [
+     "uv run --directory tools/oracle seed-goldens ../../tests/goldens"
+    ],
+    "done_when": [
+     "test-first, red at main: registries.sections.size after createRegistries() with the shipped types registered is at least 4 (§0 M1 measured 0), and IPE300's library entry carries standard EN 10365 and its catalogue properties.area",
+     "core.createSection with the library's IPE300 id, name and dimensions adds it to scene.sections, and a scene saved and reopened builds a member on it with no library registered (the file is self-contained)",
+     "core.createStyle with sectionId nope fails NOT_FOUND as core.updateStyle does (§0 M2); core.createSection refuses an i-beam missing tf, a rectangle with a negative width and a circle with no radius, each with a validation failure",
+     "the D29 cache key code (cachekey.ts) is unchanged and an existing scene's keys are byte-equal before and after",
+     "the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes"
+    ],
+    "implements": "docs/design/P5_step3_linear_member_design.md §0 M1, M2, §4 catalogue c (ruled with T-100) · docs/contracts/core_logic.md §3.11a · docs/decisions.md D21 · packages/document/src/registries.ts sections · packages/document/src/commands.ts createStyle, updateStyle, createSection",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "note": "risk high: packages/types/src is a [reseed] source",
+    "outcome": "packages/types/src ships a section library (IPE300, HEA200, RECT-300x600, a CHS circle; standard EN 10365 on the steel ones) registered into registries.sections and copied into scene.sections by core.createSection with its id, name and dimensions; core.createStyle refuses an unknown sectionId as core.updateStyle does, and core.createSection validates dimensions per shape",
+    "risk": "high",
+    "title": "A shipped section library is copied into a file when first used, and a style or section with a bad section is refused",
     "verify": "pnpm verify"
    },
    "status": "ready"

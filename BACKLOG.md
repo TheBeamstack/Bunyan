@@ -170,6 +170,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-099 | done | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
 | T-100 | done | A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled | spec | box | normal | — |
 | T-101 | ready | A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type | backend | box | **high** | — |
+| T-102 | ready | A shipped section library is copied into a file when first used, and a style or section with a bad section is refused | backend | box | **high** | — |
 
 ---
 
@@ -1312,6 +1313,20 @@ informational provenance.
 - note: risk high: packages/types/src is a [reseed] source. Beam ends are authored points here; the grid-ends row binds them
 - milestone: M-bunyan-10
 - from: D-20261219-02
+- command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-102 — A shipped section library is copied into a file when first used, and a style or section with a bad section is refused
+- outcome: packages/types/src ships a section library (IPE300, HEA200, RECT-300x600, a CHS circle; standard EN 10365 on the steel ones) registered into registries.sections and copied into scene.sections by core.createSection with its id, name and dimensions; core.createStyle refuses an unknown sectionId as core.updateStyle does, and core.createSection validates dimensions per shape
+- implements: docs/design/P5_step3_linear_member_design.md §0 M1, M2, §4 catalogue c (ruled with T-100) · docs/contracts/core_logic.md §3.11a · docs/decisions.md D21 · packages/document/src/registries.ts sections · packages/document/src/commands.ts createStyle, updateStyle, createSection
+- done-when: test-first, red at main: registries.sections.size after createRegistries() with the shipped types registered is at least 4 (§0 M1 measured 0), and IPE300's library entry carries standard EN 10365 and its catalogue properties.area
+- done-when: core.createSection with the library's IPE300 id, name and dimensions adds it to scene.sections, and a scene saved and reopened builds a member on it with no library registered (the file is self-contained)
+- done-when: core.createStyle with sectionId nope fails NOT_FOUND as core.updateStyle does (§0 M2); core.createSection refuses an i-beam missing tf, a rectangle with a negative width and a circle with no radius, each with a validation failure
+- done-when: the D29 cache key code (cachekey.ts) is unchanged and an existing scene's keys are byte-equal before and after
+- done-when: the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: **high**
+- note: risk high: packages/types/src is a [reseed] source
+- milestone: M-bunyan-10
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
 
 ## Discovered
