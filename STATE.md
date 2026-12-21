@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: reviewer (box): PR #178 — T-100
 
 ## Claims
 
-- T-100 zayd on task/T-100-a-beam-and-a-column-swept-from-a-catalog
+none
 
 ## Review
 
-none
+- T-100 PR #178 by zayd — reviewer (box): PR #178
 
 ## Awaiting approval (R93)
 
