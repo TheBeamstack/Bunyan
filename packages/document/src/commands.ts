@@ -628,6 +628,11 @@ export const createElementCommand: Command = {
       label: 'Load-bearing',
       description: 'D36 — Miqdar must not guess',
     },
+    ifcClass: {
+      kind: 'string',
+      label: 'IFC class',
+      description: "Overrides the type's default — IfcBeam for a core.linearMember beam",
+    },
     // ⚠ NO `discipline` ARG (D45). It is a property of a PART, authored on the style's layer — an RC
     // wall is a structural core with architectural plaster on it, and an element-level value says
     // something false about exactly the parts that matter.
@@ -754,8 +759,23 @@ export const createElementCommand: Command = {
     // it never silently places on the ground floor — the LBS lesson, one level up).
     const constraints = datumConstraintsFor(ctx, id, args);
 
+    const ifcClass = args['ifcClass'] as string | undefined;
+    if (
+      typeId === LINEAR_MEMBER &&
+      ifcClass !== undefined &&
+      !LINEAR_MEMBER_CLASSES.includes(ifcClass)
+    ) {
+      throw new CommandFailure(
+        'INVALID_ARGS',
+        `a ${LINEAR_MEMBER} is IfcColumn or IfcBeam, not "${ifcClass}"`,
+      );
+    }
+    if (typeId === LINEAR_MEMBER && params['role'] === 'column' && constraints.length > 0) {
+      requireColumnGrids(ctx.scene, id, constraints);
+    }
+
     const classification: Classification = {
-      ifcClass: type.defaultClassification.ifcClass,
+      ifcClass: ifcClass ?? type.defaultClassification.ifcClass,
       loadBearing:
         (args['loadBearing'] as boolean | undefined) ?? type.defaultClassification.loadBearing,
     };
@@ -861,6 +881,31 @@ export const createElementCommand: Command = {
     );
   },
 };
+
+const LINEAR_MEMBER = 'core.linearMember';
+const LINEAR_MEMBER_CLASSES: readonly string[] = ['IfcColumn', 'IfcBeam'];
+
+/**
+ * A grid-hosted column must be bound to exactly one x and one y grid (linear-member design §2 hosting c):
+ * `gridPointOf` reads a missing axis as 0, so a one-grid or two-parallel-grid column would build at a
+ * wrong place silently. No grid binding at all is fine — the column stands at its `at`.
+ */
+function requireColumnGrids(
+  scene: Scene,
+  element: ElementId,
+  constraints: readonly DatumConstraint[],
+): void {
+  const axes = constraints
+    .filter((c) => c.kind === 'grid' && c.target.kind === 'grid')
+    .map((c) => scene.grids[c.target.id]?.axis);
+  if (axes.length === 0) return;
+  if (axes.length !== 2 || !axes.includes('x') || !axes.includes('y')) {
+    throw new CommandFailure(
+      'INVALID_ARGS',
+      `column "${element}" must be bound to one x and one y grid, not ${axes.length} grid(s) on axes [${axes.join(', ')}]`,
+    );
+  }
+}
 
 /**
  * Build the `base`/`top`/`grid` `Constraint`s a `createElement` requested, validating every target exists.
@@ -1608,6 +1653,16 @@ export const createConstraintCommand: Command = {
       target,
       ...(offset === undefined ? {} : { offset }),
     };
+    if (
+      kind === 'grid' &&
+      element.typeId === LINEAR_MEMBER &&
+      element.params['role'] === 'column'
+    ) {
+      requireColumnGrids(ctx.scene, element.id, [
+        ...constraintsOf(ctx.scene, element.id),
+        constraint,
+      ]);
+    }
     return ctx.edit(
       `Constrain ${element.id} (${kind})`,
       [{ collection: 'constraints', id: constraint.id, after: constraint }],
