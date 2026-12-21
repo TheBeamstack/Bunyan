@@ -5025,7 +5025,7 @@
    ""
   ]
  ],
- "next_id": 104,
+ "next_id": 105,
  "parked": [],
  "retired": [
   {
@@ -7874,6 +7874,33 @@
     "outcome": "DatumConstraint gains end?: 'start' | 'end' (absent binds the whole element as today), core.createConstraint takes it, gridPointOf skips a constraint carrying end, BuildContext gains gridPoints?: { start?: [x, y]; end?: [x, y] } resolved by the engine beside gridPoint by the same axis rule, and the D29 cache key digests gridPoints with CACHE_SCHEME bumped; option §3 b, as the owner ruled on D-20261219-02",
     "risk": "high",
     "title": "A grid binding can name one end of an element, and the engine resolves each bound end's point",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-104": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-101, T-102",
+    "done_when": [
+     "test-first, red at main: a real-OCCT test seeds seedFrameHouse and projects each stored view: the floor plan draws every column's outline and no curve whose element is a beam; the beam plan draws every beam, each curve carrying its beam's element id; the elevation draws curves of the columns and the beam on grid A",
+     "the same test moves grid B by core.updateGrid and the floor plan's curves for the two columns on B move by the same offset while those on A stay put, with no view re-authored (scene views deep-equal before and after)",
+     "revert-verified: giving the beam plan cutHeight 1200 turns the beam-plan assertion red (0 beam curves, §0 M6)",
+     "no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse, seedSlabHouse and every tools/browser-check script are byte-unchanged"
+    ],
+    "from": "D-20261219-01",
+    "implements": "docs/design/P5_step3_linear_member_design.md §7 A (ruled, D-20261219-01) and §0 M3, M6-M8 (the measured counts) · docs/contracts/V1.0.0_spec.md §5.2 · docs/decisions.md D81 · packages/document/src/view.ts (read only) · apps/web/src/scaffold/seed.ts seedSlabHouse (the pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "note": "beam ends are authored points here; the beam-follows-grid case is the grid-ends row's",
+    "outcome": "apps/web/src/scaffold/seed.ts gains seedFrameHouse: levels L00 (0) and L01 (3000), grids A, B (axis y) and 1, 2 (axis x) away from the world origin, a core.linearMember column on each of the four intersections spanning L00 to L01, IPE300 beams between them on L01, and three stored views by core.createView: 'Level 00 Plan' (cutHeight 1200), 'Level 01 Beam Plan' (on L01, cutHeight -100, inside the beam depth) and one elevation whose origin lies on grid A; a real-OCCT test shows what each view draws and that it follows edits",
+    "risk": "normal",
+    "title": "A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves",
     "verify": "pnpm verify"
    },
    "status": "ready"

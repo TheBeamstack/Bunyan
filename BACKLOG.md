@@ -172,6 +172,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-101 | ready | A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type | backend | box | **high** | — |
 | T-102 | ready | A shipped section library is copied into a file when first used, and a style or section with a bad section is refused | backend | box | **high** | — |
 | T-103 | ready | A grid binding can name one end of an element, and the engine resolves each bound end's point | backend | box | **high** | — |
+| T-104 | blocked | A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves | backend | box | normal | T-101, T-102 |
 
 ---
 
@@ -1343,6 +1344,19 @@ informational provenance.
 - note: the frozen-file change is owner-signed at merge (INVARIANTS.md §2.1); D-20261219-02's answer chose the option, it is not the merge sign-off
 - milestone: M-bunyan-10
 - from: D-20261219-02
+
+### T-104 — A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves
+- outcome: apps/web/src/scaffold/seed.ts gains seedFrameHouse: levels L00 (0) and L01 (3000), grids A, B (axis y) and 1, 2 (axis x) away from the world origin, a core.linearMember column on each of the four intersections spanning L00 to L01, IPE300 beams between them on L01, and three stored views by core.createView: 'Level 00 Plan' (cutHeight 1200), 'Level 01 Beam Plan' (on L01, cutHeight -100, inside the beam depth) and one elevation whose origin lies on grid A; a real-OCCT test shows what each view draws and that it follows edits
+- implements: docs/design/P5_step3_linear_member_design.md §7 A (ruled, D-20261219-01) and §0 M3, M6-M8 (the measured counts) · docs/contracts/V1.0.0_spec.md §5.2 · docs/decisions.md D81 · packages/document/src/view.ts (read only) · apps/web/src/scaffold/seed.ts seedSlabHouse (the pattern)
+- done-when: test-first, red at main: a real-OCCT test seeds seedFrameHouse and projects each stored view: the floor plan draws every column's outline and no curve whose element is a beam; the beam plan draws every beam, each curve carrying its beam's element id; the elevation draws curves of the columns and the beam on grid A
+- done-when: the same test moves grid B by core.updateGrid and the floor plan's curves for the two columns on B move by the same offset while those on A stay put, with no view re-authored (scene views deep-equal before and after)
+- done-when: revert-verified: giving the beam plan cutHeight 1200 turns the beam-plan assertion red (0 beam curves, §0 M6)
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; seedPlanHouse, seedSlabHouse and every tools/browser-check script are byte-unchanged
+- verify: pnpm verify
+- depends-on: T-101, T-102 · area: backend · machine: box · risk: normal
+- note: beam ends are authored points here; the beam-follows-grid case is the grid-ends row's
+- milestone: M-bunyan-10
+- from: D-20261219-01
 
 ## Discovered
 

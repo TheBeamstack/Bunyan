@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-none
+- T-104 — depends on T-101 (ready); depends on T-102 (ready)
 
 ## Open blockers
 
