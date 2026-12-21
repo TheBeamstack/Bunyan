@@ -101,6 +101,9 @@ recommendation a. The shape:
 - `gridPointOf` skips a constraint carrying `end` (`scene.ts`); `BuildContext` gains
   `gridPoints?: { start?: [x, y]; end?: [x, y] }` (`types.ts`), resolved by the engine beside `gridPoint`
   (`build.ts:594-611`) from the end-scoped constraints by the same axis rule.
+- The D29 cache key digests `gridPoints` beside `gridPoint` (`cachekey.ts:80-87`) and bumps
+  `CACHE_SCHEME` (`cachekey.ts:19`): it digests constraints only as resolved, so without this, adding or
+  dropping an end binding leaves the beam's key unchanged and a save carries its stale geometry.
 - A beam builds from `gridPoints.start ?? start` to `gridPoints.end ?? end`; the authored point is the
   fallback once `core.deleteGrid` with `acknowledge` drops the binding, as `at` is for a column (§2).
 - §2's refusal at the door extends: a column's `grid` constraints carry no `end`, a beam's all carry one,
@@ -194,8 +197,8 @@ not taken are §2 hosting b, §3 c, §6 c and §7 B. The type and library rows t
   plan, a beam plan and an elevation on a grid axis (§7); the apps/web grid overlay (§7 a); the Chrome check.
 - Grid-ends rows (steward):
   - **the end-scoped grid binding**, its PR merged by the owner (§8): `DatumConstraint.end`,
-    `gridPointOf` skipping it, `BuildContext.gridPoints` resolved by the engine, `core.createConstraint`
-    taking `end` (§3 b).
+    `gridPointOf` skipping it, `BuildContext.gridPoints` resolved by the engine and digested by the
+    cache key, `core.createConstraint` taking `end` (§3 b).
   - **beam ends follow grids**: `core.linearMember` reads `gridPoints`, the §3 refusals, and the
     frame-house fixture proving a beam's end moves with a `core.updateGrid`; depends on the first row
     and the type row.
