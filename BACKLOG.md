@@ -169,6 +169,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-098 | done | apps/web draws each plan dimension as a dimension line, ticks and its measured number on the plan, redrawn on every committed edit | frontend | box | normal | T-097 |
 | T-099 | done | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
 | T-100 | done | A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled | spec | box | normal | — |
+| T-101 | ready | A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type | backend | box | **high** | — |
 
 ---
 
@@ -1295,6 +1296,23 @@ informational provenance.
 - depends-on: — · area: spec · machine: box · risk: normal
 - note: design-first, like T-085: the design and its D- are the deliverable; the core.linearMember type row (packages/types/src, a [reseed] source), the frame-house fixture row, the plan grid row and the Chrome check row are cut after the ruling
 - milestone: M-bunyan-10
+
+### T-101 — A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type
+- outcome: packages/types/src gains core.linearMember (one structure part, structural discipline, style sectionId and materialId required, loadBearing true): role column at [x, y] spanning its base to top level, hosted by gridPoint ?? at; role beam from start to end [x, y] at its level plus zOffset; a rectangle or i-beam profile (root radius r optional) extruded along the axis or a circle as a cylinder, placed by a cardinal point and rotation; core.createElement takes ifcClass IfcColumn or IfcBeam for it, and refuses a column bound to anything but one x and one y grid
+- implements: docs/design/P5_step3_linear_member_design.md §1, §2 option c and hosting c, §4 shapes c, §5 b, §6 b (ruled with T-100) · docs/contracts/core_logic.md §3.2a, §3.11a · docs/contracts/V1.0.0_spec.md §5.1 LinearMember row · docs/decisions.md D26, D30, D32, D45, D52 · packages/types/src/slab.ts and wall.ts (the pattern) · tests/fixtures/bim-types.ts core.linearMember.v1 (test-only, the measured fixture)
+- done-when: test-first, real OCCT: a column on RECT-300x300 at [10000, 10000] spanning L00 (0) to L01 (3000) builds one part whose bounds are x, y 9850..10150 and z 0..3000, classifies IfcColumn with loadBearing true, and after core.updateContainer raises L01 to 3500 its top is 3500 with no param edited
+- done-when: a beam on IPE300 (h 300, b 150, tw 7.1, tf 10.7, r 15) from [10000, 10000] to [16000, 10000] on L01 with default cardinal top-center has z bounds 2700..3000, classifies IfcBeam when created with ifcClass IfcBeam, and its swept cross-section area equals the EN 10365 area of those dimensions within 0.5 %
+- done-when: a CHS-300 (circle, radius 150) column builds a cylinder; each of the nine cardinal points and rotation 90 moves the profile in its own plane and leaves every face token unchanged (exposedRefs deep-equal); a custom section refuses at build with a typed failure
+- done-when: core.createElement refuses ifcClass other than IfcColumn or IfcBeam for core.linearMember, and core.createElement or core.createConstraint refuses a column bound to two x grids or to one grid only, each with a validation failure
+- done-when: a column created with grid constraints on A and 1 builds at their intersection and moves 2000 mm when core.updateGrid moves A by 2000 (§0 M4)
+- done-when: revert-verified: building the beam at its level plus h instead of top-center turns the z-bounds assertion red
+- done-when: the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: **high**
+- note: risk high: packages/types/src is a [reseed] source. Beam ends are authored points here; the grid-ends row binds them
+- milestone: M-bunyan-10
+- from: D-20261219-02
+- command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
 
 ## Discovered
 
