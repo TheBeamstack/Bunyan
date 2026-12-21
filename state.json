@@ -1110,6 +1110,13 @@
    "id": "N-1",
    "text": "D-20261216-02 correction: #173 merged at 6d428af after it was filed, so PR #172 now conflicts with main (dimension.ts, index.ts) and needs a zayd main-merge first; 'close' would block T-097..T-099 only, not T-096.",
    "to": "lane"
+  },
+  {
+   "at": "2026-12-21T15:05Z",
+   "by": "brahim",
+   "id": "N-2",
+   "text": "T-100/PR #178: owner answered D-20261219-01 beam-plan (design §7 A) and D-20261219-02 grid-ends (§3 b, owner-gated: DatumConstraint end + BuildContext gridPoints). Rule both in the design; the grid-ends rows' PRs wait on the owner's merge.",
+   "to": "zayd"
   }
  ],
  "board_read": {
