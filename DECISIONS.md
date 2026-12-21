@@ -868,7 +868,7 @@
 - expires: 2027-01-12
 - sends: 2026-12-28
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
-- ANSWER:
+- ANSWER: grid-ends
 - answered: -
 
 ## D-20261219-03 Nothing is ready for the box builder until D-20261219-01 is answered
