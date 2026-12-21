@@ -93,8 +93,22 @@ constraint used already exists (`base`, `top`, `grid`, `entities.ts:345`); nothi
 | b      | a `grid` constraint gains `end: 'start' \| 'end'`, `BuildContext` gains `gridPoints?` | **owner-gated**: `DatumConstraint` (`entities.ts`) and `BuildContext` (`types.ts`) are watched        |
 | c      | a beam is hosted on two column elements (`ConstraintTarget kind: 'element'`)          | **owner-gated**: the reserved `element` target (`entities.ts:327`) plus the same `BuildContext` field |
 
-**Recommended: a.** D32's "two grid intersections" is one form the spec admits, not one v1.0.0 must
-ship; b is additive later. Owner: **D-20261219-02** (default `fixed-ends`).
+**Ruled: b**, the owner's answer to **D-20261219-02** (`grid-ends`, 2026-12-21), over the design's
+recommendation a. The shape:
+
+- `DatumConstraint` gains `end?: 'start' | 'end'` (`entities.ts`); absent binds the whole element as
+  today, so no existing scene or golden changes. `core.createConstraint` takes it (`commands.ts:1588`).
+- `gridPointOf` skips a constraint carrying `end` (`scene.ts`); `BuildContext` gains
+  `gridPoints?: { start?: [x, y]; end?: [x, y] }` (`types.ts`), resolved by the engine beside `gridPoint`
+  (`build.ts:594-611`) from the end-scoped constraints by the same axis rule.
+- A beam builds from `gridPoints.start ?? start` to `gridPoints.end ?? end`; the authored point is the
+  fallback once `core.deleteGrid` with `acknowledge` drops the binding, as `at` is for a column (§2).
+- §2's refusal at the door extends: a column's `grid` constraints carry no `end`, a beam's all carry one,
+  and each bound end has one x and one y grid. A beam with a bound end is refused a move as a column is
+  (`commands.ts:3175`).
+
+The field sits on `DatumConstraint`, not a new union member (`entities.ts:370`): an end bound to a grid
+is still a datum binding.
 
 ## 4. Which sections are swept, and what "catalogued" means
 
@@ -149,9 +163,9 @@ profile in its own plane before the sweep, so face tokens are unchanged by eithe
 | B      | `cut+projection` for plans                                                                        | **owner-gated**: reverses D81 Q1; anonymous curves; ≈ N^1.5 |
 | C      | the elevation is the beam drawing (M8); floor plans show columns only                             | none; no plan shows a beam                                  |
 
-**Recommended: A**, the slab plan's pattern (D-20261209-01). Columns draw in every floor plan at 1200
-(M3, M6). The elevation's `origin` sits on a grid axis, so the frame on it is cut (M8). Owner:
-**D-20261219-01** (default `beam-plan`).
+**Ruled: A**, the owner's answer to **D-20261219-01** (`beam-plan`, 2026-12-21), the slab plan's
+pattern (D-20261209-01). Columns draw in every floor plan at 1200 (M3, M6). The elevation's `origin`
+sits on a grid axis, so the frame on it is cut (M8).
 
 **Grid axes on the plan** (M10: a cut draws none):
 
@@ -166,14 +180,22 @@ both ends; a `geometry` grid is drawn from `geometry`, never `axis`+`offset` (`e
 
 ## 8. The frozen surface
 
-No recommended option changes a `[frozen_surface]` watched file (`.agent.toml`). The owner-gated ones are
-§2 hosting b, §3 b and c, §6 c and §7 B. The type and library rows touch `packages/types/src`, a
+One ruled option changes `[frozen_surface]` watched files (`.agent.toml`): §3 b, in `entities.ts`,
+`scene.ts` and `types.ts`, so its row's PR merges only on the owner's signature. The owner-gated options
+not taken are §2 hosting b, §3 c, §6 c and §7 B. The type and library rows touch `packages/types/src`, a
 `[reseed]` source: their PRs re-seed the goldens.
 
 ## 9. The ruling, and the rows cut against it
 
-- **D-20261219-01** on T-100: the beam plan (§7), held to the week of 2026-12-21 (`sends:`).
-- **D-20261219-02** on M-bunyan-10: beam ends (§3), held to the week of 2026-12-28.
+- **D-20261219-01** on T-100, answered `beam-plan`: §7 A.
+- **D-20261219-02** on M-bunyan-10, answered `grid-ends`: §3 b.
 - Rows (steward): the `core.linearMember` type, the section library and the `createStyle`/`createSection`
-  checks (§1, §2, §4–§6); the frame-house fixture on grids with a floor plan, a beam plan per
-  D-20261219-01 and an elevation on a grid axis (§7); the apps/web grid overlay (§7 a); the Chrome check.
+  checks (§1, §2, §4–§6), beam ends as authored points; the frame-house fixture on grids with a floor
+  plan, a beam plan and an elevation on a grid axis (§7); the apps/web grid overlay (§7 a); the Chrome check.
+- Grid-ends rows (steward):
+  - **the end-scoped grid binding**, its PR merged by the owner (§8): `DatumConstraint.end`,
+    `gridPointOf` skipping it, `BuildContext.gridPoints` resolved by the engine, `core.createConstraint`
+    taking `end` (§3 b).
+  - **beam ends follow grids**: `core.linearMember` reads `gridPoints`, the §3 refusals, and the
+    frame-house fixture proving a beam's end moves with a `core.updateGrid`; depends on the first row
+    and the type row.
