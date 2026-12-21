@@ -3681,7 +3681,11 @@
     ],
     [
      "ANSWER",
-     ""
+     "propose-next"
+    ],
+    [
+     "free-text",
+     "D-20261219-01 (beam-plan) and D-20261219-02 (grid-ends) are answered in the same relay, so T-100's design proceeds too; propose M-bunyan-11 with approved left empty for the owner."
     ],
     [
      "answered",
