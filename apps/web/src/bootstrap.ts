@@ -40,6 +40,7 @@ import {
   linearMemberType,
   openingType,
   slabOpeningType,
+  SECTION_LIBRARY,
   slabType,
   wallType,
 } from '@bunyan/types';
@@ -132,6 +133,8 @@ export async function bootstrap(
   for (const command of CORE_COMMANDS) registries.commands.register(command);
   for (const view of CORE_VIEWS) registries.views.register(view);
   for (const type of SHIPPED_TYPES) registries.types.register(type);
+  // The palette (D33): a tool copies an entry into the scene with core.createSection; nothing builds from it.
+  for (const section of SECTION_LIBRARY) registries.sections.register(section);
   // Legacy, for saved documents only — see SHIPPED_TYPES above.
   for (const type of SCAFFOLD_TYPES) registries.types.register(type);
 

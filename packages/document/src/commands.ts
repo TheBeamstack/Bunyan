@@ -1475,6 +1475,46 @@ export const createMaterialCommand: Command = {
   },
 };
 
+/** The dimensions each swept shape needs (`core.linearMember`); `r`, an i-beam's root radius, is optional. */
+const SECTION_DIMENSIONS: Readonly<Record<string, readonly string[]>> = {
+  rectangle: ['width', 'depth'],
+  circle: ['radius'],
+  'i-beam': ['h', 'b', 'tw', 'tf'],
+};
+
+/** Refuses a section its shape cannot be swept from (design §4): a `custom` one carries no dimensions to check. */
+function checkSectionDimensions(
+  id: string,
+  shape: string,
+  dimensions: Readonly<Record<string, unknown>>,
+): void {
+  const problems: string[] = [];
+  const positive = (name: string): boolean => {
+    const v = dimensions[name];
+    return typeof v === 'number' && Number.isFinite(v) && v > 0;
+  };
+  for (const name of SECTION_DIMENSIONS[shape] ?? []) {
+    if (!positive(name)) problems.push(`${shape} section needs a positive ${name}`);
+  }
+  if (shape === 'i-beam' && problems.length === 0) {
+    const r = dimensions['r'] ?? 0;
+    const [h, b, tw, tf] = ['h', 'b', 'tw', 'tf'].map((n) => dimensions[n] as number) as [
+      number,
+      number,
+      number,
+      number,
+    ];
+    if (typeof r !== 'number' || !Number.isFinite(r) || r < 0) {
+      problems.push('i-beam root radius r must be zero or positive');
+    } else if (tw / 2 + r >= b / 2 || 2 * (tf + r) >= h) {
+      problems.push('i-beam web, flanges and root radius do not fit h × b');
+    }
+  }
+  if (problems.length > 0) {
+    throw new CommandFailure('INVALID_ARGS', `section "${id}": ${problems.join('; ')}`, problems);
+  }
+}
+
 export const createSectionCommand: Command = {
   id: 'core.createSection',
   label: 'Create section',
@@ -1502,11 +1542,14 @@ export const createSectionCommand: Command = {
     if (ctx.scene.sections[id] !== undefined) {
       throw new CommandFailure('REFUSED', `section "${id}" already exists`);
     }
+    const shape = args['shape'] as Section['shape'];
+    const dimensions = args['dimensions'] as Record<string, unknown>;
+    checkSectionDimensions(id, shape, dimensions);
     const section: Section = {
       id,
       name: text(args['name']),
-      shape: args['shape'] as Section['shape'],
-      dimensions: args['dimensions'] as Record<string, number>,
+      shape,
+      dimensions: dimensions as Record<string, number>,
       ...(args['standard'] === undefined ? {} : { standard: text(args['standard']) }),
       ...(args['properties'] === undefined
         ? {}
