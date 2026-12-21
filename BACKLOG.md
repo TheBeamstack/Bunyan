@@ -174,6 +174,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-103 | ready | A grid binding can name one end of an element, and the engine resolves each bound end's point | backend | box | **high** | — |
 | T-104 | blocked | A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves | backend | box | normal | T-101, T-102 |
 | T-105 | blocked | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
+| T-106 | blocked | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
 
 ---
 
@@ -1369,6 +1370,21 @@ informational provenance.
 - verify: pnpm verify
 - depends-on: T-104 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-10
+
+### T-106 — A beam's ends follow the grid intersections they are bound to when a grid moves
+- outcome: core.linearMember builds a beam from gridPoints.start ?? start to gridPoints.end ?? end, the authored point the fallback once core.deleteGrid with acknowledge drops a binding; a column's grid constraints carry no end, a beam's all carry one, each bound end has one x and one y grid, and a beam with a bound end is refused a move as a column is; seedFrameHouse's beams are bound at both ends
+- implements: docs/design/P5_step3_linear_member_design.md §3 option b (ruled, D-20261219-02), §9 grid-ends rows · packages/types/src linearMember (T-101) · packages/document/src/commands.ts:3175 (the move refusal) · apps/web/src/scaffold/seed.ts seedFrameHouse (T-104)
+- done-when: test-first, real OCCT: a beam bound start to A/1 and end to B/1 builds between those intersections; core.updateGrid moving B by 2000 moves its end by 2000 and leaves its start put
+- done-when: core.deleteGrid on B with acknowledge drops the end binding and the beam's end rebuilds at its authored end point
+- done-when: core.createConstraint refuses an end-scoped grid constraint on a column, a whole-element grid constraint on a beam, and a beam end bound to two y grids; core.move refuses a beam with a bound end; each with a validation failure
+- done-when: seedFrameHouse's test moves grid B and the beam plan's curves for the beams ending on B follow, with no view re-authored; revert-verified: building the beam from start and end only turns that assertion red
+- done-when: the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: T-101, T-103, T-104 · area: backend · machine: box · risk: **high**
+- note: risk high: packages/types/src is a [reseed] source; waits on T-103's owner-signed merge
+- milestone: M-bunyan-10
+- from: D-20261219-02
+- command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
 
 ## Discovered
 

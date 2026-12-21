@@ -5025,7 +5025,7 @@
    ""
   ]
  ],
- "next_id": 106,
+ "next_id": 107,
  "parked": [],
  "retired": [
   {
@@ -7926,6 +7926,37 @@
     "outcome": "apps/web draws each scene.grids line across the plan's curve extent (or its clip) in ViewResult.plane's frame, its name in a bubble at both ends, following planDimensions.ts's pattern; a geometry grid is drawn from geometry, never axis+offset",
     "risk": "normal",
     "title": "apps/web draws each grid line and its name on the plan, redrawn on every committed edit",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-106": {
+   "approved": "not asked: risk: high alone (R94)",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "commands": [
+     "uv run --directory tools/oracle seed-goldens ../../tests/goldens"
+    ],
+    "depends_on": "T-101, T-103, T-104",
+    "done_when": [
+     "test-first, real OCCT: a beam bound start to A/1 and end to B/1 builds between those intersections; core.updateGrid moving B by 2000 moves its end by 2000 and leaves its start put",
+     "core.deleteGrid on B with acknowledge drops the end binding and the beam's end rebuilds at its authored end point",
+     "core.createConstraint refuses an end-scoped grid constraint on a column, a whole-element grid constraint on a beam, and a beam end bound to two y grids; core.move refuses a beam with a bound end; each with a validation failure",
+     "seedFrameHouse's test moves grid B and the beam plan's curves for the beams ending on B follow, with no view re-authored; revert-verified: building the beam from start and end only turns that assertion red",
+     "the PR re-seeds tests/goldens (uv run --directory tools/oracle seed-goldens ../../tests/goldens) or carries a Re-seed-unchanged: trailer naming why no value moved, pnpm reseed:check passes against origin/main, and no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261219-02",
+    "implements": "docs/design/P5_step3_linear_member_design.md §3 option b (ruled, D-20261219-02), §9 grid-ends rows · packages/types/src linearMember (T-101) · packages/document/src/commands.ts:3175 (the move refusal) · apps/web/src/scaffold/seed.ts seedFrameHouse (T-104)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "note": "risk high: packages/types/src is a [reseed] source; waits on T-103's owner-signed merge",
+    "outcome": "core.linearMember builds a beam from gridPoints.start ?? start to gridPoints.end ?? end, the authored point the fallback once core.deleteGrid with acknowledge drops a binding; a column's grid constraints carry no end, a beam's all carry one, each bound end has one x and one y grid, and a beam with a bound end is refused a move as a column is; seedFrameHouse's beams are bound at both ends",
+    "risk": "high",
+    "title": "A beam's ends follow the grid intersections they are bound to when a grid moves",
     "verify": "pnpm verify"
    },
    "status": "ready"
