@@ -7835,8 +7835,8 @@
   "T-102": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-102-a-shipped-section-library-is-copied-into",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -7859,7 +7859,7 @@
     "title": "A shipped section library is copied into a file when first used, and a style or section with a bad section is refused",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-103": {
    "approved": "not asked: risk: high alone (R94)",

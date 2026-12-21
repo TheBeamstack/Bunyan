@@ -170,7 +170,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-099 | done | A small practice's house gets its dimension in desktop Chrome, drawn on the plan and re-measured when a wall moves | frontend | box | normal | T-098 |
 | T-100 | done | A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled | spec | box | normal | — |
 | T-101 | done | A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type | backend | box | **high** | — |
-| T-102 | ready | A shipped section library is copied into a file when first used, and a style or section with a bad section is refused | backend | box | **high** | — |
+| T-102 | claimed | A shipped section library is copied into a file when first used, and a style or section with a bad section is refused | backend | box | **high** | — |
 | T-103 | ready | A grid binding can name one end of an element, and the engine resolves each bound end's point | backend | box | **high** | — |
 | T-104 | blocked | A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves | backend | box | normal | T-101, T-102 |
 | T-105 | blocked | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
