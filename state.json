@@ -5025,7 +5025,7 @@
    ""
   ]
  ],
- "next_id": 103,
+ "next_id": 104,
  "parked": [],
  "retired": [
   {
@@ -7847,6 +7847,33 @@
     "outcome": "packages/types/src ships a section library (IPE300, HEA200, RECT-300x600, a CHS circle; standard EN 10365 on the steel ones) registered into registries.sections and copied into scene.sections by core.createSection with its id, name and dimensions; core.createStyle refuses an unknown sectionId as core.updateStyle does, and core.createSection validates dimensions per shape",
     "risk": "high",
     "title": "A shipped section library is copied into a file when first used, and a style or section with a bad section is refused",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-103": {
+   "approved": "not asked: risk: high alone (R94)",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "done_when": [
+     "test-first, red at main: a test element with grid constraints A (axis y) and 1 (axis x) carrying end start, and B and 1 carrying end end, gets ctx.gridPoints { start: [A, 1], end: [B, 1] } and ctx.gridPoint undefined; core.updateGrid on B changes gridPoints.end only",
+     "a constraint with no end resolves exactly as at main: every existing test and golden passes unchanged, and a scene with no end-scoped constraint has byte-equal geometry",
+     "adding or deleting an end-scoped constraint changes the element's D29 cache key, CACHE_SCHEME is bumped, and revert-verified: dropping gridPoints from the key digest turns that assertion red",
+     "core.createConstraint refuses end on a non-grid target and an end value other than start or end, each with a validation failure",
+     "the only [frozen_surface] changes are the added optional end on DatumConstraint and gridPoints on BuildContext (and gridPointOf's skip), tests/frozen-surface.snapshot.json is updated in the same PR, so the PR is owner-gated and merges only on the owner's sign-off"
+    ],
+    "from": "D-20261219-02",
+    "implements": "docs/design/P5_step3_linear_member_design.md §3 option b, §8 · packages/document/src/entities.ts DatumConstraint · packages/document/src/scene.ts gridPointOf · packages/document/src/types.ts BuildContext · packages/document/src/build.ts:594-611 · packages/document/src/cachekey.ts:19, :80-87 · packages/document/src/commands.ts:1588 createConstraint · docs/decisions.md D29, D52",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "note": "the frozen-file change is owner-signed at merge (INVARIANTS.md §2.1); D-20261219-02's answer chose the option, it is not the merge sign-off",
+    "outcome": "DatumConstraint gains end?: 'start' | 'end' (absent binds the whole element as today), core.createConstraint takes it, gridPointOf skips a constraint carrying end, BuildContext gains gridPoints?: { start?: [x, y]; end?: [x, y] } resolved by the engine beside gridPoint by the same axis rule, and the D29 cache key digests gridPoints with CACHE_SCHEME bumped; option §3 b, as the owner ruled on D-20261219-02",
+    "risk": "high",
+    "title": "A grid binding can name one end of an element, and the engine resolves each bound end's point",
     "verify": "pnpm verify"
    },
    "status": "ready"

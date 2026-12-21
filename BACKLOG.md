@@ -171,6 +171,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-100 | done | A beam and a column swept from a catalogued Section, a column hosted on a grid intersection, and how the plan and elevation show them, are ruled | spec | box | normal | — |
 | T-101 | ready | A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type | backend | box | **high** | — |
 | T-102 | ready | A shipped section library is copied into a file when first used, and a style or section with a bad section is refused | backend | box | **high** | — |
+| T-103 | ready | A grid binding can name one end of an element, and the engine resolves each bound end's point | backend | box | **high** | — |
 
 ---
 
@@ -1328,6 +1329,20 @@ informational provenance.
 - note: risk high: packages/types/src is a [reseed] source
 - milestone: M-bunyan-10
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-103 — A grid binding can name one end of an element, and the engine resolves each bound end's point
+- outcome: DatumConstraint gains end?: 'start' | 'end' (absent binds the whole element as today), core.createConstraint takes it, gridPointOf skips a constraint carrying end, BuildContext gains gridPoints?: { start?: [x, y]; end?: [x, y] } resolved by the engine beside gridPoint by the same axis rule, and the D29 cache key digests gridPoints with CACHE_SCHEME bumped; option §3 b, as the owner ruled on D-20261219-02
+- implements: docs/design/P5_step3_linear_member_design.md §3 option b, §8 · packages/document/src/entities.ts DatumConstraint · packages/document/src/scene.ts gridPointOf · packages/document/src/types.ts BuildContext · packages/document/src/build.ts:594-611 · packages/document/src/cachekey.ts:19, :80-87 · packages/document/src/commands.ts:1588 createConstraint · docs/decisions.md D29, D52
+- done-when: test-first, red at main: a test element with grid constraints A (axis y) and 1 (axis x) carrying end start, and B and 1 carrying end end, gets ctx.gridPoints { start: [A, 1], end: [B, 1] } and ctx.gridPoint undefined; core.updateGrid on B changes gridPoints.end only
+- done-when: a constraint with no end resolves exactly as at main: every existing test and golden passes unchanged, and a scene with no end-scoped constraint has byte-equal geometry
+- done-when: adding or deleting an end-scoped constraint changes the element's D29 cache key, CACHE_SCHEME is bumped, and revert-verified: dropping gridPoints from the key digest turns that assertion red
+- done-when: core.createConstraint refuses end on a non-grid target and an end value other than start or end, each with a validation failure
+- done-when: the only [frozen_surface] changes are the added optional end on DatumConstraint and gridPoints on BuildContext (and gridPointOf's skip), tests/frozen-surface.snapshot.json is updated in the same PR, so the PR is owner-gated and merges only on the owner's sign-off
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: **high**
+- note: the frozen-file change is owner-signed at merge (INVARIANTS.md §2.1); D-20261219-02's answer chose the option, it is not the merge sign-off
+- milestone: M-bunyan-10
+- from: D-20261219-02
 
 ## Discovered
 
