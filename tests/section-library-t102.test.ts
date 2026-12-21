@@ -25,7 +25,7 @@ import {
   loadBnn,
   saveBnn,
 } from '@bunyan/document';
-import type { Registries, Section } from '@bunyan/document';
+import type { Params, Registries, Section } from '@bunyan/document';
 import {
   SECTION_LIBRARY,
   curtainWallColumnType,
@@ -60,7 +60,7 @@ const registriesWith = (library: boolean): Registries => {
 };
 
 /** The args that copy a library entry into the document: the entry itself. */
-const copyArgs = (section: Section): Record<string, unknown> => ({ ...section });
+const copyArgs = (section: Section): Params => ({ ...section });
 
 const failureOf = async (p: Promise<unknown>): Promise<CommandFailure> => {
   const error = await p.then(
