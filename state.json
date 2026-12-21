@@ -7793,8 +7793,8 @@
   "T-101": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-101-a-column-and-a-beam-swept-from-a-rectang",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -7820,7 +7820,7 @@
     "title": "A column and a beam swept from a rectangle, circle or i-beam Section are one shipped type",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-102": {
    "approved": "not asked: risk: high alone (R94)",
