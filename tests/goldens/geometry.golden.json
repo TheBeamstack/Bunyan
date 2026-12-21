@@ -1,6 +1,6 @@
 {
   "$schema": "bunyan.goldens.v1",
-  "seededAt": "2026-12-14T06:09:07.276678+00:00",
+  "seededAt": "2026-12-21T20:13:38.815414+00:00",
   "env": {
     "oracle": "cadquery-ocp (OCP bindings to OCCT)",
     "ocpVersion": "7.9.3.1.1",
