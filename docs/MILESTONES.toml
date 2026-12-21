@@ -191,13 +191,3 @@ covers = []
 due = "2027-02-11"
 size = 4
 approved = "2026-12-18"
-
-[[milestone]]
-id = "M-bunyan-11"
-portfolio = "beamstack"
-goal = "a small practice's house gets its upper storey in desktop Chrome: a second Level carrying its own walls, openings and floor slab, a plan for each level, and walls spanning Level to Level whose height follows when a Level is raised, shown in the live plan and elevation cuts"
-done_when = []
-covers = []
-due = "2027-02-25"
-size = 5
-approved = ""
