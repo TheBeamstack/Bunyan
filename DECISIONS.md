@@ -886,6 +886,20 @@
 - free-text: D-20261219-01 (beam-plan) and D-20261219-02 (grid-ends) are answered in the same relay, so T-100's design proceeds too; propose M-bunyan-11 with approved left empty for the owner.
 - answered: 2026-12-21T15:49Z
 
+## D-20261222-01 PR #182 (T-103) lets a grid binding name one end of an element and needs an owner merge
+- opened: 2026-12-22T03:41Z
+- by: brahim
+- item: PR#182
+- asks: whether to merge PR #182 at head 04c4d88, which adds an optional end to DatumConstraint and an optional gridPoints to BuildContext, and re-baselines tests/frozen-surface.snapshot.json
+- context: PR #182 is T-103, a row of M-bunyan-10 (columns and beams). It lets a grid binding name one end of an element ('start' or 'end'), so a later row (T-106) can make a beam follow the grid intersections its ends are tied to. Three frozen declarations move: DatumConstraint (entities.ts) gains an optional end, BuildContext (types.ts) gains an optional gridPoints, and gridPointOf (scene.ts) skips end-scoped constraints. So it carries needs-operator/contract-touching and needs-operator/freeze (docs/INVARIANTS.md 2.1). The geometry cache scheme moves from bnnc1 to bnnc2, so every saved .bnn cache is ignored and rebuilt once. core.createConstraint refuses end on a base/top constraint with INVALID_ARGS. The builder reports pnpm verify passed (1209 tests). GitHub reports it MERGEABLE; the PR-shape check passed and the geometry-harness check was still running when this was filed. Gaps the PR states: nothing reads gridPoints yet (T-106), and requireColumnGrids still counts an end-scoped constraint on a column. merge: a dedicated hmdnah review checks it and merges it with your sign-off. changes: it stays open. close: it is dropped, and T-106 cannot follow. The default (changes) merges nothing without you.
+- options: merge | changes | close
+- default-if-silent: changes
+- expires: 2027-01-07
+- sends: 2026-12-28
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
