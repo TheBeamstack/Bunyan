@@ -4,11 +4,11 @@ next: builder (box) — T-103
 
 ## Claims
 
-- T-102 zayd on task/T-102-a-shipped-section-library-is-copied-into
+none
 
 ## Review
 
-none
+- T-102 PR #181 by zayd — reviewer (box): PR #181
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-104 — depends on T-102 (claimed)
+- T-104 — depends on T-102 (review)
 - T-105 — depends on T-104 (ready)
 - T-106 — depends on T-103 (ready); depends on T-104 (ready)
 - T-107 — depends on T-105 (ready)

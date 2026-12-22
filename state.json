@@ -7837,7 +7837,7 @@
    "blockers": [],
    "branch": "task/T-102-a-shipped-section-library-is-copied-into",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 181,
    "spec": {
     "area": "backend",
     "commands": [
@@ -7859,7 +7859,7 @@
     "title": "A shipped section library is copied into a file when first used, and a style or section with a bad section is refused",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-103": {
    "approved": "not asked: risk: high alone (R94)",
