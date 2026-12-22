@@ -7991,7 +7991,7 @@
     "title": "apps/web draws each grid line and its name on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-106": {
    "approved": "not asked: risk: high alone (R94)",
