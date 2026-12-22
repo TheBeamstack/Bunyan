@@ -8048,7 +8048,7 @@
     "title": "A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts",
     "verify": "pnpm verify && node tools/browser-check/frame-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
