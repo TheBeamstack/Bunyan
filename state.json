@@ -7864,8 +7864,8 @@
   "T-103": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-103-a-grid-binding-can-name-one-end-of-an-el",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -7886,7 +7886,7 @@
     "title": "A grid binding can name one end of an element, and the engine resolves each bound end's point",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-104": {
    "approved": "",
