@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-105
+next: reviewer (box): PR #182 — T-103
 
 ## Claims
 
-none
+- T-105 zayd on task/T-105-apps-web-draws-each-grid-line-and-its-na
 
 ## Review
 
@@ -21,7 +21,7 @@ none
 ## BLOCKED
 
 - T-106 — depends on T-103 (review)
-- T-107 — depends on T-105 (ready)
+- T-107 — depends on T-105 (claimed)
 
 ## Open blockers
 

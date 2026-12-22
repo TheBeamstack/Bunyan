@@ -7971,8 +7971,8 @@
   "T-105": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-105-apps-web-draws-each-grid-line-and-its-na",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -7991,7 +7991,7 @@
     "title": "apps/web draws each grid line and its name on the plan, redrawn on every committed edit",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-106": {
    "approved": "not asked: risk: high alone (R94)",
