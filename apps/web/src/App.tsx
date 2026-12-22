@@ -24,14 +24,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 
 import { bootstrap } from './bootstrap';
 import type { BunyanApp, InitialDocument } from './bootstrap';
-import {
-  seedDemoScene,
-  seedDimensionHouse,
-  seedDoorWindowHouse,
-  seedPlanHouse,
-  seedRoomHouse,
-  seedSlabHouse,
-} from './scaffold/seed';
+import { seedFixture } from './scaffold/fixtures';
 import {
   createStore,
   docName,
@@ -234,23 +227,11 @@ export function App() {
 
         let selectId: ElementId | null;
         if (initial === undefined) {
-          // `?fixture=plan-house` seeds the plan-view fixture (T-075, `tools/browser-check/plan-view.mjs`);
-          // `?fixture=door-window-house` the door and window schedule house (T-082/T-083);
-          // `?fixture=slab-house` the slab house (T-087/T-088); `?fixture=room-house` the two-room house (T-092);
-          // `?fixture=dimension-house` the room house with the Living room's width dimensioned (T-097/T-098).
-          const fixture = new URLSearchParams(window.location.search).get('fixture');
-          selectId =
-            fixture === 'plan-house'
-              ? await seedPlanHouse(bunyan.doc)
-              : fixture === 'door-window-house'
-                ? (await seedDoorWindowHouse(bunyan.doc)).walls[0]!
-                : fixture === 'slab-house'
-                  ? (await seedSlabHouse(bunyan.doc)).slab
-                  : fixture === 'room-house'
-                    ? (await seedRoomHouse(bunyan.doc)).walls[0]!
-                    : fixture === 'dimension-house'
-                      ? (await seedDimensionHouse(bunyan.doc)).walls[0]!
-                      : await seedDemoScene(bunyan.doc);
+          // `?fixture=<name>` seeds a browser check's fixture house (`scaffold/fixtures.ts`), else the demo.
+          selectId = await seedFixture(
+            bunyan.doc,
+            new URLSearchParams(window.location.search).get('fixture'),
+          );
         } else {
           // An opened file: select its first element so the panel has something to show.
           selectId = Object.keys(bunyan.doc.scene.elements)[0] ?? null;
