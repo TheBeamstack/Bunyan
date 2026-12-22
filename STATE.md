@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-107
+next: reviewer (box): PR #182 — T-103
 
 ## Claims
 
-none
+- T-107 zayd on task/T-107-a-small-practice-s-house-gets-its-column
 
 ## Review
 
