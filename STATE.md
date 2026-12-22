@@ -4,11 +4,12 @@ next: reviewer (box): PR #182 — T-103
 
 ## Claims
 
-- T-107 zayd on task/T-107-a-small-practice-s-house-gets-its-column
+none
 
 ## Review
 
 - T-103 PR #182 by zayd — reviewer (box): PR #182
+- T-107 PR #185 by zayd — reviewer (box): PR #185
 
 ## Awaiting approval (R93)
 

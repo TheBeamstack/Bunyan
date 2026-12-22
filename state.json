@@ -8029,7 +8029,7 @@
    "blockers": [],
    "branch": "task/T-107-a-small-practice-s-house-gets-its-column",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 185,
    "spec": {
     "area": "frontend",
     "depends_on": "T-105",
@@ -8048,7 +8048,7 @@
     "title": "A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts",
     "verify": "pnpm verify && node tools/browser-check/frame-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
