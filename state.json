@@ -7859,7 +7859,7 @@
     "title": "A shipped section library is copied into a file when first used, and a style or section with a bad section is refused",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-103": {
    "approved": "not asked: risk: high alone (R94)",
