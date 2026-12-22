@@ -126,7 +126,7 @@ describe('domain rule 18 — a style edit reaches the CHILD elements wearing it'
       id: 'PANE',
       name: 'Pane',
       shape: 'rectangle',
-      dimensions: { b: 1000, h: 1000 },
+      dimensions: { width: 1000, depth: 1000 },
     });
     await doc.execute('core.createStyle', {
       id: 'PANEL',
