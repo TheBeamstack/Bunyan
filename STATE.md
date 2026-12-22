@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-104
+next: reviewer (box): PR #182 — T-103
 
 ## Claims
 
-none
+- T-104 zayd on task/T-104-a-small-frame-house-s-columns-are-drawn
 
 ## Review
 
@@ -20,8 +20,8 @@ none
 
 ## BLOCKED
 
-- T-105 — depends on T-104 (ready)
-- T-106 — depends on T-103 (review); depends on T-104 (ready)
+- T-105 — depends on T-104 (claimed)
+- T-106 — depends on T-103 (review); depends on T-104 (claimed)
 - T-107 — depends on T-105 (ready)
 
 ## Open blockers
