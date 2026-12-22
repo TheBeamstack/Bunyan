@@ -73,6 +73,7 @@ import { RoomsPanel, type RoomEntry } from './ui/RoomsPanel';
 import { roomLine } from './view/roomList';
 import { planLabels } from './view/planLabels';
 import { planDimensions } from './view/planDimensions';
+import { planGrids } from './view/planGrids';
 import { formatError, isSuperseded } from './edit/runner';
 import { createDocLock, type DocLock } from './edit/docLock';
 import { pickViews } from './view/viewPick';
@@ -759,6 +760,12 @@ export function App() {
     return planDimensions(plan.result, views.plan, stored, (d) => measurements.get(d.id));
   }, [app, plan.result, views.plan, measurements]);
 
+  /** Every `scene.grids` axis on the drawn plan (T-105): a cut draws none (§0 M10). Re-read per projection. */
+  const grids = useMemo(() => {
+    if (app === null || plan.result === null || views.plan === null) return [];
+    return planGrids(plan.result, views.plan, Object.values(app.doc.scene.grids));
+  }, [app, plan.result, views.plan]);
+
   // Quantities for the selected element — measured from the B-Rep (async), refreshed on every edit.
   useEffect(() => {
     if (app === null || selected === null) {
@@ -1048,6 +1055,7 @@ export function App() {
               isElement={isElement}
               labels={labels}
               dimensions={dimensions}
+              grids={grids}
             >
               {views.plans.length > 0 && (
                 <select

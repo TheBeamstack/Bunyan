@@ -150,6 +150,22 @@ body,
   fill: #b05a1a;
 }
 
+.plan-svg polyline.plan-grid,
+.plan-svg .plan-grid circle {
+  fill: none;
+  stroke: #6b7280;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.plan-svg polyline.plan-grid {
+  stroke-dasharray: 8 3 2 3;
+}
+
+.plan-svg .plan-grid text {
+  fill: #374151;
+}
+
 .panel .plan-error {
   color: #c45b5b;
 }
