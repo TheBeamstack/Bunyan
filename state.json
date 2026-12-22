@@ -7946,7 +7946,7 @@
    "blockers": [],
    "branch": "task/T-104-a-small-frame-house-s-columns-are-drawn",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 183,
    "spec": {
     "area": "backend",
     "depends_on": "T-101, T-102",
@@ -7966,7 +7966,7 @@
     "title": "A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-105": {
    "approved": "",

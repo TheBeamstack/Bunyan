@@ -4,11 +4,12 @@ next: reviewer (box): PR #182 — T-103
 
 ## Claims
 
-- T-104 zayd on task/T-104-a-small-frame-house-s-columns-are-drawn
+none
 
 ## Review
 
 - T-103 PR #182 by zayd — reviewer (box): PR #182
+- T-104 PR #183 by zayd — reviewer (box): PR #183
 
 ## Awaiting approval (R93)
 
@@ -20,8 +21,8 @@ none
 
 ## BLOCKED
 
-- T-105 — depends on T-104 (claimed)
-- T-106 — depends on T-103 (review); depends on T-104 (claimed)
+- T-105 — depends on T-104 (review)
+- T-106 — depends on T-103 (review); depends on T-104 (review)
 - T-107 — depends on T-105 (ready)
 
 ## Open blockers
