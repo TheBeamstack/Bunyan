@@ -9,8 +9,11 @@
 import type { ReactNode } from 'react';
 import type { ViewResult } from '@bunyan/document';
 import type { PlanDimension } from '../view/planDimensions';
+import { GRID_BUBBLE_MM } from '../view/planGrids';
+import type { PlanGrid } from '../view/planGrids';
 import type { PlanLabel } from '../view/planLabels';
 import { planBounds, planPaths } from '../view/planPaths';
+import type { PlanBounds } from '../view/planPaths';
 
 /** The fit margin around the drawing, in model mm. */
 const MARGIN_MM = 500;
@@ -30,6 +33,7 @@ export function PlanPanel({
   isElement,
   labels = [],
   dimensions = [],
+  grids = [],
   children,
 }: {
   /** The panel's heading, `Plan` or `Elevation` (T-088); any `ViewResult` draws the same way. */
@@ -44,11 +48,13 @@ export function PlanPanel({
   readonly labels?: readonly PlanLabel[];
   /** Dimensions in the result's 2D frame (`planDimensions`, T-098); drawn on top, adding no path. */
   readonly dimensions?: readonly PlanDimension[];
+  /** Grid axes in the result's 2D frame (`planGrids`, T-105); drawn under the paths, their bubbles fitted. */
+  readonly grids?: readonly PlanGrid[];
   /** Controls under the heading — the plan picker. */
   readonly children?: ReactNode;
 }) {
   const paths = result === null ? [] : planPaths(result, isElement);
-  const bounds = planBounds(paths);
+  const bounds = withBubbles(planBounds(paths), grids);
   return (
     <section className="panel-section plan-panel" data-view-kind={title.toLowerCase()}>
       <h2>
@@ -80,6 +86,14 @@ export function PlanPanel({
           preserveAspectRatio="xMidYMid meet"
         >
           <g transform="scale(1,-1)">
+            {grids.map((grid) => (
+              <polyline
+                key={grid.id}
+                className="plan-grid"
+                data-grid-id={grid.id}
+                points={grid.points.map((p) => p.join(',')).join(' ')}
+              />
+            ))}
             {paths.map((path, i) => (
               <path
                 key={i}
@@ -112,6 +126,22 @@ export function PlanPanel({
           {dimensions.map((dimension) => (
             <DimensionLine key={dimension.id} dimension={dimension} />
           ))}
+          {grids.map((grid) =>
+            grid.bubbles.map(([x, y], i) => (
+              <g key={`${grid.id}-${i}`} className="plan-grid" data-grid-id={grid.id}>
+                <circle cx={x} cy={-y} r={GRID_BUBBLE_MM} />
+                <text
+                  x={x}
+                  y={-y}
+                  fontSize={GRID_BUBBLE_MM}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                >
+                  {grid.name}
+                </text>
+              </g>
+            )),
+          )}
         </svg>
       )}
       {dimensions
@@ -124,6 +154,22 @@ export function PlanPanel({
         ))}
     </section>
   );
+}
+
+/** The drawing's bounds grown to hold every grid bubble; a grid line itself spans the drawing already. */
+function withBubbles(
+  bounds: PlanBounds | undefined,
+  grids: readonly PlanGrid[],
+): PlanBounds | undefined {
+  if (bounds === undefined) return undefined;
+  let { minX, minY, maxX, maxY } = bounds;
+  for (const [x, y] of grids.flatMap((g) => g.bubbles)) {
+    minX = Math.min(minX, x - GRID_BUBBLE_MM);
+    minY = Math.min(minY, y - GRID_BUBBLE_MM);
+    maxX = Math.max(maxX, x + GRID_BUBBLE_MM);
+    maxY = Math.max(maxY, y + GRID_BUBBLE_MM);
+  }
+  return { minX, minY, maxX, maxY };
 }
 
 /**
