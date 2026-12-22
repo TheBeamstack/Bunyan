@@ -456,7 +456,8 @@ export function gridPointOf(
   let x: number | undefined;
   let y: number | undefined;
   for (const c of constraintsOf(scene, elementId)) {
-    if (c.kind !== 'grid' || c.target.kind !== 'grid') continue;
+    // An end-scoped binding places one end, not the element (`gridPointsOf`, linear-member design §3 b).
+    if (c.kind !== 'grid' || c.target.kind !== 'grid' || c.end !== undefined) continue;
     const grid = scene.grids[c.target.id];
     if (grid === undefined) continue;
     if (grid.axis === 'y') x = grid.offset; // a line running along Y is fixed in X

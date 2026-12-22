@@ -24,10 +24,10 @@ read**, computable from the scene alone, without a kernel.
 
 ### 2a. Two levels
 
-| Level         | Where                              | Contents                                                                                                       | On mismatch                    |
-| ------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| **envelope**  | `geometry-cache/index.json` header | cache scheme `bnnc1`, `FINGERPRINT_SCHEME` (`bnn1`), the writer's `kernelBuildId`, the writer's `codeId` (§2d) | the **whole cache** is ignored |
-| **input key** | one per assembly root in the index | `sha256` of the canonical JSON of the assembly's build inputs (§2b)                                            | **that assembly** rebuilds     |
+| Level         | Where                              | Contents                                                                                                                        | On mismatch                    |
+| ------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| **envelope**  | `geometry-cache/index.json` header | cache scheme `bnnc2` (`CACHE_SCHEME`), `FINGERPRINT_SCHEME` (`bnn1`), the writer's `kernelBuildId`, the writer's `codeId` (§2d) | the **whole cache** is ignored |
+| **input key** | one per assembly root in the index | `sha256` of the canonical JSON of the assembly's build inputs (§2b)                                                             | **that assembly** rebuilds     |
 
 ⚠ The envelope carries its **own** `kernelBuildId` and never reads `manifest.json`'s. A writer that carries the
 cache through verbatim (Miqdar, a script, an older Bunyan) rewrites the manifest with its own id; trusting the

@@ -254,7 +254,7 @@ describe('T-081 — the key worker is leaf code and keys the T-060 file as cache
     expect(pkg.exports['./cachekey']).toBe('./src/cachekey.ts');
   });
 
-  it("cachekey's runtime graph is cachekey, cachesign, joins, scene, entities and designoptions", () => {
+  it("cachekey's runtime graph is cachekey, cachesign, gridpoints, joins, scene, entities and designoptions", () => {
     const runtime = (file: string): string[] =>
       [
         ...source(`packages/document/src/${file}.ts`).matchAll(
@@ -273,6 +273,7 @@ describe('T-081 — the key worker is leaf code and keys the T-060 file as cache
       'cachesign',
       'designoptions',
       'entities',
+      'gridpoints',
       'joins',
       'scene',
     ]);
