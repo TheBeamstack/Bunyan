@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-none
+- T-110 — depends on T-106 (review)
 
 ## Open blockers
 

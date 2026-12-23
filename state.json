@@ -4517,7 +4517,8 @@
    "harm": "user",
    "id": "disc:13",
    "main": "9e17b7008787219aa59ffd66a3adb874c6f660b4",
-   "status": "open",
+   "row": "T-110",
+   "status": "row",
    "text": "An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not.",
    "where": "packages/document/src/commands.ts"
   }
@@ -5205,7 +5206,7 @@
    ""
   ]
  ],
- "next_id": 110,
+ "next_id": 111,
  "parked": [],
  "retired": [
   {
@@ -8215,6 +8216,32 @@
     "outcome": "apps/web/src/scaffold/seed.ts gains seedStoreyHouse: Levels L00 (0), L01 (3000) and L02 (6000); four EXT walls on L00 spanning L00 to L01 and four on L01 spanning L01 to L02; a door on an L00 wall, a door and a window on L01 walls; a SLAB-280 slab on L01 with a stair void; views by core.createView 'Level 00 Plan' (1200), 'Level 01 Plan' (on L01, 1200), 'Level 01 Slab Plan' (on L01, -140) and one elevation through the house; a real-OCCT test shows what each view draws and that it follows a Level edit",
     "risk": "normal",
     "title": "A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-110": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-106",
+    "done_when": [
+     "test-first, real OCCT, red at main: a column bound to grids A and 1 with authored at [500, 10000]; core.deleteGrid A with acknowledge leaves the column with no grid binding and its built axis at [500, 10000], not [0, 10000]",
+     "undo restores both bindings and the column's grid-placed axis",
+     "revert-verified: keeping the surviving binding turns the placement assertion red",
+     "beam-end behaviour from T-106 and every existing deleteGrid test are unchanged; no [frozen_surface] watched file changes"
+    ],
+    "from": "disc:13",
+    "implements": "docs/design/P5_step0e_design.md §2, §3.2 · docs/contracts/core_logic.md §3.5a · packages/document/src/commands.ts deleteGrid · packages/document/src/scene.ts gridPointOf · tests/beam-grid-ends-t106.test.ts (the beam-end pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "outcome": "core.deleteGrid with acknowledge drops every grid binding of a whole-element-bound member that one of its grids loses, as T-106 does for a beam end, so gridPointOf falls back to the member's authored at instead of placing it at [0, y] or [x, 0]",
+    "risk": "normal",
+    "title": "A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0",
     "verify": "pnpm verify"
    },
    "status": "ready"

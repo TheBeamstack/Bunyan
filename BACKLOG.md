@@ -178,6 +178,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-107 | done | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
 | T-108 | ready | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
 | T-109 | ready | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |
+| T-110 | blocked | A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0 | backend | box | normal | T-106 |
 
 ---
 
@@ -1425,6 +1426,18 @@ informational provenance.
 - depends-on: — · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-11
 
+### T-110 — A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0
+- outcome: core.deleteGrid with acknowledge drops every grid binding of a whole-element-bound member that one of its grids loses, as T-106 does for a beam end, so gridPointOf falls back to the member's authored at instead of placing it at [0, y] or [x, 0]
+- implements: docs/design/P5_step0e_design.md §2, §3.2 · docs/contracts/core_logic.md §3.5a · packages/document/src/commands.ts deleteGrid · packages/document/src/scene.ts gridPointOf · tests/beam-grid-ends-t106.test.ts (the beam-end pattern)
+- done-when: test-first, real OCCT, red at main: a column bound to grids A and 1 with authored at [500, 10000]; core.deleteGrid A with acknowledge leaves the column with no grid binding and its built axis at [500, 10000], not [0, 10000]
+- done-when: undo restores both bindings and the column's grid-placed axis
+- done-when: revert-verified: keeping the surviving binding turns the placement assertion red
+- done-when: beam-end behaviour from T-106 and every existing deleteGrid test are unchanged; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: T-106 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-10
+- from: disc:13
+
 ## Discovered
 
 _(unplanned findings; never claimed in the same turn that found them, per `AGENTS.md §3`. Each line: the
@@ -1563,4 +1576,4 @@ green · 96 files` committed and `907 · 95` on an uncommitted regen, the latter
 - 2026-12-05 disc:10 parked packages/document/src/schedule.ts:501 — a schedule's count cell is the whole selection's row count on every row even under groupBy (cellFor gets rows.length at :501, groupRows reuses the cells), while documentation.ts:183 says it counts the (grouped) selection; tests/documentation-anchoring.test.ts:190 covers only the ungrouped case; no UI path groups a schedule yet (harm: none, by brahim)
 - 2026-12-19 disc:11 parked packages/document/src/scene.ts:452 — gridPointOf places a grid-hosted element from axis+offset even when the Grid carries geometry, which entities.ts:265-267 calls a bug; no command authors a geometry grid today, so only a loaded file reaches it (harm: none, by zayd)
 - 2026-12-21 disc:12 open packages/document/src/scene.ts:330 — core.deleteMaterial is not guarded for a material named in a style's params.materialId (core.linearMember) or an element's params.materialId (core.curtainwall): stylesUsingMaterial reads only style.layers, so deleting it succeeds silently and the part's mass goes absent (measured by a temp vitest probe in the T-101 review: deleteMaterial 'steel' -> ok, quantities mass undefined) (harm: user, by hmdnah)
-- 2026-12-23 disc:13 open packages/document/src/commands.ts — An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not. (harm: user, by zayd)
+- 2026-12-23 disc:13 row T-110 packages/document/src/commands.ts — An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not. (harm: user, by zayd)
