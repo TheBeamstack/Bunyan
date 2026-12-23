@@ -899,7 +899,7 @@
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
 - ANSWER: merge
 - free-text: Owner sign-off: merge PR #182 (grid-ends, as answered in D-20261219-02).
-- answered: -
+- answered: 2026-12-23T16:20Z
 
 ## D-20261222-02 Nothing is ready for the box builder until M-bunyan-11 is approved or PR #182 is answered
 - opened: 2026-12-22T07:03Z
