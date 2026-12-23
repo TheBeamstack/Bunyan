@@ -68,7 +68,8 @@ export const linearMemberType: BimObjectType = {
     start: {
       kind: 'array',
       label: 'Start',
-      description: "[x, y] of the beam's axis start in the Level plane, mm.",
+      description:
+        "[x, y] of the beam's axis start in the Level plane, mm; its grid intersection wins when the start is bound.",
       items: { kind: 'number', label: 'mm', unit: 'mm' },
       motion: 'planPoint',
       relevantWhen: beamOnly,
@@ -76,7 +77,8 @@ export const linearMemberType: BimObjectType = {
     end: {
       kind: 'array',
       label: 'End',
-      description: "[x, y] of the beam's axis end in the Level plane, mm.",
+      description:
+        "[x, y] of the beam's axis end in the Level plane, mm; its grid intersection wins when the end is bound.",
       items: { kind: 'number', label: 'mm', unit: 'mm' },
       motion: 'planPoint',
       relevantWhen: beamOnly,
@@ -198,11 +200,14 @@ function columnAxis(ctx: BuildContext): Axis {
   return { origin: [at[0], at[1], base], direction: [0, 0, 1], length: top - base };
 }
 
-/** A beam: `start` → `end` in the plane `baseElevation ?? elevation` + `zOffset`. */
+/**
+ * A beam: `gridPoints.start ?? start` → `gridPoints.end ?? end` in the plane `baseElevation ?? elevation`
+ * + `zOffset`; the authored point is the fallback once its end binding is dropped (design §3 b).
+ */
 function beamAxis(ctx: BuildContext): Axis {
   const id = ctx.element.id;
-  const start = readVec2(ctx.params['start']);
-  const end = readVec2(ctx.params['end']);
+  const start = ctx.gridPoints?.start ?? readVec2(ctx.params['start']);
+  const end = ctx.gridPoints?.end ?? readVec2(ctx.params['end']);
   if (start === undefined || end === undefined) {
     throw new Error(`beam "${id}" needs [x, y] start and end points`);
   }

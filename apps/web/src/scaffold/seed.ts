@@ -375,7 +375,7 @@ export interface FrameHouse {
 /**
  * The frame fixture house (T-104, `P5_step3_linear_member_design.md` §7 A): grids A, B (along y, at
  * x = 10000, 16000) and 1, 2 (along x, at y = 10000, 15000), an HEA200 column on each intersection from
- * L00 to L01, and four IPE300 beams on L01 between them, their ends authored points. The floor plan cuts
+ * L00 to L01, and four IPE300 beams on L01 between them, each end bound to its intersection (T-106). The floor plan cuts
  * at 1200 and draws the columns only (§0 M3, M6); the beam plan cuts at L01 - 100, inside the beam depth
  * (§0 M7); the elevation's origin lies on grid A, so the frame on A is cut (§0 M8).
  */
@@ -443,6 +443,8 @@ export async function seedFrameHouse(doc: DocumentContext): Promise<FrameHouse> 
       name: `Beam ${span}`,
       containerId: 'L01',
       ifcClass: 'IfcBeam',
+      startGridRefs: [from[0], from[1]],
+      endGridRefs: [to[0], to[1]],
       params: { role: 'beam', start: point(from), end: point(to) },
     });
   };

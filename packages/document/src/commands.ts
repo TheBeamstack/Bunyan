@@ -614,6 +614,18 @@ export const createElementCommand: Command = {
       description: 'Grid axes to place on — their intersection is the placement point',
       items: { kind: 'ref', refTo: 'grid', label: 'Grid' },
     },
+    startGridRefs: {
+      kind: 'array',
+      label: 'Start grid axes',
+      description: "Grid axes whose intersection places the element's start (a beam's)",
+      items: { kind: 'ref', refTo: 'grid', label: 'Grid' },
+    },
+    endGridRefs: {
+      kind: 'array',
+      label: 'End grid axes',
+      description: "Grid axes whose intersection places the element's end (a beam's)",
+      items: { kind: 'ref', refTo: 'grid', label: 'Grid' },
+    },
     hostId: { kind: 'ref', refTo: 'element', label: 'Host', description: 'For a hosted void' },
     hostRef: { kind: 'subShapeRef', label: 'Host face', description: 'The face it is hosted on' },
     placement: {
@@ -770,8 +782,8 @@ export const createElementCommand: Command = {
         `a ${LINEAR_MEMBER} is IfcColumn or IfcBeam, not "${ifcClass}"`,
       );
     }
-    if (typeId === LINEAR_MEMBER && params['role'] === 'column' && constraints.length > 0) {
-      requireColumnGrids(ctx.scene, id, constraints);
+    if (typeId === LINEAR_MEMBER && constraints.length > 0) {
+      requireMemberGrids(ctx.scene, id, params['role'], constraints);
     }
 
     const classification: Classification = {
@@ -886,24 +898,59 @@ const LINEAR_MEMBER = 'core.linearMember';
 const LINEAR_MEMBER_CLASSES: readonly string[] = ['IfcColumn', 'IfcBeam'];
 
 /**
- * A grid-hosted column must be bound to exactly one x and one y grid (linear-member design §2 hosting c):
- * `gridPointOf` reads a missing axis as 0, so a one-grid or two-parallel-grid column would build at a
- * wrong place silently. No grid binding at all is fine — the column stands at its `at`.
+ * A grid-hosted column, or a beam's bound end, must be bound to exactly one x and one y grid (linear-member
+ * design §2 hosting c): `gridPointOf`/`gridPointsOf` read a missing axis as 0, so a one-grid or
+ * two-parallel-grid binding would build at a wrong place silently. No grid binding at all is fine — the
+ * member stands at its authored point.
  */
-function requireColumnGrids(
+function requireOneXOneY(
   scene: Scene,
-  element: ElementId,
+  what: string,
   constraints: readonly DatumConstraint[],
 ): void {
-  const axes = constraints
-    .filter((c) => c.kind === 'grid' && c.target.kind === 'grid')
-    .map((c) => scene.grids[c.target.id]?.axis);
+  const axes = constraints.map((c) => scene.grids[c.target.id]?.axis);
   if (axes.length === 0) return;
   if (axes.length !== 2 || !axes.includes('x') || !axes.includes('y')) {
     throw new CommandFailure(
       'INVALID_ARGS',
-      `column "${element}" must be bound to one x and one y grid, not ${axes.length} grid(s) on axes [${axes.join(', ')}]`,
+      `${what} must be bound to one x and one y grid, not ${axes.length} grid(s) on axes [${axes.join(', ')}]`,
     );
+  }
+}
+
+/**
+ * §2's refusal extended by §3 b (linear-member design): a column's `grid` constraints carry no `end`, a
+ * beam's all carry one, and each bound end has one x and one y grid, as a hosted column has.
+ */
+function requireMemberGrids(
+  scene: Scene,
+  element: ElementId,
+  role: unknown,
+  constraints: readonly DatumConstraint[],
+): void {
+  const grids = constraints.filter((c) => c.kind === 'grid' && c.target.kind === 'grid');
+  if (role === 'column') {
+    if (grids.some((c) => c.end !== undefined)) {
+      throw new CommandFailure(
+        'INVALID_ARGS',
+        `column "${element}" is placed by whole-element grid bindings; a grid binding with an end is a beam's`,
+      );
+    }
+    requireOneXOneY(scene, `column "${element}"`, grids);
+  } else if (role === 'beam') {
+    if (grids.some((c) => c.end === undefined)) {
+      throw new CommandFailure(
+        'INVALID_ARGS',
+        `beam "${element}" binds each end to grids, never the whole beam: give the grid binding an end`,
+      );
+    }
+    for (const end of ['start', 'end'] as const) {
+      requireOneXOneY(
+        scene,
+        `the ${end} of beam "${element}"`,
+        grids.filter((c) => c.end === end),
+      );
+    }
   }
 }
 
@@ -935,17 +982,23 @@ function datumConstraintsFor(
   };
   level('base', 'baseLevel', 'baseOffset');
   level('top', 'topLevel', 'topOffset');
-  for (const gridId of (args['gridRefs'] as readonly string[] | undefined) ?? []) {
-    if (ctx.scene.grids[gridId] === undefined) {
-      throw new CommandFailure('NOT_FOUND', `unknown grid "${gridId}"`);
+  const grid = (refsArg: string, end?: 'start' | 'end'): void => {
+    for (const gridId of (args[refsArg] as readonly string[] | undefined) ?? []) {
+      if (ctx.scene.grids[gridId] === undefined) {
+        throw new CommandFailure('NOT_FOUND', `unknown grid "${gridId}"`);
+      }
+      out.push({
+        id: ctx.mintId('constraint'),
+        element,
+        kind: 'grid',
+        target: { kind: 'grid', id: gridId },
+        ...(end === undefined ? {} : { end }),
+      });
     }
-    out.push({
-      id: ctx.mintId('constraint'),
-      element,
-      kind: 'grid',
-      target: { kind: 'grid', id: gridId },
-    });
-  }
+  };
+  grid('gridRefs');
+  grid('startGridRefs', 'start');
+  grid('endGridRefs', 'end');
   return out;
 }
 
@@ -1711,12 +1764,8 @@ export const createConstraintCommand: Command = {
       ...(offset === undefined ? {} : { offset }),
       ...(end === undefined ? {} : { end }),
     };
-    if (
-      kind === 'grid' &&
-      element.typeId === LINEAR_MEMBER &&
-      element.params['role'] === 'column'
-    ) {
-      requireColumnGrids(ctx.scene, element.id, [
+    if (kind === 'grid' && element.typeId === LINEAR_MEMBER) {
+      requireMemberGrids(ctx.scene, element.id, element.params['role'], [
         ...constraintsOf(ctx.scene, element.id),
         constraint,
       ]);
@@ -2329,6 +2378,28 @@ export const deleteContainerCommand: Command = {
   },
 };
 
+/**
+ * An acknowledged `deleteGrid` drops every end binding it breaks whole: each end-scoped constraint on the
+ * grid and its sibling on the same end. Kept, the sibling alone would resolve the end to its own axis and
+ * 0 (`gridPointsOf`); dropped, the end falls back to its authored point (linear-member design §3 b).
+ */
+function droppedEndBindings(scene: Scene, gridId: string): readonly DatumConstraint[] {
+  const broken = Object.values(scene.constraints).filter(
+    (c): c is DatumConstraint =>
+      isDatumConstraint(c) &&
+      c.kind === 'grid' &&
+      c.end !== undefined &&
+      c.target.kind === 'grid' &&
+      c.target.id === gridId,
+  );
+  return Object.values(scene.constraints).filter(
+    (c): c is DatumConstraint =>
+      isDatumConstraint(c) &&
+      c.kind === 'grid' &&
+      broken.some((b) => b.element === c.element && b.end === c.end),
+  );
+}
+
 export const deleteGridCommand: Command = {
   id: 'core.deleteGrid',
   label: 'Delete grid',
@@ -2344,10 +2415,15 @@ export const deleteGridCommand: Command = {
     const before = ctx.scene.grids[id];
     if (before === undefined) throw new CommandFailure('NOT_FOUND', `unknown grid "${id}"`);
     const extra = guardReferences(`grid "${id}"`, gridReferrers(ctx.scene, id), args);
+    const dropped = extra.length === 0 ? droppedEndBindings(ctx.scene, id) : [];
     return ctx.edit(
       `Delete grid ${before.name}`,
-      [...extra, { collection: 'grids', id, before }],
-      [],
+      [
+        ...extra,
+        ...dropped.map((c): SceneChange => ({ collection: 'constraints', id: c.id, before: c })),
+        { collection: 'grids', id, before },
+      ],
+      [...new Set(dropped.map((c) => c.element))],
     );
   },
 };
