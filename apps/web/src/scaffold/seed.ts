@@ -488,6 +488,182 @@ export async function seedFrameHouse(doc: DocumentContext): Promise<FrameHouse> 
   };
 }
 
+/** What `seedStoreyHouse` authored, by id. */
+export interface StoreyHouse {
+  /** The four L00 walls (L00 to L01), counter-clockwise from the south wall. */
+  readonly groundWalls: readonly ElementId[];
+  /** The four L01 walls (L01 to L02), in the same order. */
+  readonly upperWalls: readonly ElementId[];
+  /** The door on the L00 south wall. */
+  readonly groundDoor: ElementId;
+  /** The door on the L01 north wall and the window on the L01 east wall. */
+  readonly upperOpenings: readonly [ElementId, ElementId];
+  readonly slab: ElementId;
+  readonly stairVoid: ElementId;
+  readonly groundPlanId: string;
+  readonly upperPlanId: string;
+  readonly slabPlanId: string;
+  readonly elevationId: string;
+}
+
+/**
+ * The two-storey fixture house (T-109): a 10 x 8 m shell of `EXT-315` walls on L00 spanning L00 to L01
+ * and on L01 spanning L01 to L02, so every wall height is derived from its Levels (D52) and none carries
+ * a `height` param; a door on L00, a door and a window on L01, a `SLAB-280` slab on L01 with a stair void,
+ * a plan per level at 1200, a slab plan at L01 - 140 (`P5_step3_slab_design.md` §2a), and an elevation
+ * whose origin lies inside the house, clear of the void.
+ */
+export async function seedStoreyHouse(doc: DocumentContext): Promise<StoreyHouse> {
+  await seedWallStyle(doc);
+  await doc.execute('core.createMaterial', {
+    id: 'concrete',
+    name: 'Reinforced concrete',
+    category: 'concrete',
+    density: 2400,
+  });
+  await doc.execute('core.createMaterial', {
+    id: 'tile',
+    name: 'Floor tile',
+    category: 'finish',
+    density: 2300,
+  });
+  await doc.execute('core.createStyle', {
+    id: 'SLAB-280',
+    name: 'Floor slab 280mm',
+    typeId: 'core.slab',
+    layers: [
+      { name: 'structure', materialId: 'concrete', thickness: 250, discipline: 'structural' },
+      { name: 'finish.floor', materialId: 'tile', thickness: 30, discipline: 'architectural' },
+    ],
+  });
+  for (const [id, elevation] of [
+    ['L00', 0],
+    ['L01', 3000],
+    ['L02', 6000],
+  ] as const) {
+    await doc.execute('core.createContainer', {
+      id,
+      kind: 'level',
+      name: `Level ${id.slice(1)}`,
+      elevation,
+    });
+  }
+
+  const corners: readonly (readonly [number, number])[] = [
+    [0, 0],
+    [10000, 0],
+    [10000, 8000],
+    [0, 8000],
+  ];
+  const storey = async (level: string, top: string): Promise<ElementId[]> => {
+    const walls: ElementId[] = [];
+    for (const [i, start] of corners.entries()) {
+      const edit = await doc.execute('core.createElement', {
+        typeId: WALL_TYPE_ID,
+        styleId: DEMO_STYLE_ID,
+        containerId: level,
+        baseLevel: level,
+        topLevel: top,
+        name: `${level} Wall ${i + 1}`,
+        params: { start, end: corners[(i + 1) % 4]! },
+      });
+      walls.push(edit.changes[0]!.id);
+    }
+    return walls;
+  };
+  const groundWalls = await storey('L00', 'L01');
+  const upperWalls = await storey('L01', 'L02');
+
+  // `offsetV` is from the face centre: the window's 1100..2300 above its Level keeps the 1200 cut inside it.
+  const place = async (
+    hostId: ElementId,
+    level: string,
+    mark: string,
+    params: Record<string, number>,
+  ) =>
+    (
+      await doc.execute('core.createElement', {
+        typeId: OPENING_TYPE_ID,
+        name: mark,
+        mark,
+        hostId,
+        hostRef: doc.partsOf(hostId)![0]!.refs.find((r) => r.includes('/face/lateral.1#'))!,
+        containerId: level,
+        params,
+      })
+    ).changes[0]!.id;
+  const door = {
+    width: DEFAULT_OPENING_WIDTH_MM,
+    height: DEFAULT_OPENING_HEIGHT_MM,
+    offsetU: 2000,
+  };
+  const groundDoor = await place(groundWalls[0]!, 'L00', 'D1', door);
+  const upperDoor = await place(upperWalls[2]!, 'L01', 'D2', door);
+  const window = await place(upperWalls[1]!, 'L01', 'W1', {
+    width: 1200,
+    height: 1200,
+    offsetV: 200,
+    offsetU: 4000,
+  });
+  await doc.execute('core.setClassification', { elementId: window, ifcClass: 'IfcWindow' });
+
+  const slab = (
+    await doc.execute('core.createElement', {
+      typeId: 'core.slab',
+      styleId: 'SLAB-280',
+      containerId: 'L01',
+      name: 'Slab L01',
+      params: { boundary: corners },
+    })
+  ).changes[0]!.id;
+  const top = doc.partsOf(slab)!.at(-1)!;
+  const stairVoid = (
+    await doc.execute('core.createElement', {
+      typeId: 'core.slabOpening',
+      name: 'Stair void',
+      hostId: slab,
+      hostRef: top.refs.find((r) => r.includes(`${top.nodeId}/face/cap-end`))!,
+      containerId: 'L01',
+      params: { width: 1000, depth: 2600, anchor: 'fixed', at: [7000, 4000] },
+    })
+  ).changes[0]!.id;
+
+  const view = async (params: Record<string, unknown>): Promise<string> =>
+    (await doc.execute('core.createView', { scale: 100, ...params })).changes[0]!.id;
+  return {
+    groundWalls,
+    upperWalls,
+    groundDoor,
+    upperOpenings: [upperDoor, window],
+    slab,
+    stairVoid,
+    groundPlanId: await view({
+      kind: 'plan',
+      name: 'Level 00 Plan',
+      levelId: 'L00',
+      cutHeight: 1200,
+    }),
+    upperPlanId: await view({
+      kind: 'plan',
+      name: 'Level 01 Plan',
+      levelId: 'L01',
+      cutHeight: 1200,
+    }),
+    slabPlanId: await view({
+      kind: 'plan',
+      name: 'Level 01 Slab Plan',
+      levelId: 'L01',
+      cutHeight: -140,
+    }),
+    elevationId: await view({
+      kind: 'elevation',
+      name: 'Section A (looking east)',
+      direction: [1, 0, 0],
+      origin: [5000, 4000, 1500],
+    }),
+  };
+}
+
 /** What `seedRoomHouse` authored, by id. */
 export interface RoomHouse {
   /** The four outer walls, counter-clockwise from the south wall. */
