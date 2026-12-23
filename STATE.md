@@ -4,11 +4,12 @@ next: builder (box) — T-110
 
 ## Claims
 
-- T-109 zayd on task/T-109-a-two-storey-house-s-walls-openings-and
+none
 
 ## Review
 
 - T-108 PR #188 by zayd — reviewer (box): PR #188
+- T-109 PR #189 by zayd — reviewer (box): PR #189
 
 ## Awaiting approval (R93)
 

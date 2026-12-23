@@ -8259,7 +8259,7 @@
    "blockers": [],
    "branch": "task/T-109-a-two-storey-house-s-walls-openings-and",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 189,
    "spec": {
     "area": "backend",
     "done_when": [
@@ -8277,7 +8277,7 @@
     "title": "A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-110": {
    "approved": "",
