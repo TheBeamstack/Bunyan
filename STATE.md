@@ -4,11 +4,11 @@ next: builder (box) — T-108
 
 ## Claims
 
-- T-103 zayd on task/T-103-a-grid-binding-can-name-one-end-of-an-el
+none
 
 ## Review
 
-none
+- T-103 PR #182 by zayd — reviewer (box): PR #182
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-106 — depends on T-103 (claimed)
+- T-106 — depends on T-103 (review)
 
 ## Open blockers
 
