@@ -916,6 +916,19 @@
 - free-text: M-bunyan-11 is approved (2026-12-23).
 - answered: 2026-12-23T16:19Z
 
+## D-20261223-01 How a door holds its height when its wall grows
+- opened: 2026-12-23T22:43Z
+- by: zayd
+- item: T-108
+- asks: Which vertical datum should core.opening use so a door stays put when its wall's top Level moves?
+- context: Today a door's height is measured from the middle of its wall face, so raising the floor above a wall by 300 mm lifts every door in it by 150 mm, and a door on the upper storey sinks 150 mm below its own floor into the slab (measured on real OCCT, docs/design/P5_step3_upper_storey_design.md section 0). The spec says a fixed opening does not move when its host grows. face-centre keeps today's behaviour. base-offset adds an optional sill height measured from the bottom of the wall; files already saved read exactly as before and no frozen file changes. v2-migrate redefines the existing offset as measured from the bottom; a saved door either moves or the upgrade step needs the wall's height, which needs a frozen-file change the owner must sign.
+- options: face-centre | base-offset | v2-migrate
+- default-if-silent: base-offset
+- expires: 2027-01-13
+- sends: 2027-01-04
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
