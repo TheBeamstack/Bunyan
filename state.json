@@ -1128,7 +1128,7 @@
   },
   "B-20261223-02": {
    "by": "stop-rule",
-   "cleared": "-",
+   "cleared": "2026-12-23T16:19Z",
    "item": "lane bunyan",
    "key": "bea1c3b1170e",
    "need": "steward: remove what makes state.py refuse in this lane",
