@@ -4510,6 +4510,16 @@
    "status": "open",
    "text": "core.deleteMaterial is not guarded for a material named in a style's params.materialId (core.linearMember) or an element's params.materialId (core.curtainwall): stylesUsingMaterial reads only style.layers, so deleting it succeeds silently and the part's mass goes absent (measured by a temp vitest probe in the T-101 review: deleteMaterial 'steel' -> ok, quantities mass undefined)",
    "where": "packages/document/src/scene.ts:330"
+  },
+  {
+   "at": "2026-12-23T17:47Z",
+   "by": "zayd",
+   "harm": "user",
+   "id": "disc:13",
+   "main": "9e17b7008787219aa59ffd66a3adb874c6f660b4",
+   "status": "open",
+   "text": "An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not.",
+   "where": "packages/document/src/commands.ts"
   }
  ],
  "lane": "Bunyan",
