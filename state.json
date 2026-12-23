@@ -1113,6 +1113,18 @@
    "scope": "item",
    "title": "PR #178 design doc does not record D-20261219-01/02",
    "why": "the doc still says §3 Recommended a with default fixed-ends, §8 no chosen option touches the frozen surface, and §9 the decisions are held to their weeks, all false since both were answered 2026-12-21T15:05Z"
+  },
+  "B-20261223-01": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "evidence": "a throwaway vitest that saves a doc via saveBnn, loads it via loadBnn, sets end on its grid constraint and calls cacheInputKeys: end 'middle' throws TypeError, end '__proto__' leaves ({}).x === 2000 (2 passed, hmdnah step 1 at 04c4d88)",
+   "item": "T-103",
+   "key": "t103-end-unvalidated",
+   "need": "builder: zayd make gridPointsOf on T-103 (PR #182) resolve only end values 'start' and 'end' and skip any other, with a test that a loaded scene carrying end 'middle' or '__proto__' neither throws nor writes onto Object.prototype",
+   "opened": "2026-12-23T15:43Z",
+   "scope": "item",
+   "title": "T-103: an unvalidated DatumConstraint.end from a .bnn crashes the cache key and writes onto Object.prototype",
+   "why": "gridPointsOf (packages/document/src/gridpoints.ts:22-23) indexes axes[c.end] with the raw end field, and loadBnn (bnn.ts:304-345) checks only that constraints is an object, so a sent .bnn whose grid constraint carries end 'middle' throws a raw TypeError from cacheInputKeys and the build, and end '__proto__' sets Object.prototype.x to the grid offset"
   }
  },
  "board": [
@@ -7977,7 +7989,9 @@
   },
   "T-103": {
    "approved": "not asked: risk: high alone (R94)",
-   "blockers": [],
+   "blockers": [
+    "B-20261223-01"
+   ],
    "branch": "task/T-103-a-grid-binding-can-name-one-end-of-an-el",
    "holder": "zayd",
    "pr": 182,
