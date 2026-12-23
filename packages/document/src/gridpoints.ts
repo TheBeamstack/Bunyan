@@ -16,7 +16,9 @@ type GridPoints = NonNullable<BuildContext['gridPoints']>;
 export function gridPointsOf(scene: Scene, elementId: ElementId): GridPoints | undefined {
   const axes: Record<'start' | 'end', { x?: number; y?: number }> = { start: {}, end: {} };
   for (const c of constraintsOf(scene, elementId)) {
-    if (c.kind !== 'grid' || c.target.kind !== 'grid' || c.end === undefined) continue;
+    // `loadBnn` does not validate `end`: any value but these two is skipped, never used as a key.
+    if (c.kind !== 'grid' || c.target.kind !== 'grid') continue;
+    if (c.end !== 'start' && c.end !== 'end') continue;
     const grid = scene.grids[c.target.id];
     if (grid === undefined) continue;
     if (grid.axis === 'y') axes[c.end].x = grid.offset;

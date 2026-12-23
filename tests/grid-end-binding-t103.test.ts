@@ -11,6 +11,7 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { unzipSync, zipSync } from 'fflate';
 import { InProcessTransport, KernelClient } from '@bunyan/kernel-client';
 import { createMockKernelHost } from '@bunyan/kernel-mock';
 import {
@@ -20,8 +21,10 @@ import {
   DocumentContext,
   cacheInputKeys,
   createRegistries,
+  loadBnn,
+  saveBnn,
 } from '@bunyan/document';
-import type { BimObjectType, BuildContext } from '@bunyan/document';
+import type { BimObjectType, BuildContext, Scene } from '@bunyan/document';
 import { constrainedMemberType } from './fixtures/bim-types.js';
 
 /** The last `BuildContext` each element was built with. */
@@ -139,4 +142,28 @@ describe('T-103 — an end-scoped grid binding', () => {
     expect(badEnd.code).toBe('INVALID_ARGS');
     expect(Object.keys(doc.scene.constraints)).toHaveLength(0);
   });
+
+  // B-20261223-01: `loadBnn` does not validate `end`, so a sent `.bnn` reaches `gridPointsOf` with any string.
+  it.each(['middle', '__proto__'])(
+    'a loaded scene carrying end %j neither throws nor writes onto Object.prototype',
+    async (end) => {
+      const { doc, id } = await newDoc();
+      await bind(doc, id, 'A', 'start');
+      const files = unzipSync(saveBnn(doc.scene, { kernelBuildId: 'test' }));
+      const scene = JSON.parse(new TextDecoder().decode(files['scene.json'])) as Scene;
+      for (const c of Object.values(scene.constraints)) (c as { end?: string }).end = end;
+      files['scene.json'] = new TextEncoder().encode(JSON.stringify(scene));
+      const loaded = loadBnn(zipSync(files)).scene;
+
+      expect(() => cacheInputKeys(loaded)).not.toThrow();
+      const registries = createRegistries();
+      registries.types.register(probeType);
+      const reopened = new DocumentContext({ registries, geometry: client, scene: loaded });
+      await reopened.rebuildAll();
+      expect(Object.prototype).not.toHaveProperty('x');
+      expect(Object.prototype).not.toHaveProperty('y');
+      expect(reopened.unbuildable()).toEqual([]);
+      expect('gridPoints' in seen.get(id)!).toBe(false);
+    },
+  );
 });
