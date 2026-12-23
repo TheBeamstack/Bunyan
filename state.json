@@ -3814,7 +3814,11 @@
     ],
     [
      "ANSWER",
-     ""
+     "start"
+    ],
+    [
+     "free-text",
+     "M-bunyan-11 is approved (2026-12-23)."
     ],
     [
      "answered",

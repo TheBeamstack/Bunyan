@@ -912,7 +912,8 @@
 - expires: 2027-01-28
 - sends: 2027-01-04
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this
-- ANSWER:
+- ANSWER: start
+- free-text: M-bunyan-11 is approved (2026-12-23).
 - answered: -
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
