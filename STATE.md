@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-110
+next: reviewer (box): PR #188 — T-108
 
 ## Claims
 
-none
+- T-110 zayd on task/T-110-a-column-whose-grid-is-deleted-with-ackn
 
 ## Review
 
