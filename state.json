@@ -8277,7 +8277,7 @@
     "title": "A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-110": {
    "approved": "",
