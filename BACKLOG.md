@@ -176,6 +176,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-105 | done | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
 | T-106 | blocked | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
 | T-107 | done | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
+| T-108 | ready | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
 
 ---
 
@@ -1398,6 +1399,18 @@ informational provenance.
 - depends-on: T-105 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-10
 - requires: browser
+
+### T-108 — A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design
+- outcome: a new docs/design/P5_step3_upper_storey_design.md rules the Level set (L00, L01, roof datum L02), walls bound by baseLevel/topLevel and how they meet the L01 slab, the L01 slab and its void, the stored views per level, and core.opening's vertical datum when its host's height changes, so the opening and Chrome rows are cut against a fixed shape
+- implements: docs/contracts/core_logic.md §3.2, §3.6, §3.10 · docs/contracts/V1.0.0_spec.md §5.1 (Wall, Opening, Site → Building → Level → Space rows), §5.2 · docs/decisions.md D12, D50, D52, D81, D84 · docs/design/P5_step0b_design.md §3.1, §6 · docs/design/P5_step0e_design.md §3.1 · docs/design/P5_step3_slab_design.md §2, §6 · docs/design/P5_step6C_plan_section_design.md §10 · packages/types/src/opening.ts faceBasis · packages/types/src/wall.ts
+- done-when: the design records behaviour measured at main, citing the command: walls derive base/top from datums (wall.ts:80-81) and follow core.updateContainer (tests/datum-inherited-level-restage.test.ts); a plan cuts at elevation + cutHeight (view.ts:263); and core.opening's sill z-shift when its wall's top Level is raised by 300, measured with a real-OCCT run
+- done-when: it rules, with options and one recommendation each: core.opening's vertical datum (the face centre as today; a new optional offset from the host's base; or a version-2 migrate, naming how a stored offsetV is re-read); upper-slab meeting (overlap per slab §2 a, or topOffset minus slab thickness); the roof datum (Level L02 or the height fallback); whether plans per level are authored by the fixture or by core.createContainer
+- done-when: it rules which stored views show the storey (Level 00 Plan, Level 01 Plan, Level 01 Slab Plan, one elevation through both storeys) under D81 and slab §6 A, and what each draws after L01 is raised
+- done-when: every option changing a [frozen_surface] watched file is marked owner-gated, and a D- is opened where D12, D52, D81 or the spec does not settle a point
+- done-when: no file outside docs/ changes
+- verify: pnpm docs:check
+- depends-on: — · area: spec · machine: box · risk: normal
+- milestone: M-bunyan-11
 
 ## Discovered
 

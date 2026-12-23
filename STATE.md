@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-103 (claimed) — T-106
+next: builder (box) — T-108
 
 ## Claims
 
