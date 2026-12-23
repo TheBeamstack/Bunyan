@@ -1168,6 +1168,13 @@
    "id": "N-3",
    "text": "B-20261223-01 needs a code push on PR #182, but T-103 is in review, so agent_finish.py admits zayd only the R86 sync (held_sync, agent_finish.py:700). Send it back: agent_finish.py --seat hmdnah T-103 --review --changes; zayd then performs the ticket.",
    "to": "hmdnah"
+  },
+  {
+   "at": "2026-12-23T16:20Z",
+   "by": "brahim",
+   "id": "N-4",
+   "text": "M-bunyan-11: T-108 (design) and T-109 (fixture) cut. The opening-datum row and the storey-house Chrome check come once T-108 rules core.opening's vertical datum. D-20261222-01's merge sign-off was at 04c4d88; the step-2 review checks whether it covers the B-20261223-01 fix.",
+   "to": "lane"
   }
  ],
  "board_read": {
