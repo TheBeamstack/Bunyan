@@ -3757,7 +3757,11 @@
     ],
     [
      "ANSWER",
-     ""
+     "merge"
+    ],
+    [
+     "free-text",
+     "Owner sign-off: merge PR #182 (grid-ends, as answered in D-20261219-02)."
     ],
     [
      "answered",
