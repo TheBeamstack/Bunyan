@@ -4521,6 +4521,16 @@
    "status": "row",
    "text": "An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not.",
    "where": "packages/document/src/commands.ts"
+  },
+  {
+   "at": "2026-12-23T22:39Z",
+   "by": "brahim",
+   "harm": "user",
+   "id": "disc:14",
+   "main": "74ad36e274adfc57be00ba12a28e291b8d4e04ba",
+   "status": "open",
+   "text": "Deleting a grid with retargetMap repoints a beam end's or hosted column's grid binding without re-running requireMemberGrids: retargetMap {1:'A'} on grid 1 leaves a beam end bound to two y grids (hmdnah review of PR #187, T-106)",
+   "where": "packages/document/src/commands.ts:2287"
   }
  ],
  "lane": "Bunyan",
