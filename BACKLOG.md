@@ -176,7 +176,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-105 | done | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
 | T-106 | done | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
 | T-107 | done | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
-| T-108 | claimed | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
+| T-108 | review | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
 | T-109 | ready | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |
 | T-110 | ready | A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0 | backend | box | normal | T-106 |
 

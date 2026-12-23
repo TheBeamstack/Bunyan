@@ -4,11 +4,11 @@ next: builder (box) — T-109
 
 ## Claims
 
-- T-108 zayd on task/T-108-a-house-s-second-storey-and-how-an-openi
+none
 
 ## Review
 
-none
+- T-108 PR #188 by zayd — reviewer (box): PR #188
 
 ## Awaiting approval (R93)
 
