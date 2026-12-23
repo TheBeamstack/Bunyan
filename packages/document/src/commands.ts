@@ -1685,12 +1685,22 @@ export const createConstraintCommand: Command = {
       description: 'A container id for base/top, a grid id for grid',
     },
     offset: { kind: 'number', label: 'Offset', unit: 'mm', description: 'base/top only' },
+    end: {
+      kind: 'enum',
+      label: 'End',
+      options: ['start', 'end'],
+      description: 'grid only: bind one end of the element, not the whole element',
+    },
   },
   execute(ctx, rawArgs) {
     const args = checkArgs(createConstraintCommand, rawArgs);
     const element = requireElement(ctx.scene, args['element']);
     const kind = args['kind'] as DatumConstraint['kind'];
     const targetId = text(args['target']);
+    const end = args['end'] as DatumConstraint['end'];
+    if (end !== undefined && kind !== 'grid') {
+      throw new CommandFailure('INVALID_ARGS', `end binds a grid constraint only, not ${kind}`);
+    }
     const target = constraintTarget(ctx, kind, targetId);
     const offset = args['offset'] as number | undefined;
     const constraint: DatumConstraint = {
@@ -1699,6 +1709,7 @@ export const createConstraintCommand: Command = {
       kind,
       target,
       ...(offset === undefined ? {} : { offset }),
+      ...(end === undefined ? {} : { end }),
     };
     if (
       kind === 'grid' &&

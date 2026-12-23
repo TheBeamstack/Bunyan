@@ -42,6 +42,7 @@ import {
   hostedBy,
   sketchConstraintsOf,
 } from './scene.js';
+import { gridPointsOf } from './gridpoints.js';
 import { resolveJoins } from './joins.js';
 import type { Scene } from './scene.js';
 import { solveSketch as runSketchSolve } from './sketch.js';
@@ -592,6 +593,7 @@ function contextFor(
   // reads scalars and never touches the scene — the recipe→solids one-way street (D19) is preserved.
   const datums = datumElevations(scene, element.id);
   const gridPoint = gridPointOf(scene, element.id);
+  const gridPoints = gridPointsOf(scene, element.id);
   // ⚠ THE WALL JOINS (0c), resolved from the scene to plane cap-lines here so the Type reads scalars and
   // never touches the scene (the 0b move). Empty for a plain wall or a non-wall element — the optional
   // field stays absent then, so nothing but a joined wall ever sees it.
@@ -609,6 +611,7 @@ function contextFor(
     ...(datums.base === undefined ? {} : { baseElevation: datums.base }),
     ...(datums.top === undefined ? {} : { topElevation: datums.top }),
     ...(gridPoint === undefined ? {} : { gridPoint }),
+    ...(gridPoints === undefined ? {} : { gridPoints }),
     ...(joins.length === 0 ? {} : { joins }),
     // ⚠ `other` only when a Type declares none AND builds an unstyled part — an honest "nobody said",
     // never a guess at the trade. D45: never inferred from the material.

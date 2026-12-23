@@ -349,6 +349,11 @@ export interface DatumConstraint {
    * `top` + 1100, a footing is `base` − 300 (P5_step0b_design.md §2, Finding 1). Unused for `grid`.
    */
   readonly offset?: number;
+  /**
+   * `grid` only: binds one end of the element (`BuildContext.gridPoints`) instead of the whole element
+   * (`gridPoint`). Absent binds the whole element (linear-member design §3 b, D-20261219-02).
+   */
+  readonly end?: 'start' | 'end';
 }
 
 /** ⚠ NARROW BEFORE YOU REACH FOR `.target`. A `DatumConstraint` binds to a scene datum; a sketch one does not. */

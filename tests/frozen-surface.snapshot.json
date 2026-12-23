@@ -125,7 +125,7 @@
       "type ConstraintId": "f232d15d2d5c9ffd",
       "type ConstraintTarget": "35310b143cf507cd",
       "type Constraint": "c489760cfe2c707b",
-      "interface DatumConstraint": "4778b562137dd1d4",
+      "interface DatumConstraint": "e9901fb263221f72",
       "function isDatumConstraint": "dbd08ced5f58d764",
       "interface JoinConstraint": "7b8174ba175f43f3",
       "function isJoinConstraint": "bc8aa5afe0fdca4c",
@@ -164,7 +164,7 @@
       "function elementsConstrainedToLevel": "6895bfc7404696bd",
       "function elementsConstrainedToGrid": "bb7732fefd52a4c6",
       "function datumElevations": "75f1e0a9ca1b3dd7",
-      "function gridPointOf": "0ad078a75d438890"
+      "function gridPointOf": "6e40135e2f0f6989"
     },
     "packages/document/src/schema.ts": {
       "type ParamKind": "3886e7b7e5f7a358",
@@ -178,7 +178,7 @@
     "packages/document/src/types.ts": {
       "interface CapLine": "82f8febabfc12bf8",
       "interface ResolvedJoin": "3893975323e77840",
-      "interface BuildContext": "47c9566a6bf2de9b",
+      "interface BuildContext": "9804efebdcaa1d4c",
       "interface BuiltPart": "2d4128ab43ac73ba",
       "interface BuiltVoid": "beafca9663f4e521",
       "interface BuiltChild": "dec4914e246aa5bc",

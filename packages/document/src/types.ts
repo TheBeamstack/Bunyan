@@ -84,6 +84,11 @@ export interface BuildContext {
   readonly topElevation?: number;
   /** The (x, y) intersection of the element's `grid` constraints, if it is grid-placed. */
   readonly gridPoint?: readonly [number, number];
+  /** The (x, y) of each end bound by end-scoped `grid` constraints, resolved as `gridPoint` is. */
+  readonly gridPoints?: {
+    readonly start?: readonly [number, number];
+    readonly end?: readonly [number, number];
+  };
   /**
    * ⚠ THE WALL-TO-WALL JOINS on THIS element (D50 step 0c, `P5_step0c_design.md` §5), resolved by the
    * engine from the scene into plane geometry — so a Type reads scalars and never touches the scene (the
