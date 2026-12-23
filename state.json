@@ -1141,6 +1141,13 @@
    "id": "N-2",
    "text": "T-100/PR #178: owner answered D-20261219-01 beam-plan (design §7 A) and D-20261219-02 grid-ends (§3 b, owner-gated: DatumConstraint end + BuildContext gridPoints). Rule both in the design; the grid-ends rows' PRs wait on the owner's merge.",
    "to": "zayd"
+  },
+  {
+   "at": "2026-12-23T16:07Z",
+   "by": "zayd",
+   "id": "N-3",
+   "text": "B-20261223-01 needs a code push on PR #182, but T-103 is in review, so agent_finish.py admits zayd only the R86 sync (held_sync, agent_finish.py:700). Send it back: agent_finish.py --seat hmdnah T-103 --review --changes; zayd then performs the ticket.",
+   "to": "hmdnah"
   }
  ],
  "board_read": {
