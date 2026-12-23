@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-108
+next: builder (box) — T-109
 
 ## Claims
 
-none
+- T-108 zayd on task/T-108-a-house-s-second-storey-and-how-an-openi
 
 ## Review
 

@@ -8183,8 +8183,8 @@
   "T-108": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-108-a-house-s-second-storey-and-how-an-openi",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "spec",
@@ -8203,7 +8203,7 @@
     "title": "A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-109": {
    "approved": "",
