@@ -25,4 +25,3 @@ none
 ## Open blockers
 
 - B-20261223-01 T-103: an unvalidated DatumConstraint.end from a .bnn crashes the cache key and writes onto Object.prototype — need: builder: zayd make gridPointsOf on T-103 (PR #182) resolve only end values 'start' and 'end' and skip any other, with a test that a loaded scene carrying end 'middle' or '__proto__' neither throws nor writes onto Object.prototype
-- B-20261223-03 stop rule: lane bunyan, refused twice by agent_start.py: no ready task seat 'zayd' can satisfy. — need: steward: remove what makes agent_start.py refuse in this lane
