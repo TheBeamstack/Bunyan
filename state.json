@@ -1135,6 +1135,16 @@
    "opened": "2026-12-23T16:07Z",
    "scope": "item",
    "title": "stop rule: lane bunyan, refused twice by state.py: --milestone M-bunyan-11 is not an approved milestone of docs/MILESTONES.toml (R92)."
+  },
+  "B-20261223-03": {
+   "by": "stop-rule",
+   "cleared": "-",
+   "item": "lane bunyan",
+   "key": "5668ab49a32e",
+   "need": "steward: remove what makes agent_start.py refuse in this lane",
+   "opened": "2026-12-23T16:07Z",
+   "scope": "item",
+   "title": "stop rule: lane bunyan, refused twice by agent_start.py: no ready task seat 'zayd' can satisfy."
   }
  },
  "board": [
