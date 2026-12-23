@@ -8142,7 +8142,7 @@
     "title": "A beam's ends follow the grid intersections they are bound to when a grid moves",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-107": {
    "approved": "hmdnah 2026-12-22T06:03Z",

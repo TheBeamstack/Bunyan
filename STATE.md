@@ -8,7 +8,7 @@ none
 
 ## Review
 
-- T-106 PR #187 by zayd — reviewer (box): PR #187
+none
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-110 — depends on T-106 (review)
+none
 
 ## Open blockers
 
