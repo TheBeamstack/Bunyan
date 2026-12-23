@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #182 — T-103
+next: blocked: depends on T-103 (claimed) — T-106
 
 ## Claims
 
-none
+- T-103 zayd on task/T-103-a-grid-binding-can-name-one-end-of-an-el
 
 ## Review
 
-- T-103 PR #182 by zayd — reviewer (box): PR #182
+none
 
 ## Awaiting approval (R93)
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-106 — depends on T-103 (review)
+- T-106 — depends on T-103 (claimed)
 
 ## Open blockers
 

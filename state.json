@@ -8041,7 +8041,7 @@
     "title": "A grid binding can name one end of an element, and the engine resolves each bound end's point",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "claimed"
   },
   "T-104": {
    "approved": "",
