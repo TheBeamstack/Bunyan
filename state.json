@@ -1116,7 +1116,7 @@
   },
   "B-20261223-01": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-23T16:32Z",
    "evidence": "a throwaway vitest that saves a doc via saveBnn, loads it via loadBnn, sets end on its grid constraint and calls cacheInputKeys: end 'middle' throws TypeError, end '__proto__' leaves ({}).x === 2000 (2 passed, hmdnah step 1 at 04c4d88)",
    "item": "T-103",
    "key": "t103-end-unvalidated",
