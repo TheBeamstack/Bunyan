@@ -20,6 +20,7 @@
  */
 
 import type { DocumentContext, ElementId } from '@bunyan/document';
+import { SECTION_LIBRARY } from '@bunyan/types';
 
 /** The demo wall style — three layers, so an element is visibly its PARTS (D30) and disciplines differ. */
 export const DEMO_STYLE_ID = 'EXT-315';
@@ -30,6 +31,8 @@ export const DEFAULT_WALL_HEIGHT_MM = 2800;
 
 /** The Type the opening tool hosts on a clicked face — the real `core.opening` (leaf + frame, ⓙ). */
 export const OPENING_TYPE_ID = 'core.opening';
+/** The Type every column and beam is created as (D32). */
+export const LINEAR_MEMBER_TYPE_ID = 'core.linearMember';
 /**
  * The opening the tool places before anyone edits it in the property panel: a standard single door.
  *
@@ -354,6 +357,131 @@ export async function seedSlabHouse(doc: DocumentContext): Promise<SlabHouse> {
       name: 'Section A (looking east)',
       direction: [1, 0, 0],
       origin: [15000, 14000, 1200],
+    }),
+  };
+}
+
+/** What `seedFrameHouse` authored, by id. */
+export interface FrameHouse {
+  /** The four columns, keyed by grid intersection. */
+  readonly columns: Readonly<Record<'A1' | 'A2' | 'B1' | 'B2', ElementId>>;
+  /** The four L01 beams, keyed by the two intersections they span. */
+  readonly beams: Readonly<Record<'A1-B1' | 'A2-B2' | 'A1-A2' | 'B1-B2', ElementId>>;
+  readonly floorPlanId: string;
+  readonly beamPlanId: string;
+  readonly elevationId: string;
+}
+
+/**
+ * The frame fixture house (T-104, `P5_step3_linear_member_design.md` §7 A): grids A, B (along y, at
+ * x = 10000, 16000) and 1, 2 (along x, at y = 10000, 15000), an HEA200 column on each intersection from
+ * L00 to L01, and four IPE300 beams on L01 between them, their ends authored points. The floor plan cuts
+ * at 1200 and draws the columns only (§0 M3, M6); the beam plan cuts at L01 - 100, inside the beam depth
+ * (§0 M7); the elevation's origin lies on grid A, so the frame on A is cut (§0 M8).
+ */
+export async function seedFrameHouse(doc: DocumentContext): Promise<FrameHouse> {
+  await doc.execute('core.createMaterial', {
+    id: 'steel',
+    name: 'Structural steel S355',
+    category: 'steel',
+    density: 7850,
+  });
+  // Copied from the shipped library (§4 catalogue c), so the file carries every section it uses.
+  for (const sectionId of ['HEA200', 'IPE300']) {
+    const section = SECTION_LIBRARY.find((s) => s.id === sectionId)!;
+    await doc.execute('core.createSection', { ...section });
+    await doc.execute('core.createStyle', {
+      id: sectionId,
+      name: section.name,
+      typeId: LINEAR_MEMBER_TYPE_ID,
+      sectionId,
+      params: { materialId: 'steel' },
+    });
+  }
+  for (const [id, elevation] of [
+    ['L00', 0],
+    ['L01', 3000],
+  ] as const) {
+    await doc.execute('core.createContainer', {
+      id,
+      kind: 'level',
+      name: `Level ${id.slice(1)}`,
+      elevation,
+    });
+  }
+  const grids = { A: 10000, B: 16000, '1': 10000, '2': 15000 } as const;
+  for (const [id, axis] of [
+    ['A', 'y'],
+    ['B', 'y'],
+    ['1', 'x'],
+    ['2', 'x'],
+  ] as const) {
+    await doc.execute('core.createGrid', { id, name: id, axis, offset: grids[id] });
+  }
+
+  const point = (at: string): [number, number] => [
+    grids[at[0] as 'A' | 'B'],
+    grids[at[1] as '1' | '2'],
+  ];
+  const create = async (args: Record<string, unknown>): Promise<ElementId> =>
+    (await doc.execute('core.createElement', { typeId: LINEAR_MEMBER_TYPE_ID, ...args }))
+      .changes[0]!.id;
+  const column = (at: string): Promise<ElementId> =>
+    create({
+      styleId: 'HEA200',
+      name: `Column ${at}`,
+      containerId: 'L00',
+      baseLevel: 'L00',
+      topLevel: 'L01',
+      gridRefs: [at[0], at[1]],
+      params: { role: 'column', at: point(at) },
+    });
+  const beam = (span: string): Promise<ElementId> => {
+    const [from, to] = span.split('-') as [string, string];
+    return create({
+      styleId: 'IPE300',
+      name: `Beam ${span}`,
+      containerId: 'L01',
+      ifcClass: 'IfcBeam',
+      params: { role: 'beam', start: point(from), end: point(to) },
+    });
+  };
+
+  const columns = {
+    A1: await column('A1'),
+    A2: await column('A2'),
+    B1: await column('B1'),
+    B2: await column('B2'),
+  };
+  const beams = {
+    'A1-B1': await beam('A1-B1'),
+    'A2-B2': await beam('A2-B2'),
+    'A1-A2': await beam('A1-A2'),
+    'B1-B2': await beam('B1-B2'),
+  };
+
+  const view = async (params: Record<string, unknown>): Promise<string> =>
+    (await doc.execute('core.createView', { scale: 100, ...params })).changes[0]!.id;
+  return {
+    columns,
+    beams,
+    floorPlanId: await view({
+      kind: 'plan',
+      name: 'Level 00 Plan',
+      levelId: 'L00',
+      cutHeight: 1200,
+    }),
+    beamPlanId: await view({
+      kind: 'plan',
+      name: 'Level 01 Beam Plan',
+      levelId: 'L01',
+      cutHeight: -100,
+    }),
+    elevationId: await view({
+      kind: 'elevation',
+      name: 'Grid A (looking east)',
+      direction: [1, 0, 0],
+      origin: [grids.A, 12500, 1500],
     }),
   };
 }
