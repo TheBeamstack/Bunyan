@@ -4,11 +4,11 @@ next: builder (box) — T-108
 
 ## Claims
 
-- T-106 zayd on task/T-106-a-beam-s-ends-follow-the-grid-intersecti
+none
 
 ## Review
 
-none
+- T-106 PR #187 by zayd — reviewer (box): PR #187
 
 ## Awaiting approval (R93)
 
