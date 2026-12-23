@@ -1125,6 +1125,16 @@
    "scope": "item",
    "title": "T-103: an unvalidated DatumConstraint.end from a .bnn crashes the cache key and writes onto Object.prototype",
    "why": "gridPointsOf (packages/document/src/gridpoints.ts:22-23) indexes axes[c.end] with the raw end field, and loadBnn (bnn.ts:304-345) checks only that constraints is an object, so a sent .bnn whose grid constraint carries end 'middle' throws a raw TypeError from cacheInputKeys and the build, and end '__proto__' sets Object.prototype.x to the grid offset"
+  },
+  "B-20261223-02": {
+   "by": "stop-rule",
+   "cleared": "-",
+   "item": "lane bunyan",
+   "key": "bea1c3b1170e",
+   "need": "steward: remove what makes state.py refuse in this lane",
+   "opened": "2026-12-23T16:07Z",
+   "scope": "item",
+   "title": "stop rule: lane bunyan, refused twice by state.py: --milestone M-bunyan-11 is not an approved milestone of docs/MILESTONES.toml (R92)."
   }
  },
  "board": [
