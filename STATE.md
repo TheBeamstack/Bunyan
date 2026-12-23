@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-106
+next: builder (box) — T-108
 
 ## Claims
 
-none
+- T-106 zayd on task/T-106-a-beam-s-ends-follow-the-grid-intersecti
 
 ## Review
 

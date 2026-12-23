@@ -174,7 +174,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-103 | done | A grid binding can name one end of an element, and the engine resolves each bound end's point | backend | box | **high** | — |
 | T-104 | done | A small frame house's columns are drawn by every floor plan, its beams by a beam plan, and both by an elevation on a grid axis, redrawn when a grid moves | backend | box | normal | T-101, T-102 |
 | T-105 | done | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
-| T-106 | ready | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
+| T-106 | claimed | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
 | T-107 | done | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
 | T-108 | ready | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
 | T-109 | ready | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |

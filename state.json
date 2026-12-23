@@ -8105,8 +8105,8 @@
   "T-106": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-106-a-beam-s-ends-follow-the-grid-intersecti",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -8131,7 +8131,7 @@
     "title": "A beam's ends follow the grid intersections they are bound to when a grid moves",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-107": {
    "approved": "hmdnah 2026-12-22T06:03Z",
