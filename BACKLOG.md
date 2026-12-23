@@ -177,6 +177,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-106 | blocked | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
 | T-107 | done | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
 | T-108 | ready | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
+| T-109 | ready | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |
 
 ---
 
@@ -1410,6 +1411,18 @@ informational provenance.
 - done-when: no file outside docs/ changes
 - verify: pnpm docs:check
 - depends-on: — · area: spec · machine: box · risk: normal
+- milestone: M-bunyan-11
+
+### T-109 — A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised
+- outcome: apps/web/src/scaffold/seed.ts gains seedStoreyHouse: Levels L00 (0), L01 (3000) and L02 (6000); four EXT walls on L00 spanning L00 to L01 and four on L01 spanning L01 to L02; a door on an L00 wall, a door and a window on L01 walls; a SLAB-280 slab on L01 with a stair void; views by core.createView 'Level 00 Plan' (1200), 'Level 01 Plan' (on L01, 1200), 'Level 01 Slab Plan' (on L01, -140) and one elevation through the house; a real-OCCT test shows what each view draws and that it follows a Level edit
+- implements: docs/contracts/V1.0.0_spec.md §5.1, §5.2 · docs/contracts/core_logic.md §3.2, §3.10 · docs/decisions.md D52, D81 · docs/design/P5_step0b_design.md §6 · docs/design/P5_step0e_design.md §3.1 · docs/design/P5_step3_slab_design.md §2 a, §6 A · apps/web/src/scaffold/seed.ts seedSlabHouse, seedFrameHouse (the pattern)
+- done-when: test-first, red at main: the test seeds seedStoreyHouse and projects each view; Level 00 Plan carries every L00 wall's and door's element id and no L01 element's; Level 01 Plan carries every L01 wall's and opening's id and no L00 element's; Level 01 Slab Plan carries the slab's outline and its void; the elevation carries walls of both storeys and the slab
+- done-when: L00 wall z-bounds are 0..3000 and L01 wall z-bounds are 3000..6000, with no height param on any wall
+- done-when: core.updateContainer raising L01 to 3300 gives L00 walls at 0..3300, L01 walls at 3300..6000 and the slab top at 3300; Level 01 Plan still carries every L01 wall; scene views deep-equal before and after; undo restores every bound
+- done-when: revert-verified: authoring the L00 walls with the height fallback instead of topLevel L01 turns the raise assertion red
+- done-when: no [frozen_surface] watched file and no [reseed] source changes; other seeds and every tools/browser-check script are byte-unchanged
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-11
 
 ## Discovered
