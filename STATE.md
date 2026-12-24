@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-113
+next: reviewer (box): PR #188 — T-108
 
 ## Claims
 
-none
+- T-113 zayd on task/T-113-removing-one-of-a-member-s-two-grid-bind
 
 ## Review
 
