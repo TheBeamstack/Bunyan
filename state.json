@@ -8368,7 +8368,7 @@
     "title": "Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
