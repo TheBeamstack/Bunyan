@@ -4588,7 +4588,8 @@
    "harm": "user",
    "id": "disc:15",
    "main": "4b2afdb1df4616c436048c612d2e62e770980ead",
-   "status": "open",
+   "row": "T-112",
+   "status": "row",
    "text": "core.updateConstraint repoints a grid constraint's target without re-running requireMemberGrids, so repointing a beam end's or hosted column's x binding onto a y grid leaves it on two grids of one axis; core.updateGrid changing a bound grid's axis does the same (hmdnah review of PR #191, T-111)",
    "where": "packages/document/src/commands.ts:2259"
   }
@@ -5276,7 +5277,7 @@
    ""
   ]
  ],
- "next_id": 112,
+ "next_id": 113,
  "parked": [],
  "retired": [
   {
@@ -8341,6 +8342,33 @@
     "verify": "pnpm verify"
    },
    "status": "done"
+  },
+  "T-112": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-111",
+    "done_when": [
+     "test-first, real OCCT, red at main: a beam whose start is bound to grids A (x) and 1 (y); core.updateConstraint repointing its x binding from A to y grid 2 is refused INVALID_ARGS, the scene and the undo stack unchanged, while repointing it to x grid B succeeds",
+     "core.updateGrid changing grid A's axis to y while a beam end or hosted column is bound to A and 1 is refused INVALID_ARGS; changing the axis of a grid no member is bound to still succeeds",
+     "the same refusals hold for a hosted column bound to A and 1",
+     "revert-verified: removing either re-check turns its refusal assertion red",
+     "every existing updateGrid, updateConstraint, T-106, T-110 and T-111 test is unchanged and green; no [frozen_surface] watched file changes"
+    ],
+    "from": "disc:15",
+    "implements": "docs/design/P5_step3_linear_member_design.md §2, §3 b · docs/design/P5_step0e_design.md §2, §3.2 · packages/document/src/commands.ts updateConstraint, updateGrid, requireMemberGrids, requireRetargetedMemberGrids · tests/grid-retarget-t111.test.ts (the pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "outcome": "core.updateConstraint repointing a grid target and core.updateGrid changing a bound grid's axis both re-check every affected beam end and hosted column against requireMemberGrids, so an edit that would leave a member on two grids of one axis is refused with INVALID_ARGS and the scene is left unchanged",
+    "risk": "normal",
+    "title": "Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1
