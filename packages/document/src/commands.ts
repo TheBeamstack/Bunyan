@@ -2400,6 +2400,27 @@ function droppedGridBindings(scene: Scene, gridId: string): readonly DatumConstr
   );
 }
 
+/**
+ * A retargeted `deleteGrid` repoints grid constraints (`gridReferrers`), so each linear member it touches is
+ * re-checked as it will stand: a retarget onto a grid parallel to the member's other one is refused (T-111).
+ */
+function requireRetargetedMemberGrids(scene: Scene, repoints: readonly SceneChange[]): void {
+  const after = new Map(
+    repoints.flatMap((r) => (r.after === undefined ? [] : [[r.id, r.after as DatumConstraint]])),
+  );
+  const elements = new Set([...after.values()].map((c) => c.element));
+  for (const elementId of elements) {
+    const element = scene.elements[elementId];
+    if (element?.typeId !== LINEAR_MEMBER) continue;
+    requireMemberGrids(
+      scene,
+      elementId,
+      element.params['role'],
+      constraintsOf(scene, elementId).map((c) => after.get(c.id) ?? c),
+    );
+  }
+}
+
 export const deleteGridCommand: Command = {
   id: 'core.deleteGrid',
   label: 'Delete grid',
@@ -2415,6 +2436,7 @@ export const deleteGridCommand: Command = {
     const before = ctx.scene.grids[id];
     if (before === undefined) throw new CommandFailure('NOT_FOUND', `unknown grid "${id}"`);
     const extra = guardReferences(`grid "${id}"`, gridReferrers(ctx.scene, id), args);
+    requireRetargetedMemberGrids(ctx.scene, extra);
     const dropped = extra.length === 0 ? droppedGridBindings(ctx.scene, id) : [];
     return ctx.edit(
       `Delete grid ${before.name}`,
