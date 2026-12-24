@@ -4,11 +4,12 @@ next: reviewer (box): PR #188 — T-108
 
 ## Claims
 
-- T-112 zayd on task/T-112-repointing-a-grid-constraint-or-changing
+none
 
 ## Review
 
 - T-108 PR #188 by zayd — reviewer (box): PR #188
+- T-112 PR #192 by zayd — reviewer (box): PR #192
 
 ## Awaiting approval (R93)
 

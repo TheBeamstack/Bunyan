@@ -8348,7 +8348,7 @@
    "blockers": [],
    "branch": "task/T-112-repointing-a-grid-constraint-or-changing",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 192,
    "spec": {
     "area": "backend",
     "depends_on": "T-111",
@@ -8368,7 +8368,7 @@
     "title": "Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
