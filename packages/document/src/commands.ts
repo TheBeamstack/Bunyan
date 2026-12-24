@@ -2379,16 +2379,16 @@ export const deleteContainerCommand: Command = {
 };
 
 /**
- * An acknowledged `deleteGrid` drops every end binding it breaks whole: each end-scoped constraint on the
- * grid and its sibling on the same end. Kept, the sibling alone would resolve the end to its own axis and
- * 0 (`gridPointsOf`); dropped, the end falls back to its authored point (linear-member design §3 b).
+ * An acknowledged `deleteGrid` drops every binding it breaks whole: each grid constraint on the grid and
+ * its sibling on the same end, or on the whole element when unscoped. Kept, the sibling alone would
+ * resolve the point to its own axis and 0 (`gridPointsOf`, `gridPointOf`); dropped, the end or member
+ * falls back to its authored point (linear-member design §3 b, T-110).
  */
-function droppedEndBindings(scene: Scene, gridId: string): readonly DatumConstraint[] {
+function droppedGridBindings(scene: Scene, gridId: string): readonly DatumConstraint[] {
   const broken = Object.values(scene.constraints).filter(
     (c): c is DatumConstraint =>
       isDatumConstraint(c) &&
       c.kind === 'grid' &&
-      c.end !== undefined &&
       c.target.kind === 'grid' &&
       c.target.id === gridId,
   );
@@ -2415,7 +2415,7 @@ export const deleteGridCommand: Command = {
     const before = ctx.scene.grids[id];
     if (before === undefined) throw new CommandFailure('NOT_FOUND', `unknown grid "${id}"`);
     const extra = guardReferences(`grid "${id}"`, gridReferrers(ctx.scene, id), args);
-    const dropped = extra.length === 0 ? droppedEndBindings(ctx.scene, id) : [];
+    const dropped = extra.length === 0 ? droppedGridBindings(ctx.scene, id) : [];
     return ctx.edit(
       `Delete grid ${before.name}`,
       [
