@@ -181,6 +181,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-110 | done | A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0 | backend | box | normal | T-106 |
 | T-111 | done | A grid deleted with retargetMap leaves every member still bound to one x and one y grid | backend | box | normal | T-110 |
 | T-112 | done | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
+| T-113 | ready | Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0 | backend | box | normal | T-112 |
 
 ---
 
@@ -1465,6 +1466,19 @@ informational provenance.
 - milestone: M-bunyan-10
 - from: disc:15
 
+### T-113 — Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0
+- outcome: core.deleteConstraint removing one grid binding of a hosted column, or of one beam end, drops that member's or end's surviving grid binding in the same edit, as T-110 does for deleteGrid, so gridPointOf/gridPointsOf fall back to the authored placement instead of putting the missing coordinate at 0
+- implements: docs/design/P5_step0e_design.md §2, §3.2 · docs/design/P5_step3_linear_member_design.md §2, §3 b · packages/document/src/commands.ts deleteConstraint, requireMemberGrids, droppedGridBindings · packages/document/src/scene.ts gridPointOf, gridPointsOf · tests/column-grid-delete-t110.test.ts (the pattern)
+- done-when: test-first, real OCCT, red at main: a column bound to grids A and 1 with authored at [500, 10000]; core.deleteConstraint on its A binding leaves it with no grid binding and its built axis at [500, 10000], not [0, 10000]
+- done-when: the same holds for a beam start bound to A and 1: removing one binding drops the other start binding, leaves the end's bindings intact, and the start stands at its authored point
+- done-when: undo restores both bindings and the grid-placed position in one step
+- done-when: revert-verified: keeping the surviving binding turns the placement assertion red
+- done-when: removing a non-grid datum binding (base/top) is unchanged; every existing deleteConstraint, T-106, T-110, T-111 and T-112 test is unchanged and green; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: T-112 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-10
+- from: disc:16
+
 ## Discovered
 
 _(unplanned findings; never claimed in the same turn that found them, per `AGENTS.md §3`. Each line: the
@@ -1606,4 +1620,4 @@ green · 96 files` committed and `907 · 95` on an uncommitted regen, the latter
 - 2026-12-23 disc:13 row T-110 packages/document/src/commands.ts — An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not. (harm: user, by zayd)
 - 2026-12-23 disc:14 row T-111 packages/document/src/commands.ts:2287 — Deleting a grid with retargetMap repoints a beam end's or hosted column's grid binding without re-running requireMemberGrids: retargetMap {1:'A'} on grid 1 leaves a beam end bound to two y grids (hmdnah review of PR #187, T-106) (harm: user, by brahim)
 - 2026-12-24 disc:15 row T-112 packages/document/src/commands.ts:2259 — core.updateConstraint repoints a grid constraint's target without re-running requireMemberGrids, so repointing a beam end's or hosted column's x binding onto a y grid leaves it on two grids of one axis; core.updateGrid changing a bound grid's axis does the same (hmdnah review of PR #191, T-111) (harm: user, by hmdnah)
-- 2026-12-24 disc:16 open packages/document/src/commands.ts:1783 — core.deleteConstraint removes one of a hosted column's (or a beam end's) two grid bindings without re-running requireMemberGrids, leaving a single-axis binding that gridPointOf/gridPointsOf place with the missing coordinate silently at 0 (hmdnah review of PR #192, T-112) (harm: user, by hmdnah)
+- 2026-12-24 disc:16 row T-113 packages/document/src/commands.ts:1783 — core.deleteConstraint removes one of a hosted column's (or a beam end's) two grid bindings without re-running requireMemberGrids, leaving a single-axis binding that gridPointOf/gridPointsOf place with the missing coordinate silently at 0 (hmdnah review of PR #192, T-112) (harm: user, by hmdnah)

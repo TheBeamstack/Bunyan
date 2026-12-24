@@ -4599,7 +4599,8 @@
    "harm": "user",
    "id": "disc:16",
    "main": "e32bb39170edccfaf73574acf3b42973adef516b",
-   "status": "open",
+   "row": "T-113",
+   "status": "row",
    "text": "core.deleteConstraint removes one of a hosted column's (or a beam end's) two grid bindings without re-running requireMemberGrids, leaving a single-axis binding that gridPointOf/gridPointsOf place with the missing coordinate silently at 0 (hmdnah review of PR #192, T-112)",
    "where": "packages/document/src/commands.ts:1783"
   }
@@ -5287,7 +5288,7 @@
    ""
   ]
  ],
- "next_id": 113,
+ "next_id": 114,
  "parked": [],
  "retired": [
   {
@@ -8379,6 +8380,33 @@
     "verify": "pnpm verify"
    },
    "status": "done"
+  },
+  "T-113": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-112",
+    "done_when": [
+     "test-first, real OCCT, red at main: a column bound to grids A and 1 with authored at [500, 10000]; core.deleteConstraint on its A binding leaves it with no grid binding and its built axis at [500, 10000], not [0, 10000]",
+     "the same holds for a beam start bound to A and 1: removing one binding drops the other start binding, leaves the end's bindings intact, and the start stands at its authored point",
+     "undo restores both bindings and the grid-placed position in one step",
+     "revert-verified: keeping the surviving binding turns the placement assertion red",
+     "removing a non-grid datum binding (base/top) is unchanged; every existing deleteConstraint, T-106, T-110, T-111 and T-112 test is unchanged and green; no [frozen_surface] watched file changes"
+    ],
+    "from": "disc:16",
+    "implements": "docs/design/P5_step0e_design.md §2, §3.2 · docs/design/P5_step3_linear_member_design.md §2, §3 b · packages/document/src/commands.ts deleteConstraint, requireMemberGrids, droppedGridBindings · packages/document/src/scene.ts gridPointOf, gridPointsOf · tests/column-grid-delete-t110.test.ts (the pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "outcome": "core.deleteConstraint removing one grid binding of a hosted column, or of one beam end, drops that member's or end's surviving grid binding in the same edit, as T-110 does for deleteGrid, so gridPointOf/gridPointsOf fall back to the authored placement instead of putting the missing coordinate at 0",
+    "risk": "normal",
+    "title": "Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1
