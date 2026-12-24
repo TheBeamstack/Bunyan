@@ -8284,7 +8284,7 @@
    "blockers": [],
    "branch": "task/T-110-a-column-whose-grid-is-deleted-with-ackn",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 190,
    "spec": {
     "area": "backend",
     "depends_on": "T-106",
@@ -8303,7 +8303,7 @@
     "title": "A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
