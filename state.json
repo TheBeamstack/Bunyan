@@ -4577,7 +4577,8 @@
    "harm": "user",
    "id": "disc:14",
    "main": "74ad36e274adfc57be00ba12a28e291b8d4e04ba",
-   "status": "open",
+   "row": "T-111",
+   "status": "row",
    "text": "Deleting a grid with retargetMap repoints a beam end's or hosted column's grid binding without re-running requireMemberGrids: retargetMap {1:'A'} on grid 1 leaves a beam end bound to two y grids (hmdnah review of PR #187, T-106)",
    "where": "packages/document/src/commands.ts:2287"
   }
@@ -5265,7 +5266,7 @@
    ""
   ]
  ],
- "next_id": 111,
+ "next_id": 112,
  "parked": [],
  "retired": [
   {
@@ -8304,6 +8305,32 @@
     "verify": "pnpm verify"
    },
    "status": "done"
+  },
+  "T-111": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-110",
+    "done_when": [
+     "test-first, real OCCT, red at main: a beam whose start is bound to grids A and 1, and grid 2 on the same axis as 1; core.deleteGrid 1 with retargetMap {1: '2'} keeps the start on A and 2, while core.deleteGrid A with retargetMap {A: '2'} is refused INVALID_ARGS, the scene and the undo stack unchanged",
+     "the same refusal holds for a hosted column bound to A and 1",
+     "revert-verified: removing the re-check turns the refusal assertion red",
+     "every existing deleteGrid, T-106 and T-110 test is unchanged and green; no [frozen_surface] watched file changes"
+    ],
+    "from": "disc:14",
+    "implements": "docs/design/P5_step3_linear_member_design.md §2, §3 b · docs/design/P5_step0e_design.md §2, §3.2 · packages/document/src/commands.ts deleteGrid, requireMemberGrids, droppedGridBindings · tests/beam-grid-ends-t106.test.ts, tests/column-grid-delete-t110.test.ts (the patterns)",
+    "machine": "box",
+    "milestone": "M-bunyan-10",
+    "outcome": "core.deleteGrid with retargetMap re-checks every member whose grid binding it repoints against requireMemberGrids, so a retarget that would bind a beam end or a hosted column to two grids on one axis is refused with INVALID_ARGS and the scene is left unchanged",
+    "risk": "normal",
+    "title": "A grid deleted with retargetMap leaves every member still bound to one x and one y grid",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1

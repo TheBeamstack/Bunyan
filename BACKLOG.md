@@ -179,6 +179,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-108 | review | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
 | T-109 | done | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |
 | T-110 | done | A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0 | backend | box | normal | T-106 |
+| T-111 | ready | A grid deleted with retargetMap leaves every member still bound to one x and one y grid | backend | box | normal | T-110 |
 
 ---
 
@@ -1438,6 +1439,18 @@ informational provenance.
 - milestone: M-bunyan-10
 - from: disc:13
 
+### T-111 — A grid deleted with retargetMap leaves every member still bound to one x and one y grid
+- outcome: core.deleteGrid with retargetMap re-checks every member whose grid binding it repoints against requireMemberGrids, so a retarget that would bind a beam end or a hosted column to two grids on one axis is refused with INVALID_ARGS and the scene is left unchanged
+- implements: docs/design/P5_step3_linear_member_design.md §2, §3 b · docs/design/P5_step0e_design.md §2, §3.2 · packages/document/src/commands.ts deleteGrid, requireMemberGrids, droppedGridBindings · tests/beam-grid-ends-t106.test.ts, tests/column-grid-delete-t110.test.ts (the patterns)
+- done-when: test-first, real OCCT, red at main: a beam whose start is bound to grids A and 1, and grid 2 on the same axis as 1; core.deleteGrid 1 with retargetMap {1: '2'} keeps the start on A and 2, while core.deleteGrid A with retargetMap {A: '2'} is refused INVALID_ARGS, the scene and the undo stack unchanged
+- done-when: the same refusal holds for a hosted column bound to A and 1
+- done-when: revert-verified: removing the re-check turns the refusal assertion red
+- done-when: every existing deleteGrid, T-106 and T-110 test is unchanged and green; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: T-110 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-10
+- from: disc:14
+
 ## Discovered
 
 _(unplanned findings; never claimed in the same turn that found them, per `AGENTS.md §3`. Each line: the
@@ -1577,4 +1590,4 @@ green · 96 files` committed and `907 · 95` on an uncommitted regen, the latter
 - 2026-12-19 disc:11 parked packages/document/src/scene.ts:452 — gridPointOf places a grid-hosted element from axis+offset even when the Grid carries geometry, which entities.ts:265-267 calls a bug; no command authors a geometry grid today, so only a loaded file reaches it (harm: none, by zayd)
 - 2026-12-21 disc:12 open packages/document/src/scene.ts:330 — core.deleteMaterial is not guarded for a material named in a style's params.materialId (core.linearMember) or an element's params.materialId (core.curtainwall): stylesUsingMaterial reads only style.layers, so deleting it succeeds silently and the part's mass goes absent (measured by a temp vitest probe in the T-101 review: deleteMaterial 'steel' -> ok, quantities mass undefined) (harm: user, by hmdnah)
 - 2026-12-23 disc:13 row T-110 packages/document/src/commands.ts — An acknowledged core.deleteGrid of one of a column's two grids leaves the other binding, so gridPointOf places the column at [0, y] (or [x, 0]), not its authored at: probe gave [0,10000] for a member on A/1 after deleting A. T-106 drops a beam's broken end binding whole; whole-element bindings are not. (harm: user, by zayd)
-- 2026-12-23 disc:14 open packages/document/src/commands.ts:2287 — Deleting a grid with retargetMap repoints a beam end's or hosted column's grid binding without re-running requireMemberGrids: retargetMap {1:'A'} on grid 1 leaves a beam end bound to two y grids (hmdnah review of PR #187, T-106) (harm: user, by brahim)
+- 2026-12-23 disc:14 row T-111 packages/document/src/commands.ts:2287 — Deleting a grid with retargetMap repoints a beam end's or hosted column's grid binding without re-running requireMemberGrids: retargetMap {1:'A'} on grid 1 leaves a beam end bound to two y grids (hmdnah review of PR #187, T-106) (harm: user, by brahim)
