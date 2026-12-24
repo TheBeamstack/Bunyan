@@ -4581,6 +4581,16 @@
    "status": "row",
    "text": "Deleting a grid with retargetMap repoints a beam end's or hosted column's grid binding without re-running requireMemberGrids: retargetMap {1:'A'} on grid 1 leaves a beam end bound to two y grids (hmdnah review of PR #187, T-106)",
    "where": "packages/document/src/commands.ts:2287"
+  },
+  {
+   "at": "2026-12-24T02:30Z",
+   "by": "hmdnah",
+   "harm": "user",
+   "id": "disc:15",
+   "main": "4b2afdb1df4616c436048c612d2e62e770980ead",
+   "status": "open",
+   "text": "core.updateConstraint repoints a grid constraint's target without re-running requireMemberGrids, so repointing a beam end's or hosted column's x binding onto a y grid leaves it on two grids of one axis; core.updateGrid changing a bound grid's axis does the same (hmdnah review of PR #191, T-111)",
+   "where": "packages/document/src/commands.ts:2259"
   }
  ],
  "lane": "Bunyan",
