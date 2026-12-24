@@ -3922,6 +3922,59 @@
    ],
    "title": "How a door holds its height when its wall grows"
   },
+  "D-20261224-01": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-24T06:14Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "queue"
+    ],
+    [
+     "asks",
+     "whether the steward cuts the M-bunyan-11 rows that do not depend on the opening datum now, or the box builder idles until you answer D-20261223-01; a follow-up to D-20261222-02, which started M-bunyan-11"
+    ],
+    [
+     "context",
+     "No Bunyan row can be claimed on the box: T-113 merged today as PR #193, M-bunyan-11's design row T-108 (PR #188) waits on your choice in D-20261223-01 of how a door's height is measured, and T-023 needs the pc. Much of the upper storey does not depend on that choice: a second Level carrying its own walls, a plan for each level, and walls whose height follows a raised Level. cut-independent: the steward cuts those rows from the design next cycle and the box builder starts on them; rows about openings wait for your answer. wait: the box builds nothing until D-20261223-01 is answered."
+    ],
+    [
+     "options",
+     "cut-independent | wait"
+    ],
+    [
+     "default-if-silent",
+     "cut-independent"
+    ],
+    [
+     "expires",
+     "2027-01-28"
+    ],
+    [
+     "sends",
+     "2027-01-04"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 covers proposing an unapproved milestone, and M-bunyan-11 is already approved; none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
+     "-"
+    ]
+   ],
+   "title": "What the box builder builds while M-bunyan-11's opening datum waits on you"
+  },
   "P-20261118-01": {
    "fields": [
     [
