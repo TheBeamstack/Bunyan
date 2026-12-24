@@ -2163,6 +2163,7 @@ export const updateGridCommand: Command = {
       ...(args['axis'] === undefined ? {} : { axis: args['axis'] as Grid['axis'] }),
       ...(args['offset'] === undefined ? {} : { offset: num(args['offset']) }),
     };
+    if (after.axis !== before.axis) requireRegriddedMemberGrids(ctx.scene, after);
     return ctx.edit(`Edit grid ${after.name}`, [{ collection: 'grids', id, before, after }], []);
   },
 };
@@ -2276,11 +2277,9 @@ export const updateConstraintCommand: Command = {
       target,
       ...(args['offset'] === undefined ? {} : { offset: num(args['offset']) }),
     };
-    return ctx.edit(
-      `Edit constraint ${id}`,
-      [{ collection: 'constraints', id, before, after }],
-      [before.element],
-    );
+    const change: SceneChange = { collection: 'constraints', id, before, after };
+    if (before.kind === 'grid') requireRetargetedMemberGrids(ctx.scene, [change]);
+    return ctx.edit(`Edit constraint ${id}`, [change], [before.element]);
   },
 };
 
@@ -2401,8 +2400,9 @@ function droppedGridBindings(scene: Scene, gridId: string): readonly DatumConstr
 }
 
 /**
- * A retargeted `deleteGrid` repoints grid constraints (`gridReferrers`), so each linear member it touches is
- * re-checked as it will stand: a retarget onto a grid parallel to the member's other one is refused (T-111).
+ * A retargeted `deleteGrid` or an `updateConstraint` repoints grid constraints, so each linear member it
+ * touches is re-checked as it will stand: a repoint onto a grid parallel to the member's other one is
+ * refused (T-111, T-112).
  */
 function requireRetargetedMemberGrids(scene: Scene, repoints: readonly SceneChange[]): void {
   const after = new Map(
@@ -2417,6 +2417,32 @@ function requireRetargetedMemberGrids(scene: Scene, repoints: readonly SceneChan
       elementId,
       element.params['role'],
       constraintsOf(scene, elementId).map((c) => after.get(c.id) ?? c),
+    );
+  }
+}
+
+/** An `updateGrid` turning `grid`'s axis re-checks every linear member bound to it against its new axis (T-112). */
+function requireRegriddedMemberGrids(scene: Scene, grid: Grid): void {
+  const regridded: Scene = { ...scene, grids: { ...scene.grids, [grid.id]: grid } };
+  const elements = new Set(
+    Object.values(scene.constraints)
+      .filter(
+        (c) =>
+          isDatumConstraint(c) &&
+          c.kind === 'grid' &&
+          c.target.kind === 'grid' &&
+          c.target.id === grid.id,
+      )
+      .map((c) => c.element),
+  );
+  for (const elementId of elements) {
+    const element = scene.elements[elementId];
+    if (element?.typeId !== LINEAR_MEMBER) continue;
+    requireMemberGrids(
+      regridded,
+      elementId,
+      element.params['role'],
+      constraintsOf(scene, elementId),
     );
   }
 }
