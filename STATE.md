@@ -4,11 +4,12 @@ next: reviewer (box): PR #188 — T-108
 
 ## Claims
 
-- T-111 zayd on task/T-111-a-grid-deleted-with-retargetmap-leaves-e
+none
 
 ## Review
 
 - T-108 PR #188 by zayd — reviewer (box): PR #188
+- T-111 PR #191 by zayd — reviewer (box): PR #191
 
 ## Awaiting approval (R93)
 

@@ -8311,7 +8311,7 @@
    "blockers": [],
    "branch": "task/T-111-a-grid-deleted-with-retargetmap-leaves-e",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 191,
    "spec": {
     "area": "backend",
     "depends_on": "T-110",
@@ -8330,7 +8330,7 @@
     "title": "A grid deleted with retargetMap leaves every member still bound to one x and one y grid",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
