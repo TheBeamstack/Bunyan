@@ -8330,7 +8330,7 @@
     "title": "A grid deleted with retargetMap leaves every member still bound to one x and one y grid",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
