@@ -180,7 +180,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-109 | done | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |
 | T-110 | done | A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0 | backend | box | normal | T-106 |
 | T-111 | done | A grid deleted with retargetMap leaves every member still bound to one x and one y grid | backend | box | normal | T-110 |
-| T-112 | ready | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
+| T-112 | claimed | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
 
 ---
 

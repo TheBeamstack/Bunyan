@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-112
+next: reviewer (box): PR #188 — T-108
 
 ## Claims
 
-none
+- T-112 zayd on task/T-112-repointing-a-grid-constraint-or-changing
 
 ## Review
 
