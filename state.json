@@ -4592,6 +4592,16 @@
    "status": "row",
    "text": "core.updateConstraint repoints a grid constraint's target without re-running requireMemberGrids, so repointing a beam end's or hosted column's x binding onto a y grid leaves it on two grids of one axis; core.updateGrid changing a bound grid's axis does the same (hmdnah review of PR #191, T-111)",
    "where": "packages/document/src/commands.ts:2259"
+  },
+  {
+   "at": "2026-12-24T04:01Z",
+   "by": "hmdnah",
+   "harm": "user",
+   "id": "disc:16",
+   "main": "e32bb39170edccfaf73574acf3b42973adef516b",
+   "status": "open",
+   "text": "core.deleteConstraint removes one of a hosted column's (or a beam end's) two grid bindings without re-running requireMemberGrids, leaving a single-axis binding that gridPointOf/gridPointsOf place with the missing coordinate silently at 0 (hmdnah review of PR #192, T-112)",
+   "where": "packages/document/src/commands.ts:1783"
   }
  ],
  "lane": "Bunyan",
