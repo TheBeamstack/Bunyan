@@ -1778,7 +1778,10 @@ export const createConstraintCommand: Command = {
   },
 };
 
-/** Remove a datum binding. The element it drove re-stages (it falls back to its own params). */
+/**
+ * Remove a datum binding. The element it drove re-stages (it falls back to its own params); a grid binding
+ * takes its sibling on the same end with it, so the member stands at its authored point (T-113).
+ */
 export const deleteConstraintCommand: Command = {
   id: 'core.deleteConstraint',
   label: 'Remove constraint',
@@ -1799,9 +1802,11 @@ export const deleteConstraintCommand: Command = {
         `"${id}" is a sketch constraint — remove it with deleteSketchConstraint`,
       );
     }
+    const dropped =
+      constraint.kind === 'grid' ? wholeGridBindings(ctx.scene, [constraint]) : [constraint];
     return ctx.edit(
       `Remove constraint ${id}`,
-      [{ collection: 'constraints', id, before: constraint }],
+      dropped.map((c): SceneChange => ({ collection: 'constraints', id: c.id, before: c })),
       [constraint.element],
     );
   },
@@ -2384,13 +2389,23 @@ export const deleteContainerCommand: Command = {
  * falls back to its authored point (linear-member design §3 b, T-110).
  */
 function droppedGridBindings(scene: Scene, gridId: string): readonly DatumConstraint[] {
-  const broken = Object.values(scene.constraints).filter(
-    (c): c is DatumConstraint =>
-      isDatumConstraint(c) &&
-      c.kind === 'grid' &&
-      c.target.kind === 'grid' &&
-      c.target.id === gridId,
+  return wholeGridBindings(
+    scene,
+    Object.values(scene.constraints).filter(
+      (c): c is DatumConstraint =>
+        isDatumConstraint(c) &&
+        c.kind === 'grid' &&
+        c.target.kind === 'grid' &&
+        c.target.id === gridId,
+    ),
   );
+}
+
+/** Every grid binding sharing an element and an end with one of `broken`, `broken` included. */
+function wholeGridBindings(
+  scene: Scene,
+  broken: readonly DatumConstraint[],
+): readonly DatumConstraint[] {
   return Object.values(scene.constraints).filter(
     (c): c is DatumConstraint =>
       isDatumConstraint(c) &&
