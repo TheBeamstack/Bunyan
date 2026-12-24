@@ -4,11 +4,12 @@ next: reviewer (box): PR #188 — T-108
 
 ## Claims
 
-- T-113 zayd on task/T-113-removing-one-of-a-member-s-two-grid-bind
+none
 
 ## Review
 
 - T-108 PR #188 by zayd — reviewer (box): PR #188
+- T-113 PR #193 by zayd — reviewer (box): PR #193
 
 ## Awaiting approval (R93)
 

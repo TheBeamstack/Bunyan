@@ -8386,7 +8386,7 @@
    "blockers": [],
    "branch": "task/T-113-removing-one-of-a-member-s-two-grid-bind",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 193,
    "spec": {
     "area": "backend",
     "depends_on": "T-112",
@@ -8406,7 +8406,7 @@
     "title": "Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
