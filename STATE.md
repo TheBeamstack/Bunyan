@@ -9,7 +9,6 @@ none
 ## Review
 
 - T-108 PR #188 by zayd — reviewer (box): PR #188
-- T-110 PR #190 by zayd — reviewer (box): PR #190
 
 ## Awaiting approval (R93)
 

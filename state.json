@@ -8303,7 +8303,7 @@
     "title": "A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   }
  },
  "schema": 1
