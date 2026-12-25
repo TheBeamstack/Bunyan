@@ -183,7 +183,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-112 | done | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
 | T-113 | done | Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0 | backend | box | normal | T-112 |
 | T-114 | done | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
-| T-115 | claimed | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-109 |
+| T-115 | review | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-109 |
 | T-116 | blocked | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 
 ---
