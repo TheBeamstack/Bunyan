@@ -1160,7 +1160,7 @@
   },
   "B-20261225-02": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-25T14:08Z",
    "evidence": "gh run view 51786222982 --log-failed; uv run --directory tools/oracle seed-goldens ../../tests/goldens then git diff tests/goldens",
    "item": "T-115",
    "key": "reseed-unchanged",

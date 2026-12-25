@@ -24,4 +24,4 @@ none
 
 ## Open blockers
 
-- B-20261225-02 PR #194 re-seed gate red: goldens touched, no value moved, no trailer — need: builder: zayd, on PR #194 for T-115, push a commit whose message carries a Re-seed-unchanged: trailer stating the oracle goldens do not exercise core.opening, so CI's re-seed gate goes green
+none
