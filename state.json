@@ -8524,8 +8524,8 @@
   "T-115": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-115-an-opening-authored-with-a-sill-height-k",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -8550,7 +8550,7 @@
     "title": "An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-116": {
    "approved": "",

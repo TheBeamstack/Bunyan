@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-115
+next: blocked: depends on T-115 (claimed) — T-116
 
 ## Claims
 
-none
+- T-115 zayd on task/T-115-an-opening-authored-with-a-sill-height-k
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-116 — depends on T-115 (ready)
+- T-116 — depends on T-115 (claimed)
 
 ## Open blockers
 
