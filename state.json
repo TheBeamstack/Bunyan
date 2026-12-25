@@ -8479,7 +8479,16 @@
     "B-20261225-01"
    ],
    "branch": "task/T-114-a-two-storey-house-fixture-stands-on-lev",
-   "holder": "zayd",
+   "delivered": {
+    "at": "2026-12-25T11:55Z",
+    "by": "brahim",
+    "commits": [
+     "01ff5ba26b5016d9a4e7511648cbd820a1233c83"
+    ],
+    "holder": "zayd",
+    "reason": "T-109 (PR #189) already shipped seedStoreyHouse with its per-level views and the L01-raise test; the one missing piece, the ?fixture=storey-house boot, moved to T-116 (B-20261225-01)"
+   },
+   "holder": "",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -8500,7 +8509,7 @@
     "title": "A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "done"
   },
   "T-115": {
    "approved": "",
