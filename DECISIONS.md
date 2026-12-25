@@ -926,7 +926,7 @@
 - default-if-silent: base-offset
 - expires: 2027-01-13
 - sends: 2027-01-04
-- ANSWER:
+- ANSWER: base-offset
 - answered: -
 
 ## D-20261224-01 What the box builder builds while M-bunyan-11's opening datum waits on you
