@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // T-116 (M-bunyan-11): the storey house's plan per level draws only its own storey, its slab plan the L01
-// slab and its void, its elevation both storeys, and the L01 plan and the elevation redraw after an agent
-// raises L01, with no reload and no view re-authored.
+// slab and its void, its elevation both storeys, and the elevation redraws after an agent raises L01,
+// with no reload and no view re-authored.
 //
 //   node tools/browser-check/storey-house.mjs --playwright <playwright-core/index.mjs> \
 //        --browser <chrome binary> [--url http://127.0.0.1:5199/]
@@ -11,8 +11,9 @@
 // Exits 0 only when `?fixture=storey-house` boots with no console error; picking 'Level 00 Plan' and
 // 'Level 01 Plan' in turn draws every wall and opening of that storey by `data-element-id` and none of
 // the other storey's; 'Level 01 Slab Plan' draws the slab's and the void's; the elevation panel draws
-// walls of both storeys; and `core.updateContainer {id: 'L01', elevation: 3300}` changes the Level 01
-// Plan's and the elevation's paths.
+// walls of both storeys; and `core.updateContainer {id: 'L01', elevation: 3300}` changes the elevation's
+// paths while the Level 01 Plan draws only its storey with identical paths (design P5_step3 §5: the
+// plane follows to 4500 through the same 32 curves).
 
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -152,7 +153,7 @@ try {
   await page.evaluate(() =>
     window.bunyan.execute('core.updateContainer', { id: 'L01', elevation: 3300 }),
   );
-  await Promise.all([changes(PLAN, key(l01.paths)), changes(ELEVATION, key(elevation))]);
+  await changes(ELEVATION, key(elevation));
   await page.waitForTimeout(1000);
   const l01After = await drawn(PLAN);
   const elevationAfter = await drawn(ELEVATION);
@@ -180,7 +181,9 @@ try {
       fixture.groundWalls.some((w) => ids(elevation).has(w)) &&
       fixture.upperWalls.some((w) => ids(elevation).has(w)),
     l01StillShown: (await heading()) === 'Plan · Level 01 Plan',
-    l01PathsChanged: key(l01After) !== key(l01.paths),
+    l01AfterDrawsUpper: all(l01After, upper),
+    l01AfterNoGround: none(l01After, ground),
+    l01PathsIdentical: key(l01After) === key(l01.paths),
     elevationPathsChanged: key(elevationAfter) !== key(elevation),
     noReload: loads === 1,
     noViewReauthored:
