@@ -8328,7 +8328,7 @@
     "title": "A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-109": {
    "approved": "",

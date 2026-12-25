@@ -176,13 +176,13 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-105 | done | apps/web draws each grid line and its name on the plan, redrawn on every committed edit | frontend | box | normal | T-104 |
 | T-106 | done | A beam's ends follow the grid intersections they are bound to when a grid moves | backend | box | **high** | T-101, T-103, T-104 |
 | T-107 | done | A small practice's house gets its columns and beams in desktop Chrome, a column following its grid when the grid moves, shown in the live plan and elevation cuts | frontend | box | normal | T-105 |
-| T-108 | review | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
+| T-108 | done | A house's second storey, and how an opening holds its height when its wall grows, are ruled in a design | spec | box | normal | — |
 | T-109 | done | A two-storey house's walls, openings and upper slab are drawn by a plan per level and an elevation, redrawn when a Level is raised | backend | box | normal | — |
 | T-110 | done | A column whose grid is deleted with acknowledge stands at its authored point, not at x or y = 0 | backend | box | normal | T-106 |
 | T-111 | done | A grid deleted with retargetMap leaves every member still bound to one x and one y grid | backend | box | normal | T-110 |
 | T-112 | done | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
 | T-113 | done | Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0 | backend | box | normal | T-112 |
-| T-114 | blocked | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
+| T-114 | ready | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
 | T-115 | blocked | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-114 |
 | T-116 | blocked | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 
