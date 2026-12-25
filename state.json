@@ -4011,6 +4011,59 @@
    ],
    "title": "What the box builder builds while M-bunyan-11's opening datum waits on you"
   },
+  "D-20261225-01": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-25T17:38Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "queue"
+    ],
+    [
+     "asks",
+     "whether the box builder starts on M-bunyan-12 (the roof) now, or the lane idles until you approve it in docs/MILESTONES.toml; a follow-up to D-20261222-02, which started M-bunyan-11 the same way"
+    ],
+    [
+     "context",
+     "No Bunyan row can be claimed on the box. M-bunyan-11 (the upper storey) is done: its three rows T-114, T-115 and T-116 merged, the last as PR #195. T-023 needs the pc. The steward proposed M-bunyan-12 in commit 36e958c: a flat or single-slope roof slab on the roof Level L02, which the upper walls' tops follow, shown in the plan and elevation cuts. The spec allows exactly this roof in v1.0.0 (docs/contracts/V1.0.0_spec.md §5.3 defers only roofs beyond a flat/single-slope slab). start: you approve M-bunyan-12 as proposed, the steward cuts its rows next cycle and the box builder builds them. idle: the box builder does nothing until you approve or change the milestone."
+    ],
+    [
+     "options",
+     "start | idle"
+    ],
+    [
+     "default-if-silent",
+     "idle"
+    ],
+    [
+     "expires",
+     "2027-01-29"
+    ],
+    [
+     "sends",
+     "2027-01-11"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
+     "-"
+    ]
+   ],
+   "title": "start M-bunyan-12 (the roof) or idle"
+  },
   "P-20261118-01": {
    "fields": [
     [
