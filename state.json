@@ -1148,7 +1148,7 @@
   },
   "B-20261225-01": {
    "by": "zayd",
-   "cleared": "-",
+   "cleared": "2026-12-25T11:55Z",
    "evidence": "grep -n seedStoreyHouse apps/web/src/scaffold/seed.ts tests/storey-house-views-t109.test.ts; git log --oneline -S seedStoreyHouse -- apps",
    "item": "T-114",
    "key": "t114-duplicates-t109",
