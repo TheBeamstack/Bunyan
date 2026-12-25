@@ -201,3 +201,13 @@ covers = []
 due = "2027-02-25"
 size = 5
 approved = "2026-12-23"
+
+[[milestone]]
+id = "M-bunyan-12"
+portfolio = "beamstack"
+goal = "a small practice's house gets its roof in desktop Chrome: a layered flat or single-slope roof slab on any outline, hosted on the roof Level L02, whose underside the upper walls' tops follow when L02 is raised, shown in the live plan and elevation cuts"
+done_when = []
+covers = []
+due = "2027-03-11"
+size = 4
+approved = ""
