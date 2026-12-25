@@ -1515,12 +1515,12 @@ informational provenance.
 - implements: docs/MILESTONES.toml M-bunyan-11 goal · docs/design/P5_step3_upper_storey_design.md §5 · docs/contracts/V1.0.0_spec.md §5.2 · apps/web/src/scaffold/fixtures.ts (the ?fixture= registry) and seed.ts seedStoreyHouse · tools/browser-check/slab-house.mjs and frame-house.mjs (the check pattern)
 - done-when: ?fixture=storey-house boots seedStoreyHouse and every other ?fixture= name boots exactly as at main
 - done-when: node tools/browser-check/storey-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> picks Level 00 Plan and Level 01 Plan in turn and asserts each draws its own storey's walls' and openings' data-element-id and none of the other storey's; Level 01 Slab Plan carries the slab's and the void's; the elevation panel carries walls of both storeys
-- done-when: through window.bunyan.execute it runs core.updateContainer {id: 'L01', elevation: 3300} and the Level 01 Plan and elevation paths change, with no page reload and no view re-authored
+- done-when: through window.bunyan.execute it runs core.updateContainer {id: 'L01', elevation: 3300}: the elevation paths change, and the Level 01 Plan still draws only its own storey's walls and openings with paths identical to before the raise (P5_step3_upper_storey_design.md §5: plane follows to 4500, the same 32 curves), with no page reload and no view re-authored
 - done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
 - done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
 - verify: pnpm verify && node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
 - depends-on: T-115 · area: frontend · machine: box · risk: normal
-- note: re-cut 2026-12-25 (B-20261225-01): takes the ?fixture=storey-house boot from the retired T-114
+- note: re-cut 2026-12-25 (B-20261225-01): takes the ?fixture=storey-house boot from the retired T-114; done-when 3 re-cut 2026-12-25 to design §5 (B-20261225-03); branch task/T-116-a-small-practice-s-house-gets-its-upper at 0ac3c731 carries the fixture, its test and the check
 - milestone: M-bunyan-11
 - requires: browser
 
