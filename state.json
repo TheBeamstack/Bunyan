@@ -5341,7 +5341,7 @@
    ""
   ]
  ],
- "next_id": 116,
+ "next_id": 117,
  "parked": [],
  "retired": [
   {
@@ -8515,6 +8515,32 @@
     "risk": "normal",
     "title": "An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-116": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-115",
+    "done_when": [
+     "node tools/browser-check/storey-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> picks Level 00 Plan and Level 01 Plan in turn and asserts each draws its own storey's walls' and door's data-element-id and none of the other storey's; Level 01 Slab Plan carries the slab's and the void's; the elevation panel carries walls of both storeys",
+     "through window.bunyan.execute it runs core.updateContainer {id: 'L01', elevation: 3300} and the Level 01 Plan and elevation paths change, with no page reload and no view re-authored",
+     "no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body",
+     "a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes"
+    ],
+    "implements": "docs/MILESTONES.toml M-bunyan-11 goal · docs/design/P5_step3_upper_storey_design.md §5 · docs/contracts/V1.0.0_spec.md §5.2 · tools/browser-check/slab-house.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-11",
+    "outcome": "a new tools/browser-check/storey-house.mjs boots apps/web with ?fixture=storey-house in desktop Chrome and proves each level's plan draws only its storey, the slab plan draws the L01 slab and its void, the elevation draws both storeys, and all redraw after an agent raises L01, with no console error",
+    "requires": "browser",
+    "risk": "normal",
+    "title": "A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised",
+    "verify": "pnpm verify && node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "ready"
   }

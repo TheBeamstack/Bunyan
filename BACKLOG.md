@@ -184,6 +184,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-113 | done | Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0 | backend | box | normal | T-112 |
 | T-114 | blocked | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
 | T-115 | blocked | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-114 |
+| T-116 | blocked | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 
 ---
 
@@ -1507,6 +1508,18 @@ informational provenance.
 - milestone: M-bunyan-11
 - from: D-20261223-01
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-116 — A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised
+- outcome: a new tools/browser-check/storey-house.mjs boots apps/web with ?fixture=storey-house in desktop Chrome and proves each level's plan draws only its storey, the slab plan draws the L01 slab and its void, the elevation draws both storeys, and all redraw after an agent raises L01, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-11 goal · docs/design/P5_step3_upper_storey_design.md §5 · docs/contracts/V1.0.0_spec.md §5.2 · tools/browser-check/slab-house.mjs (the check pattern)
+- done-when: node tools/browser-check/storey-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> picks Level 00 Plan and Level 01 Plan in turn and asserts each draws its own storey's walls' and door's data-element-id and none of the other storey's; Level 01 Slab Plan carries the slab's and the void's; the elevation panel carries walls of both storeys
+- done-when: through window.bunyan.execute it runs core.updateContainer {id: 'L01', elevation: 3300} and the Level 01 Plan and elevation paths change, with no page reload and no view re-authored
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-115 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-11
+- requires: browser
 
 ## Discovered
 
