@@ -1145,6 +1145,18 @@
    "opened": "2026-12-23T16:07Z",
    "scope": "item",
    "title": "stop rule: lane bunyan, refused twice by agent_start.py: no ready task seat 'zayd' can satisfy."
+  },
+  "B-20261225-01": {
+   "by": "zayd",
+   "cleared": "-",
+   "evidence": "grep -n seedStoreyHouse apps/web/src/scaffold/seed.ts tests/storey-house-views-t109.test.ts; git log --oneline -S seedStoreyHouse -- apps",
+   "item": "T-114",
+   "key": "t114-duplicates-t109",
+   "need": "steward: fix the T-114 row and docs/design/P5_step3_upper_storey_design.md §0 Fixture S and §3 against main's seedStoreyHouse, ruling whether T-114 reshapes it (footprint, openings removed, T-109 test changed) or only adds the ?fixture=storey-house boot and the plane-z and slab assertions",
+   "opened": "2026-12-25T11:53Z",
+   "scope": "item",
+   "title": "T-114 re-implements T-109's merged seedStoreyHouse and contradicts it",
+   "why": "T-114's outcome says seed.ts gains seedStoreyHouse with no openings, but T-109 (PR #189, merged 01ff5ba 2026-12-23) already ships seedStoreyHouse at seed.ts:516 with doors D1, D2 and window W1 on a 10 x 8 m shell, and tests/storey-house-views-t109.test.ts asserts those openings; the design measured Fixture S (4000 x 3000) at 74ad36e, before that merge, and §3 calls the seed new. Doing T-114 as written deletes a prior turn's openings and rewrites its test; T-115's 48/52 elevation counts assume Fixture S"
   }
  },
  "board": [
@@ -8463,7 +8475,9 @@
   },
   "T-114": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20261225-01"
+   ],
    "branch": "task/T-114-a-two-storey-house-fixture-stands-on-lev",
    "holder": "zayd",
    "pr": 0,

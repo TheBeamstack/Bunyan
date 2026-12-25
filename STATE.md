@@ -25,4 +25,4 @@ none
 
 ## Open blockers
 
-none
+- B-20261225-01 T-114 re-implements T-109's merged seedStoreyHouse and contradicts it — need: steward: fix the T-114 row and docs/design/P5_step3_upper_storey_design.md §0 Fixture S and §3 against main's seedStoreyHouse, ruling whether T-114 reshapes it (footprint, openings removed, T-109 test changed) or only adds the ?fixture=storey-house boot and the plane-z and slab assertions
