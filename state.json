@@ -8585,7 +8585,7 @@
    ],
    "branch": "task/T-116-a-small-practice-s-house-gets-its-upper",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 195,
    "released": [
     {
      "at": "2026-12-25T15:45Z",
@@ -8614,7 +8614,7 @@
     "title": "A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised",
     "verify": "pnpm verify && node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
