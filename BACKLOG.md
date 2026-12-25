@@ -182,6 +182,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-111 | done | A grid deleted with retargetMap leaves every member still bound to one x and one y grid | backend | box | normal | T-110 |
 | T-112 | done | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
 | T-113 | done | Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0 | backend | box | normal | T-112 |
+| T-114 | blocked | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
 
 ---
 
@@ -1478,6 +1479,19 @@ informational provenance.
 - depends-on: T-112 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-10
 - from: disc:16
+
+### T-114 — A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation
+- outcome: apps/web/src/scaffold/seed.ts gains seedStoreyHouse beside seedSlabHouse: Levels L00 0, L01 3000 and L02 6000 under one Building; four core.walls per storey round one outline, bound L00->L01 and L01->L02 by baseLevel/topLevel in one edit; a SLAB-280 core.slab on L01 with a fixed core.slabOpening stair void; and four stored views by core.createView (Level 00 Plan, Level 01 Plan, Level 01 Slab Plan cutHeight -140, one elevation whose origin lies inside the house); no openings yet; ?fixture=storey-house boots it
+- implements: docs/design/P5_step3_upper_storey_design.md §1 a, §2 a, §3, §5 a and §0 M1, M2, M6-M9 (the measured counts) · docs/contracts/core_logic.md §3.2, §3.10 · docs/decisions.md D52, D81 · apps/web/src/scaffold/seed.ts seedSlabHouse (the pattern) · apps/web/src/App.tsx (the ?fixture= boot)
+- done-when: test-first, real OCCT, red at main: a test seeds seedStoreyHouse and projects each stored view: Level 00 Plan cuts at z 1200 and draws only L00 walls, Level 01 Plan at z 4200 only L01 walls, Level 01 Slab Plan at z 2860 draws the slab outline, its void and the L00 walls running through the slab (design §0 M8 without doors), and the elevation draws both storeys and the slab
+- done-when: the same test runs core.updateContainer {id: 'L01', elevation: 3300} and the L00 walls span 0..3300, the L01 walls 3300..6000, the slab 3020..3300, Level 01 Plan cuts at 4500 and Level 01 Slab Plan at 3160, brokenRefs() is empty, and no view is re-authored (scene views deep-equal before and after)
+- done-when: revert-verified: binding the L01 walls' top by height instead of topLevel L02 turns the wall-span assertion red
+- done-when: ?fixture=storey-house boots seedStoreyHouse, and every other ?fixture= boots exactly as at main; seedSlabHouse, seedPlanHouse, seedDoorWindowHouse and every tools/browser-check script are byte-unchanged
+- done-when: no [frozen_surface] watched file and no [reseed] source changes
+- verify: pnpm verify
+- depends-on: T-108 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-11
+- from: D-20261224-01
 
 ## Discovered
 
