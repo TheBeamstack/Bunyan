@@ -183,7 +183,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-112 | done | Repointing a grid constraint or changing a bound grid's axis leaves every member on one x and one y grid | backend | box | normal | T-111 |
 | T-113 | done | Removing one of a member's two grid bindings leaves it at its authored point, not at x or y = 0 | backend | box | normal | T-112 |
 | T-114 | claimed | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
-| T-115 | blocked | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-114 |
+| T-115 | ready | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-109 |
 | T-116 | blocked | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 
 ---
@@ -1496,15 +1496,16 @@ informational provenance.
 - from: D-20261224-01
 
 ### T-115 — An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors
-- outcome: core.opening gains an optional sillHeight (mm): the opening's bottom edge above its host face's lowest point (hostFace.bounds.min[2]); set, it governs and offsetV is not read; absent, the build is exactly today's, so stored files read unchanged; seedStoreyHouse gains a 900 x 2100 door on each storey's south wall at offsetU 2000, sillHeight 0
-- implements: docs/design/P5_step3_upper_storey_design.md §4 b (ruled base-offset, D-20261223-01), §5 (the opening row's check) and §0 M2-M4, M8, M9 · docs/contracts/core_logic.md §3.6 · docs/contracts/V1.0.0_spec.md §5.1 (Opening row) · packages/types/src/opening.ts faceBasis and its ParamSchema · packages/types/src/types.ts hostFace.bounds (read only)
-- done-when: test-first, real OCCT, red at main: in seedStoreyHouse, after core.updateContainer {id: 'L01', elevation: 3300} the L00 door hole spans z 0..2100 and the L01 door hole 3300..5400 (sill on its own floor), where face-centre gives 150..2250 and 3150..5250 (design §0 M3, M4)
-- done-when: the same test: after the raise Level 01 Slab Plan draws no curve of either door, and the elevation draws the same curve count as before the raise (design §5: 48, not 52)
-- done-when: an opening with no sillHeight builds byte-identically to main: every existing opening, door-window-house and curtain-wall test is unchanged and green
-- done-when: revert-verified: making the build ignore sillHeight turns the door-z assertion red
+- outcome: core.opening gains an optional sillHeight (mm): the opening's bottom edge above its host face's lowest point (hostFace.bounds.min[2]); set, it governs and offsetV is not read; absent, the build is exactly today's, so stored files read unchanged; main's seedStoreyHouse (T-109) authors D1 and D2 with sillHeight 0 and W1 with sillHeight 1100 (its sill today, 1100..2300 above its Level)
+- implements: docs/design/P5_step3_upper_storey_design.md §4 b (ruled base-offset, D-20261223-01) and §0 M3, M4 (the face-centre shift) · docs/contracts/core_logic.md §3.6 · docs/contracts/V1.0.0_spec.md §5.1 (Opening row) · packages/types/src/opening.ts faceBasis and its ParamSchema · packages/types/src/types.ts hostFace.bounds (read only) · apps/web/src/scaffold/seed.ts seedStoreyHouse and tests/storey-house-views-t109.test.ts (T-109, the fixture this changes)
+- done-when: test-first, real OCCT, red at main: seedStoreyHouse's D1 hole spans z 0..2100, D2 3000..5100 and W1 4100..5300; after core.updateContainer {id: 'L01', elevation: 3300} D1 spans 0..2100, D2 3300..5400 and W1 4400..5600 (face-centre would give D1 600..2700 and D2 3600..5700, design §0 M3, M4)
+- done-when: undo of the raise restores every opening's z-range; an opening with no sillHeight builds byte-identically to main: every existing opening, door-window-house and curtain-wall test is unchanged and green
+- done-when: tests/storey-house-views-t109.test.ts changes only where it asserts an opening's position, and stays green
+- done-when: revert-verified: making the build ignore sillHeight turns the D2 after-raise assertion red
 - done-when: no [frozen_surface] watched file changes; the goldens are re-seeded by uv run --directory tools/oracle seed-goldens ../../tests/goldens and the re-seed gate is green
 - verify: pnpm verify
-- depends-on: T-114 · area: backend · machine: box · risk: normal
+- depends-on: T-109 · area: backend · machine: box · risk: normal
+- note: re-cut 2026-12-25 (B-20261225-01): the design measured a throwaway 4000 x 3000 house at 74ad36e; T-109 had already shipped seedStoreyHouse (10 x 8 m, D1, D2, W1 centred), so the numbers are main's fixture's
 - milestone: M-bunyan-11
 - from: D-20261223-01
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens

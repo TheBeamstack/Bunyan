@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: blocked: depends on T-114 (claimed) — T-115
+next: builder (box) — T-115
 
 ## Claims
 
@@ -20,7 +20,6 @@ none
 
 ## BLOCKED
 
-- T-115 — depends on T-114 (claimed)
 - T-116 — depends on T-115 (ready)
 
 ## Open blockers
