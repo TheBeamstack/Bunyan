@@ -940,7 +940,7 @@
 - expires: 2027-01-28
 - sends: 2027-01-04
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 covers proposing an unapproved milestone, and M-bunyan-11 is already approved; none answers this
-- ANSWER:
+- ANSWER: cut-independent
 - answered: -
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
