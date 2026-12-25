@@ -1172,7 +1172,7 @@
   },
   "B-20261225-03": {
    "by": "zayd",
-   "cleared": "-",
+   "cleared": "2026-12-25T15:46Z",
    "evidence": "node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome on branch task/T-116-a-small-practice-s-house-gets-its-upper: checks.l01PathsChanged false, all 15 others true, exit 1",
    "item": "T-116",
    "key": "l01-plan-invariant",
