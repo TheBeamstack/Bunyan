@@ -1,6 +1,6 @@
 # P5 step 3 — A HOUSE'S SECOND STOREY, AND HOW AN OPENING HOLDS ITS HEIGHT WHEN ITS WALL GROWS — DESIGN
 
-T-108, M-bunyan-11. Design-first: this doc and **D-20261223-01** are the deliverable; the storey-house
+T-108, M-bunyan-11. Design-first: this doc and **D-20261223-01** (answered `base-offset`) are the deliverable; the storey-house
 fixture row, the opening row and the Chrome row are cut against it. Implements `core_logic.md` §3.2, §3.6,
 §3.10; `V1.0.0_spec.md` §5.1 (Wall, Opening, Site → Building → Level → Space), §5.2; D12, D50, D52, D81,
 D84; `P5_step0b_design.md` §3.1, §6; `P5_step0e_design.md` §3.1; `P5_step3_slab_design.md` §2, §6;
@@ -92,10 +92,10 @@ the stair lines up through both slabs (slab §4 a's reason). The fixture is a ne
 | b `base-offset` | a new optional `sillHeight` (mm): the opening's bottom edge above the host face's lowest point, `hostFace.bounds.min[2]` | absent ⇒ today's build, so stored files read unchanged; present ⇒ the sill holds when the top Level moves, and moves with a base Level, as a storey's floor does. Set, it governs and `offsetV` is not read. `hostFace.bounds` exists (`types.ts:259-264`): no frozen file      |
 | c `v2-migrate`  | `core.opening` version 2: `offsetV` re-read from the host's base                                                         | `migrate(params, fromVersion)` (`types.ts:401`) receives no host, so it cannot convert a stored `offsetV`: either the number is kept and every stored opening moves by (host height − opening height) / 2, or `migrate` gains the host (**owner-gated**, `types.ts` is watched) |
 
-**Recommended: b.** It meets §3.6 for every opening authored with it, moves no stored byte and no frozen
+**Ruled: b.** It meets §3.6 for every opening authored with it, moves no stored byte and no frozen
 file; `opening.ts` is a `[reseed]` source, so its PR re-seeds the goldens. D12 rules only an off-host
-`fixed` opening, and neither D52 nor the spec names the vertical datum's field, so this is
-**D-20261223-01** (default `base-offset`; held by the weekly cap to 2027-01-04).
+`fixed` opening, and neither D52 nor the spec names the vertical datum's field, so this was
+**D-20261223-01**, answered `base-offset` (2026-12-25T11:05Z).
 
 ## 5. The stored views, and who authors them
 
@@ -125,6 +125,6 @@ host-aware `migrate` (`packages/document/src/types.ts`).
 
 ## 7. Rows cut against this
 
-- The opening row: `sillHeight` on `core.opening` (§4 b), once D-20261223-01 is answered.
+- The opening row: `sillHeight` on `core.opening` (§4 b, D-20261223-01 `base-offset`).
 - The storey-house fixture: §1 a, §2 a, §3, its doors on `sillHeight`, the four views of §5 a.
 - The Chrome check of the storey house's views.
