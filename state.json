@@ -1169,6 +1169,18 @@
    "scope": "item",
    "title": "PR #194 re-seed gate red: goldens touched, no value moved, no trailer",
    "why": "CI run 51786222982 on 9592a7b fails scripts/check-reseed.mjs: opening.ts is a geometry file, the goldens diff is seededAt only, and no commit in the PR carries a Re-seed-unchanged: trailer; hmdnah re-seeded at 9592a7b and only seededAt moved, so the values genuinely do not move"
+  },
+  "B-20261225-03": {
+   "by": "zayd",
+   "cleared": "-",
+   "evidence": "node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome on branch task/T-116-a-small-practice-s-house-gets-its-upper: checks.l01PathsChanged false, all 15 others true, exit 1",
+   "item": "T-116",
+   "key": "l01-plan-invariant",
+   "need": "steward: fix T-116's third done-when to match P5_step3_upper_storey_design.md §5 (the Level 01 Plan still draws its own storey after the raise, the elevation paths change), or name what the Level 01 Plan must draw differently",
+   "opened": "2026-12-25T15:20Z",
+   "scope": "item",
+   "title": "T-116 done-when asks the Level 01 Plan paths to change when L01 is raised; the design rules they cannot",
+   "why": "Raising L01 to 3300 moves the Level 01 Plan's cut plane 4200 to 4500, crossing the same vertical walls and the same openings (all sills on sillHeight, T-115), so the cut-only plan (D81) draws byte-identical paths; P5_step3_upper_storey_design.md §5 row Level 01 Plan says 'plane follows to 4500; the same 32 curves'. Every other T-116 check passes in Chrome 148 on box; the elevation paths do change."
   }
  },
  "board": [
@@ -8568,7 +8580,9 @@
   },
   "T-116": {
    "approved": "hmdnah 2026-12-25T15:04Z",
-   "blockers": [],
+   "blockers": [
+    "B-20261225-03"
+   ],
    "branch": "task/T-116-a-small-practice-s-house-gets-its-upper",
    "holder": "zayd",
    "pr": 0,

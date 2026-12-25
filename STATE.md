@@ -24,4 +24,4 @@ none
 
 ## Open blockers
 
-none
+- B-20261225-03 T-116 done-when asks the Level 01 Plan paths to change when L01 is raised; the design rules they cannot — need: steward: fix T-116's third done-when to match P5_step3_upper_storey_design.md §5 (the Level 01 Plan still draws its own storey after the raise, the elevation paths change), or name what the Level 01 Plan must draw differently
