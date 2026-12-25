@@ -574,7 +574,8 @@ export async function seedStoreyHouse(doc: DocumentContext): Promise<StoreyHouse
   const groundWalls = await storey('L00', 'L01');
   const upperWalls = await storey('L01', 'L02');
 
-  // `offsetV` is from the face centre: the window's 1100..2300 above its Level keeps the 1200 cut inside it.
+  // `sillHeight` holds each sill above its own Level when L01 moves (T-115); the window's 1100..2300 keeps
+  // the 1200 cut inside it.
   const place = async (
     hostId: ElementId,
     level: string,
@@ -596,13 +597,14 @@ export async function seedStoreyHouse(doc: DocumentContext): Promise<StoreyHouse
     width: DEFAULT_OPENING_WIDTH_MM,
     height: DEFAULT_OPENING_HEIGHT_MM,
     offsetU: 2000,
+    sillHeight: 0,
   };
   const groundDoor = await place(groundWalls[0]!, 'L00', 'D1', door);
   const upperDoor = await place(upperWalls[2]!, 'L01', 'D2', door);
   const window = await place(upperWalls[1]!, 'L01', 'W1', {
     width: 1200,
     height: 1200,
-    offsetV: 200,
+    sillHeight: 1100,
     offsetU: 4000,
   });
   await doc.execute('core.setClassification', { elementId: window, ifcClass: 'IfcWindow' });

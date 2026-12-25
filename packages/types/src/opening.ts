@@ -43,6 +43,9 @@ export const openingType: BimObjectType = {
     // drift apart. `offsetV` is a sill/head offset from the face centre; `0` = vertically centred.
     offsetU: { kind: 'number', label: 'Offset from the wall start', unit: 'mm', default: 0 },
     offsetV: { kind: 'number', label: 'Offset up the face', unit: 'mm', default: 0 },
+    // The bottom edge's height above the host face's lowest point (D-20261223-01 `base-offset`). Set, it
+    // governs and `offsetV` is not read, so the sill holds when the top Level moves; absent ⇒ `offsetV`.
+    sillHeight: { kind: 'number', label: 'Sill height', unit: 'mm' },
     // The door's OWN solids. Absent leaf material ⇒ the leaf still builds; its mass is simply unmeasurable
     // (D45 — omitted, never zeroed), exactly as for a wall layer with an unresolved material.
     leafThickness: { kind: 'number', label: 'Leaf thickness', unit: 'mm', default: 40, min: 1 },
@@ -209,8 +212,23 @@ function faceBasis(ctx: VoidBuildContext): {
     const du = (start[0] - origin[0]) * u[0] + (start[1] - origin[1]) * u[1];
     anchor = shift(origin, u, du);
   }
-  const centre = shift(shift(anchor, u, offU), vAxis, offV);
+  const centre = shift(shift(anchor, u, offU), vAxis, verticalShift(ctx, anchor, vAxis, offV));
   return { centre, normal, u };
+}
+
+/** How far along `vAxis` the centre sits from `anchor`: `offsetV`, or with `sillHeight` set, wherever puts the
+ * bottom edge `sillHeight` above the face's lowest point. The face centre is at mid-height, so the offset
+ * model moves an opening by half its host's growth (`P5_step3_upper_storey_design.md` §0 M3, M4). */
+function verticalShift(ctx: VoidBuildContext, anchor: Vec3, vAxis: Vec3, offV: number): number {
+  const sill = ctx.params['sillHeight'];
+  if (typeof sill !== 'number' || !Number.isFinite(sill)) return offV;
+  if (Math.abs(vAxis[2]) < 1e-9) {
+    throw new Error(
+      `opening "${ctx.element.id}" has a sillHeight on a host face with no vertical axis`,
+    );
+  }
+  const z = ctx.hostFace.bounds.min[2] + sill + readSize(ctx).height / 2;
+  return (z - anchor[2]) / vAxis[2];
 }
 
 /** How far the cut must run to clear the host — its full thickness, with margin added by the caller. */
