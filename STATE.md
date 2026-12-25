@@ -21,6 +21,7 @@ none
 ## BLOCKED
 
 - T-114 — depends on T-108 (review)
+- T-115 — depends on T-114 (ready)
 
 ## Open blockers
 
