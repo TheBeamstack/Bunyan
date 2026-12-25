@@ -8584,8 +8584,16 @@
     "B-20261225-03"
    ],
    "branch": "task/T-116-a-small-practice-s-house-gets-its-upper",
-   "holder": "zayd",
+   "holder": "",
    "pr": 0,
+   "released": [
+    {
+     "at": "2026-12-25T15:45Z",
+     "by": "brahim",
+     "holder": "zayd",
+     "reason": "B-20261225-03: the steward re-cuts done-when 3 to design P5_step3 §5; branch task/T-116-a-small-practice-s-house-gets-its-upper at 0ac3c731 kept for the next builder"
+    }
+   ],
    "spec": {
     "area": "frontend",
     "depends_on": "T-115",
@@ -8606,7 +8614,7 @@
     "title": "A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised",
     "verify": "pnpm verify && node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "claimed"
+   "status": "ready"
   }
  },
  "schema": 1

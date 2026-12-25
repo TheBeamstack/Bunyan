@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: blocked: steward: fix T-116's third done-when to match P5_step3_upper_storey_design.md §5 (the Level 01 Plan still draws its own storey after the raise, the elevation paths change), or name what the Level 01 Plan must draw differently — T-116
 
 ## Claims
 
-- T-116 zayd on task/T-116-a-small-practice-s-house-gets-its-upper
+none
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-none
+- T-116 — B-20261225-03 open
 
 ## Open blockers
 
