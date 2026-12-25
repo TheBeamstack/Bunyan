@@ -4668,6 +4668,16 @@
    "status": "row",
    "text": "core.deleteConstraint removes one of a hosted column's (or a beam end's) two grid bindings without re-running requireMemberGrids, leaving a single-axis binding that gridPointOf/gridPointsOf place with the missing coordinate silently at 0 (hmdnah review of PR #192, T-112)",
    "where": "packages/document/src/commands.ts:1783"
+  },
+  {
+   "at": "2026-12-25T11:55Z",
+   "by": "brahim",
+   "harm": "none",
+   "id": "disc:17",
+   "main": "a623d61ead12c2e3590da08689148c3a351e8746",
+   "status": "parked",
+   "text": "docs truth: §3 calls the storey fixture a new seed beside seedSlabHouse, but T-109 (01ff5ba) had already shipped seedStoreyHouse (10 x 8 m, D1, D2, W1); §0 Fixture S is a throwaway measurement house, not that seed. The rows were re-cut against main (B-20261225-01)",
+   "where": "docs/design/P5_step3_upper_storey_design.md"
   }
  ],
  "lane": "Bunyan",
