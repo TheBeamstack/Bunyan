@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-114
+next: blocked: depends on T-114 (claimed) — T-115
 
 ## Claims
 
-none
+- T-114 zayd on task/T-114-a-two-storey-house-fixture-stands-on-lev
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-115 — depends on T-114 (ready)
+- T-115 — depends on T-114 (claimed)
 - T-116 — depends on T-115 (ready)
 
 ## Open blockers

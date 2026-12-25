@@ -8464,8 +8464,8 @@
   "T-114": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-114-a-two-storey-house-fixture-stands-on-lev",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -8486,7 +8486,7 @@
     "title": "A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-115": {
    "approved": "",
