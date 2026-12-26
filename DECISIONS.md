@@ -957,6 +957,19 @@
 - ANSWER: start
 - answered: 2026-12-26T17:35Z
 
+## D-20261226-01 Where a house's roof sits on its roof Level, and whether it is a floor slab or its own element
+- opened: 2026-12-26T17:40Z
+- by: zayd
+- item: T-117
+- asks: Should the roof be its own element whose underside sits on the roof Level, or the existing floor slab whose top sits there?
+- context: The house needs a roof on its roof Level (L02), and the upper walls' tops must meet the roof's underside when L02 is raised. Today the floor slab hangs below its Level, so its top is the Level (measured on real OCCT, docs/design/P5_step3_roof_design.md section 0). roof-type: a new roof element built like the slab, whose underside sits on L02; the upper walls topped at L02 meet it exactly, before and after a raise, and floors are unchanged. slab-top: the roof is the floor slab, its top at L02; the upper walls run through its 280 mm thickness, the two overlapping (never merged) and both drawn in the roof plan. slab-offset: the roof is the floor slab, its top at L02; every upper wall stops 280 mm below L02, so the roof's thickness is copied into each wall and a change to the roof's layers leaves a gap or an overlap. No option changes a frozen file.
+- options: roof-type | slab-top | slab-offset
+- default-if-silent: roof-type
+- expires: 2027-01-23
+- sends: 2027-01-11
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
