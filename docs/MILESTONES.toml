@@ -211,3 +211,13 @@ covers = []
 due = "2027-03-11"
 size = 4
 approved = "2026-12-26"
+
+[[milestone]]
+id = "M-bunyan-13"
+portfolio = "beamstack"
+goal = "a small practice's house leaves and re-enters the browser as a .bnn file in desktop Chrome: Save As writes a real local file through the File System Access API, re-save in the same session needs no picker, and Open reads a .bnn back to the same model, per V1.0.0_spec.md §7"
+done_when = []
+covers = []
+due = "2027-03-25"
+size = 3
+approved = ""
