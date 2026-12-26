@@ -8723,7 +8723,7 @@
    "blockers": [],
    "branch": "task/T-117-a-house-s-flat-or-single-slope-roof-slab",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 196,
    "spec": {
     "area": "spec",
     "done_when": [
@@ -8742,7 +8742,7 @@
     "title": "A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1

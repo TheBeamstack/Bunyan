@@ -1,14 +1,14 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: nothing
+next: reviewer (box): PR #196 — T-117
 
 ## Claims
 
-- T-117 zayd on task/T-117-a-house-s-flat-or-single-slope-roof-slab
+none
 
 ## Review
 
-none
+- T-117 PR #196 by zayd — reviewer (box): PR #196
 
 ## Awaiting approval (R93)
 
