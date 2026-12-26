@@ -5440,7 +5440,7 @@
    ""
   ]
  ],
- "next_id": 117,
+ "next_id": 118,
  "parked": [],
  "retired": [
   {
@@ -8668,6 +8668,32 @@
     "verify": "pnpm verify && node tools/browser-check/storey-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "done"
+  },
+  "T-117": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "spec",
+    "done_when": [
+     "the design records behaviour measured at main, citing the command: how core.slab places its body against its Level (slab §2), whether core.slab can author a slope today, and the z-spans of seedStoreyHouse's L01 walls against a SLAB-280-style slab hosted on L02 before and after core.updateContainer {id: 'L02', elevation: 6300}, measured with a real-OCCT run",
+     "it rules, with options and one recommendation each: the roof as core.slab on L02 or a new element type; how a single slope is authored (a slope parameter, a rise edge, or a sloped outline) and how flat is its special case; whether the roof's top or underside sits at L02's elevation; and how the upper walls' tops meet its underside (topLevel L02 with a negative topOffset, or a datum on the roof slab)",
+     "it rules what the stored plan and elevation views of seedStoreyHouse draw once the roof is added (D81, slab §6), and what each draws after L02 is raised",
+     "every option changing a [frozen_surface] watched file is marked owner-gated, and a D- is opened where D12, D30, D52, D81 or the spec does not settle a point",
+     "it ends with the rows to cut against it; no file outside docs/ changes"
+    ],
+    "from": "D-20261225-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-12 goal · docs/contracts/V1.0.0_spec.md §5.1 (Slab / Floor, Wall rows), §5.2, §5.3 (roofs beyond a flat/single-slope slab deferred) · docs/contracts/core_logic.md §3.2, §3.10 · docs/decisions.md D12, D30, D52, D81 · docs/design/P5_step3_slab_design.md §1, §2, §6 · docs/design/P5_step3_upper_storey_design.md §1 a, §2, §5 · packages/types/src/wall.ts · apps/web/src/scaffold/seed.ts seedStoreyHouse",
+    "machine": "box",
+    "milestone": "M-bunyan-12",
+    "outcome": "docs/design/P5_step3_roof_design.md rules the v1.0.0 roof: what element it is, how a single slope is authored, how it hosts on L02 and follows when L02 is raised, how the upper walls' tops meet its underside, and how the stored plan and elevation views draw it, with the rows to cut against it",
+    "risk": "normal",
+    "title": "A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design",
+    "verify": "pnpm docs:check"
+   },
+   "status": "ready"
   }
  },
  "schema": 1

@@ -185,6 +185,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-114 | done | A two-storey house fixture stands on Levels L00, L01 and L02, its walls following when L01 is raised, drawn by a plan per level, a slab plan and an elevation | backend | box | normal | T-108 |
 | T-115 | done | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-109 |
 | T-116 | done | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
+| T-117 | ready | A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design | spec | box | normal | — |
 
 ---
 
@@ -1523,6 +1524,19 @@ informational provenance.
 - note: re-cut 2026-12-25 (B-20261225-01): takes the ?fixture=storey-house boot from the retired T-114; done-when 3 re-cut 2026-12-25 to design §5 (B-20261225-03); branch task/T-116-a-small-practice-s-house-gets-its-upper at 0ac3c731 carries the fixture, its test and the check
 - milestone: M-bunyan-11
 - requires: browser
+
+### T-117 — A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design
+- outcome: docs/design/P5_step3_roof_design.md rules the v1.0.0 roof: what element it is, how a single slope is authored, how it hosts on L02 and follows when L02 is raised, how the upper walls' tops meet its underside, and how the stored plan and elevation views draw it, with the rows to cut against it
+- implements: docs/MILESTONES.toml M-bunyan-12 goal · docs/contracts/V1.0.0_spec.md §5.1 (Slab / Floor, Wall rows), §5.2, §5.3 (roofs beyond a flat/single-slope slab deferred) · docs/contracts/core_logic.md §3.2, §3.10 · docs/decisions.md D12, D30, D52, D81 · docs/design/P5_step3_slab_design.md §1, §2, §6 · docs/design/P5_step3_upper_storey_design.md §1 a, §2, §5 · packages/types/src/wall.ts · apps/web/src/scaffold/seed.ts seedStoreyHouse
+- done-when: the design records behaviour measured at main, citing the command: how core.slab places its body against its Level (slab §2), whether core.slab can author a slope today, and the z-spans of seedStoreyHouse's L01 walls against a SLAB-280-style slab hosted on L02 before and after core.updateContainer {id: 'L02', elevation: 6300}, measured with a real-OCCT run
+- done-when: it rules, with options and one recommendation each: the roof as core.slab on L02 or a new element type; how a single slope is authored (a slope parameter, a rise edge, or a sloped outline) and how flat is its special case; whether the roof's top or underside sits at L02's elevation; and how the upper walls' tops meet its underside (topLevel L02 with a negative topOffset, or a datum on the roof slab)
+- done-when: it rules what the stored plan and elevation views of seedStoreyHouse draw once the roof is added (D81, slab §6), and what each draws after L02 is raised
+- done-when: every option changing a [frozen_surface] watched file is marked owner-gated, and a D- is opened where D12, D30, D52, D81 or the spec does not settle a point
+- done-when: it ends with the rows to cut against it; no file outside docs/ changes
+- verify: pnpm docs:check
+- depends-on: — · area: spec · machine: box · risk: normal
+- milestone: M-bunyan-12
+- from: D-20261225-01
 
 ## Discovered
 
