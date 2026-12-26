@@ -4170,6 +4170,59 @@
    ],
    "title": "Whether a house's roof is a new roof element under Level L02 or the floor slab on top of it"
   },
+  "D-20261226-03": {
+   "fields": [
+    [
+     "opened",
+     "2026-12-26T19:34Z"
+    ],
+    [
+     "by",
+     "brahim"
+    ],
+    [
+     "item",
+     "queue"
+    ],
+    [
+     "asks",
+     "whether the box builder starts on M-bunyan-13 (a .bnn file saved and opened in desktop Chrome) now, or the lane idles until you approve it in docs/MILESTONES.toml; a follow-up to D-20261225-01, which started M-bunyan-12 the same way"
+    ],
+    [
+     "context",
+     "No Bunyan row can be claimed on the box. M-bunyan-12's roof design, T-117 (PR #196), waits on your choice in D-20261226-02 of whether the roof is its own element or the floor slab, and no roof row is cut until then. T-023 needs the pc. The steward proposed M-bunyan-13 in commit d966d63 (merged as PR #197): Save As writes a real local .bnn file through the browser's File System Access API, a second save in the same session needs no file picker, and Open reads a .bnn back to the same model, per V1.0.0_spec.md §7. It does not depend on the roof choice. start: you approve M-bunyan-13 as proposed, the steward cuts its rows next cycle and the box builder builds them. idle: the box builder does nothing until you answer D-20261226-02 or approve the milestone."
+    ],
+    [
+     "options",
+     "start | idle"
+    ],
+    [
+     "default-if-silent",
+     "idle"
+    ],
+    [
+     "expires",
+     "2027-02-20"
+    ],
+    [
+     "sends",
+     "2027-01-11"
+    ],
+    [
+     "directions-read",
+     "P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this"
+    ],
+    [
+     "ANSWER",
+     ""
+    ],
+    [
+     "answered",
+     "-"
+    ]
+   ],
+   "title": "start M-bunyan-13 (Save As and Open of a .bnn file) or idle"
+  },
   "P-20261118-01": {
    "fields": [
     [
