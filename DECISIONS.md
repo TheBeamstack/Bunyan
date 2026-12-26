@@ -968,6 +968,21 @@
 - expires: 2027-01-23
 - sends: 2027-01-11
 - ANSWER:
+- answered: 2026-12-26T18:09Z refiled: D-20261226-02
+
+## D-20261226-02 Whether a house's roof is a new roof element under Level L02 or the floor slab on top of it
+- opened: 2026-12-26T18:09Z
+- by: brahim
+- item: T-117
+- asks: whether the roof is a new roof element whose underside sits on the roof Level L02, or the existing floor slab whose top sits on L02; re-files D-20261226-01 from the builder
+- context: M-bunyan-12 puts a flat or single-slope roof on Level L02, and the upper walls' tops must meet its underside when L02 is raised. The design (docs/design/P5_step3_roof_design.md, PR #196) measured on real OCCT that today's floor slab hangs below its Level, so its top is the Level. roof-type: a new roof element built like the slab, its underside on L02; upper walls topped at L02 meet it exactly before and after a raise, and floors are unchanged; but the spec lists Roof as a new element type for v1.0.x (V1.0.0_spec.md §8) and allows v1.0.0 only a flat or single-slope slab (§5.3), so this brings that type forward. slab-top: the roof is the floor slab, its top on L02; the upper walls run through its 280 mm thickness, overlapping it (never merged) and both drawn in the roof plan. slab-offset: the roof is the floor slab, its top on L02; each upper wall stops 280 mm below L02, so a change to the roof's layers leaves a gap or an overlap. No option changes a frozen file. Until you answer, PR #196 waits and no roof row is cut.
+- options: roof-type | slab-top | slab-offset
+- default-if-silent: roof-type
+- expires: 2027-02-15
+- sends: 2027-01-11
+- refiles: D-20261226-01
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
+- ANSWER:
 - answered: -
 
 ## P-20261118-01 what the steward does when a measured performance bar fails
