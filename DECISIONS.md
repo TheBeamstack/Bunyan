@@ -982,7 +982,7 @@
 - sends: 2027-01-11
 - refiles: D-20261226-01
 - directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — none answers this
-- ANSWER:
+- ANSWER: roof-type
 - answered: -
 
 ## D-20261226-03 start M-bunyan-13 (Save As and Open of a .bnn file) or idle
