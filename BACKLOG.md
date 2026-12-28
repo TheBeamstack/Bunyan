@@ -186,6 +186,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-115 | done | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-109 |
 | T-116 | done | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 | T-117 | review | A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design | spec | box | normal | — |
+| T-118 | ready | A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design | spec | box | normal | — |
 
 ---
 
@@ -1537,6 +1538,20 @@ informational provenance.
 - depends-on: — · area: spec · machine: box · risk: normal
 - milestone: M-bunyan-12
 - from: D-20261225-01
+
+### T-118 — A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design
+- outcome: docs/design/P7_bnn_file_design.md rules how Save As writes the named save's .bnn bytes to a real local file through showSaveFilePicker, how a second save in the same session reuses the stored handle with no picker, how Open reads a .bnn back to the same model, what the zip-download fallback does, and how a browser check proves each in desktop Chrome, with the rows to cut against it
+- implements: docs/MILESTONES.toml M-bunyan-13 goal · docs/contracts/V1.0.0_spec.md §4.3, §6, §7 · docs/design/P5_step9_D29_bnn_cache_design.md · apps/web/src/storage/documentStorage.ts (namedSaveOptions, spawnBnnZipper, requestOpen) · tools/browser-check/named-save.mjs (the check pattern)
+- done-when: the design records behaviour measured at main, citing the command: what a named save of seedStoreyHouse produces today (its .bnn entries and byte length), whether those bytes read back through the existing open path give a scene equal to the saved one, and whether headless desktop Chrome under Playwright can complete showSaveFilePicker and showOpenFilePicker or needs a handle supplied another way
+- done-when: it rules, with options and one recommendation each: where Save As and Open live in the UI and the command layer (D19); what the stored FileSystemFileHandle is kept in and when a re-save skips the picker; what happens after a reload (spec §7 permission reality); and when the zip-blob download and <input type=file> fallback is used
+- done-when: it rules how a browser check proves, in desktop Chrome on box, a Save As to a real file, a second save with no picker, and an Open of that file giving the same model, with no console error
+- done-when: every option changing a [frozen_surface] watched file is marked owner-gated, and a D- is opened where the spec or docs/decisions.md does not settle a point
+- done-when: it ends with the rows to cut against it; no file outside docs/ changes
+- verify: pnpm docs:check
+- depends-on: — · area: spec · machine: box · risk: normal
+- milestone: M-bunyan-13
+- from: D-20261226-03
+- requires: browser
 
 ## Discovered
 
