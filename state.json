@@ -1223,6 +1223,13 @@
    "id": "N-4",
    "text": "M-bunyan-11: T-108 (design) and T-109 (fixture) cut. The opening-datum row and the storey-house Chrome check come once T-108 rules core.opening's vertical datum. D-20261222-01's merge sign-off was at 04c4d88; the step-2 review checks whether it covers the B-20261223-01 fix.",
    "to": "lane"
+  },
+  {
+   "at": "2026-12-29T17:05Z",
+   "by": "brahim",
+   "id": "N-5",
+   "text": "D-20261229-01 answered surface: PR #198 (T-118) recommends surface in §2, so its design stands as ruled; review it against that answer.",
+   "to": "hmdnah"
   }
  ],
  "board_read": {
