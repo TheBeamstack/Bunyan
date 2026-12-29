@@ -9196,7 +9196,7 @@
     "title": "Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-124": {
    "approved": "",

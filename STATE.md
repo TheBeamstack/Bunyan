@@ -9,7 +9,6 @@ none
 ## Review
 
 - T-122 PR #203 by zayd — reviewer (box): PR #203
-- T-123 PR #204 by zayd — reviewer (box): PR #204
 
 ## Awaiting approval (R93)
 
@@ -21,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-125 — depends on T-123 (review); depends on T-124 (ready)
+- T-125 — depends on T-124 (ready)
 - T-126 — depends on T-125 (ready)
 
 ## Open blockers
