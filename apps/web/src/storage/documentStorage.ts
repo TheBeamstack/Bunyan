@@ -150,13 +150,23 @@ export async function saveDocumentBytes(
   zipper: BnnZipper,
   observe?: (step: 'assemble', ms: number) => void,
 ): Promise<{ key: string; bytes: Uint8Array }> {
-  const assembling = performance.now();
-  const { entries, signing } = assembleUnsignedBnnEntries(scene, options, true);
-  observe?.('assemble', performance.now() - assembling);
-  const bytes = await zipper.zip(entries, signing, scene);
+  const bytes = await bnnBytes(scene, options, zipper, observe);
   const key = docKey(name);
   await store.write(key, bytes);
   return { key, bytes };
+}
+
+/** `saveDocument`'s bytes, stored nowhere: what `window.bunyan.toBnn()` returns (T-124). */
+export async function bnnBytes(
+  scene: Scene,
+  options: SaveOptions,
+  zipper: BnnZipper,
+  observe?: (step: 'assemble', ms: number) => void,
+): Promise<Uint8Array> {
+  const assembling = performance.now();
+  const { entries, signing } = assembleUnsignedBnnEntries(scene, options, true);
+  observe?.('assemble', performance.now() - assembling);
+  return zipper.zip(entries, signing, scene);
 }
 
 /** Delete a stored document and its file handle (P7 design §3). */

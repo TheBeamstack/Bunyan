@@ -41,6 +41,7 @@ import {
 } from './storage/documentStorage';
 import { browserFileAccess, openFromFile, saveToFile } from './storage/bnnFile';
 import type { BnnZipper } from './storage/bnnZip';
+import { createBnnAgentSurface } from './storage/agentBnn';
 import { createIdleCacheExporter, type IdleCacheExporter } from './storage/idleCacheExport';
 import type { IndexedDbStore } from './storage/indexeddb';
 import { ViewportCanvas } from './render/ViewportCanvas';
@@ -256,7 +257,24 @@ export function App() {
         // or StrictMode's discarded first mount races its dead, unseeded document onto the global.
         // ⚠ Wrapped so an agent edit REFRESHES THE VIEW like a human edit does (the D19 equivalence gap
         // Entry 26 found): `bump` is React's stable reducer dispatch, safe to close over here.
-        window.bunyan = withUiRefresh(bunyan.agent, bump, docLock);
+        // T-124: `toBnn` / `openBnn` save and open without the pickers (P7 design §2 `surface`).
+        window.bunyan = {
+          ...withUiRefresh(bunyan.agent, bump, docLock),
+          ...createBnnAgentSurface({
+            doc: bunyan.doc,
+            kernelBuildId: bunyan.kernel.buildId,
+            zipper: () => {
+              if (zipperRef.current?.failed !== false) zipperRef.current = spawnBnnZipper();
+              return zipperRef.current;
+            },
+            store,
+            handles: store,
+            requestOpen: (key) => {
+              requestOpen(key);
+              window.location.reload();
+            },
+          }),
+        };
 
         setApp(bunyan);
         // `setSelection` is a setState (stable), so the boot effect keeps its empty dep list.
