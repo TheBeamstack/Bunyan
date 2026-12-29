@@ -189,6 +189,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-118 | review | A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design | spec | box | normal | — |
 | T-119 | ready | A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised | backend | box | normal | — |
 | T-120 | blocked | A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised | backend | box | normal | T-119 |
+| T-121 | blocked | A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised | frontend | box | normal | T-120 |
 
 ---
 
@@ -1580,6 +1581,20 @@ informational provenance.
 - depends-on: T-119 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-12
 - from: D-20261226-02
+
+### T-121 — A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised
+- outcome: apps/web/src/scaffold/fixtures.ts registers 'roof-house' (seedRoofHouse, T-120), and a new tools/browser-check/roof-house.mjs boots apps/web with ?fixture=roof-house in desktop Chrome and proves the Roof Plan draws the roof, the elevation draws the roof over both storeys, the level plans draw none of it, and the Roof Plan and elevation redraw after an agent raises L02, with no console error
+- implements: docs/MILESTONES.toml M-bunyan-12 goal · docs/design/P5_step3_roof_design.md §5 · docs/contracts/V1.0.0_spec.md §5.2 · apps/web/src/scaffold/fixtures.ts (the ?fixture= registry) and seed.ts seedRoofHouse · tools/browser-check/storey-house.mjs (the check pattern)
+- done-when: ?fixture=roof-house boots seedRoofHouse and every other ?fixture= name boots exactly as at main
+- done-when: node tools/browser-check/roof-house.mjs --playwright <absolute playwright-core entry> --browser <chrome> picks Roof Plan and asserts it carries the roof's data-element-id and no wall's; Level 00 Plan and Level 01 Plan carry no roof data-element-id; the elevation panel carries the roof's and walls of both storeys
+- done-when: through window.bunyan.execute it runs core.updateContainer {id: 'L02', elevation: 6300}: the elevation paths change, Roof Plan still carries the roof's data-element-id alone, with no page reload and no view re-authored
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body
+- done-when: a defect the check exposes is fixed in apps/web/src with a vitest test that fails first; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/roof-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-120 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-12
+- from: D-20261226-02
+- requires: browser
 
 ## Discovered
 
