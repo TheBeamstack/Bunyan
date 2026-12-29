@@ -190,6 +190,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-119 | done | A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised | backend | box | normal | — |
 | T-120 | done | A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised | backend | box | normal | T-119 |
 | T-121 | done | A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised | frontend | box | normal | T-120 |
+| T-122 | ready | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
 
 ---
 
@@ -1595,6 +1596,19 @@ informational provenance.
 - milestone: M-bunyan-12
 - from: D-20261226-02
 - requires: browser
+
+### T-122 — A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design
+- outcome: docs/design/P7_generic_solid_design.md rules how a closed sketch of lines and arcs drawn on a Level is validated (refused when open or self-intersecting), extruded or revolved into a GenericSolid element, shown in the live plan and elevation cuts, and proved in desktop Chrome by a browser check, with the rows to cut against it
+- implements: docs/MILESTONES.toml M-bunyan-14 goal · docs/contracts/V1.0.0_spec.md §5.1 (GenericSolid row), §5.2 (2D sketching, Extrude) · docs/decisions.md D26, D27, D50 · docs/design/P5_step0d_design.md · packages/document/src/sketch.ts and packages/sketch-solver/src · packages/types/src/slab.ts (the type pattern) · tools/browser-check/roof-house.mjs (the check pattern)
+- done-when: the design records behaviour measured at main, citing the command: which sketch primitives, validation and sketch-constraint verbs exist today, whether any registered type builds a solid from a sketch param, and what the kernel's extrude and revolve return for a closed line-and-arc profile through the real OCCT kernel
+- done-when: it rules, with options and one recommendation each: the element type and its params (where the sketch, its Level and the extrude depth or revolve axis live); how a sketch is refused when open or self-intersecting and by which layer; how an arc is represented so D26's segment naming holds; and the GenericSolid's classification and parts
+- done-when: it rules how a browser check proves, in desktop Chrome on box, an extruded and a revolved GenericSolid drawn in the live plan and elevation, an open sketch refused, and no console error
+- done-when: every option changing a [frozen_surface] watched file is marked owner-gated, and a D- is opened where the spec or docs/decisions.md does not settle a point
+- done-when: it ends with the rows to cut against it; no file outside docs/ changes
+- verify: pnpm docs:check
+- depends-on: — · area: spec · machine: box · risk: normal
+- milestone: M-bunyan-14
+- from: D-20261229-02
 
 ## Discovered
 

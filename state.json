@@ -5720,7 +5720,7 @@
    ""
   ]
  ],
- "next_id": 122,
+ "next_id": 123,
  "parked": [],
  "retired": [
   {
@@ -9086,6 +9086,32 @@
     "verify": "pnpm verify && node tools/browser-check/roof-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "done"
+  },
+  "T-122": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "spec",
+    "done_when": [
+     "the design records behaviour measured at main, citing the command: which sketch primitives, validation and sketch-constraint verbs exist today, whether any registered type builds a solid from a sketch param, and what the kernel's extrude and revolve return for a closed line-and-arc profile through the real OCCT kernel",
+     "it rules, with options and one recommendation each: the element type and its params (where the sketch, its Level and the extrude depth or revolve axis live); how a sketch is refused when open or self-intersecting and by which layer; how an arc is represented so D26's segment naming holds; and the GenericSolid's classification and parts",
+     "it rules how a browser check proves, in desktop Chrome on box, an extruded and a revolved GenericSolid drawn in the live plan and elevation, an open sketch refused, and no console error",
+     "every option changing a [frozen_surface] watched file is marked owner-gated, and a D- is opened where the spec or docs/decisions.md does not settle a point",
+     "it ends with the rows to cut against it; no file outside docs/ changes"
+    ],
+    "from": "D-20261229-02",
+    "implements": "docs/MILESTONES.toml M-bunyan-14 goal · docs/contracts/V1.0.0_spec.md §5.1 (GenericSolid row), §5.2 (2D sketching, Extrude) · docs/decisions.md D26, D27, D50 · docs/design/P5_step0d_design.md · packages/document/src/sketch.ts and packages/sketch-solver/src · packages/types/src/slab.ts (the type pattern) · tools/browser-check/roof-house.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-14",
+    "outcome": "docs/design/P7_generic_solid_design.md rules how a closed sketch of lines and arcs drawn on a Level is validated (refused when open or self-intersecting), extruded or revolved into a GenericSolid element, shown in the live plan and elevation cuts, and proved in desktop Chrome by a browser check, with the rows to cut against it",
+    "risk": "normal",
+    "title": "A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design",
+    "verify": "pnpm docs:check"
+   },
+   "status": "ready"
   }
  },
  "schema": 1
