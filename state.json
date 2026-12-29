@@ -1184,7 +1184,7 @@
   },
   "B-20261229-01": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-29T02:08Z",
    "evidence": "gh run view 52425099581 --repo TheBeamstack/Bunyan --log-failed; git diff origin/main...HEAD -- tests/goldens; git log --format=%B origin/main..HEAD",
    "item": "T-119",
    "key": "reseed-unchanged",
