@@ -4,12 +4,11 @@ next: reviewer (box): PR #198 — T-118
 
 ## Claims
 
-none
+- T-119 zayd on task/T-119-a-core-roof-element-builds-a-layered-fla
 
 ## Review
 
 - T-118 PR #198 by zayd — reviewer (box): PR #198
-- T-119 PR #199 by zayd — reviewer (box): PR #199
 
 ## Awaiting approval (R93)
 
@@ -21,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-120 — depends on T-119 (review)
+- T-120 — depends on T-119 (claimed)
 - T-121 — depends on T-120 (ready)
 
 ## Open blockers
