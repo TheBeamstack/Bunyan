@@ -27,6 +27,7 @@ import type { BunyanApp, InitialDocument } from './bootstrap';
 import { seedFixture } from './scaffold/fixtures';
 import {
   createStore,
+  deleteDocument,
   docName,
   installSecret,
   latestAutosaveKey,
@@ -34,10 +35,11 @@ import {
   namedSaveOptions,
   readInitial,
   requestOpen,
-  saveDocument,
+  saveDocumentBytes,
   spawnBnnZipper,
   takeOpenRequest,
 } from './storage/documentStorage';
+import { browserFileAccess, openFromFile, saveToFile } from './storage/bnnFile';
 import type { BnnZipper } from './storage/bnnZip';
 import { createIdleCacheExporter, type IdleCacheExporter } from './storage/idleCacheExport';
 import type { IndexedDbStore } from './storage/indexeddb';
@@ -329,31 +331,66 @@ export function App() {
     };
   }, [app, version]);
 
-  /** Save the current scene under a name (persist to IndexedDB). Uses the journal, not the undo stack. */
+  /** The File System Access pickers where the browser has them, else the download/input fallback (T-123). */
+  const fileAccess = useMemo(() => browserFileAccess(), []);
+  /** The open document's file, when its stored handle needs a click to write again (P7 design §3). */
+  const [resumeFile, setResumeFile] = useState<string | null>(null);
+  useEffect(() => {
+    const storage = storageRef.current;
+    setResumeFile(null);
+    if (currentDoc === null || storage === null) return;
+    let live = true;
+    void (async () => {
+      const handle = await storage.store.getHandle(currentDoc);
+      if (handle === undefined) return;
+      const permission = await handle.queryPermission({ mode: 'readwrite' });
+      if (live && permission === 'prompt') setResumeFile(handle.name);
+    })().catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [currentDoc]);
+
+  /**
+   * Save (through the stored handle, no picker) or Save As the current scene to a `.bnn` file, and to the
+   * browser store under the same name (`storage/bnnFile.ts`). Uses the journal, not the undo stack.
+   */
   const saveDoc = useCallback(
-    async (name: string): Promise<void> => {
+    async (name: string, mode: 'save' | 'saveAs'): Promise<void> => {
       const storage = storageRef.current;
       if (app === null || storage === null) return;
       const trimmed = name.trim();
       if (trimmed === '') return;
       try {
-        if (zipperRef.current?.failed !== false) zipperRef.current = spawnBnnZipper();
-        await app.doc.keyGeometryCache();
-        const key = await saveDocument(
-          storage.store,
+        const outcome = await saveToFile(
+          { store: storage.store, handles: storage.store, access: fileAccess },
           trimmed,
-          app.doc.scene,
-          namedSaveOptions(app.doc, app.kernel.buildId),
-          zipperRef.current,
+          mode,
+          async () => {
+            if (zipperRef.current?.failed !== false) zipperRef.current = spawnBnnZipper();
+            await app.doc.keyGeometryCache();
+            const saved = await saveDocumentBytes(
+              storage.store,
+              trimmed,
+              app.doc.scene,
+              namedSaveOptions(app.doc, app.kernel.buildId),
+              zipperRef.current,
+            );
+            return saved.bytes;
+          },
         );
-        setCurrentDoc(key);
+        if (outcome.kind === 'cancelled') return;
+        setCurrentDoc(outcome.key);
+        setResumeFile(null);
         setSavedDocs(await listDocKeys(storage.store));
-        setBanner(`Saved “${trimmed}”`);
+        setBanner(
+          outcome.kind === 'downloaded' ? `Downloaded “${trimmed}.bnn”` : `Saved “${trimmed}”`,
+        );
       } catch (error) {
         setBanner(formatError(error));
       }
     },
-    [app],
+    [app, fileAccess],
   );
 
   /** Open a stored document by reloading into it (see `documentStorage.ts` — reload-based open). */
@@ -362,10 +399,41 @@ export function App() {
     window.location.reload();
   }, []);
 
+  /** Open a `.bnn` file from disk: checked, stored, then reloaded into (`storage/bnnFile.ts`). */
+  const openFile = useCallback(async (): Promise<void> => {
+    const storage = storageRef.current;
+    if (storage === null) return;
+    try {
+      const outcome = await openFromFile({
+        store: storage.store,
+        handles: storage.store,
+        access: fileAccess,
+        requestOpen,
+      });
+      if (outcome.kind === 'opened') window.location.reload();
+      else if (outcome.kind === 'refused') setBanner(`Not opened: ${outcome.message}`);
+    } catch (error) {
+      setBanner(formatError(error));
+    }
+  }, [fileAccess]);
+
+  /** "Resume saving to file": one click grants write permission again, with no picker (P7 design §3). */
+  const resumeSaving = useCallback(async (): Promise<void> => {
+    const storage = storageRef.current;
+    if (storage === null || currentDoc === null) return;
+    try {
+      const handle = await storage.store.getHandle(currentDoc);
+      if ((await handle?.requestPermission({ mode: 'readwrite' })) === 'granted')
+        setResumeFile(null);
+    } catch (error) {
+      setBanner(formatError(error));
+    }
+  }, [currentDoc]);
+
   const deleteDoc = useCallback(async (key: string): Promise<void> => {
     const storage = storageRef.current;
     if (storage === null) return;
-    await storage.store.remove(key);
+    await deleteDocument(storage.store, storage.store, key);
     setSavedDocs(await listDocKeys(storage.store));
   }, []);
 
@@ -1009,9 +1077,12 @@ export function App() {
               currentDoc={currentDoc}
               saveName={saveName}
               autosavedAt={autosavedAt}
+              resumeFile={resumeFile}
               onSaveNameChange={setSaveName}
               onSave={saveDoc}
               onOpen={openDoc}
+              onOpenFile={openFile}
+              onResume={resumeSaving}
               onDelete={deleteDoc}
             />
           )}
@@ -1232,27 +1303,33 @@ function ToolBar({
 }
 
 /**
- * The persistence panel (plan P4 step 5): save the current scene under a name into browser storage, and
- * open/delete saved documents. Opening reloads into the chosen file (see `documentStorage.ts`). Autosave
- * runs on its own in `App`; this shows its last snapshot.
+ * The persistence panel (plan P4 step 5, T-123): Save, Save As… and Open… a `.bnn` file, which also keeps
+ * a copy in browser storage, and open/delete those copies. Opening reloads into the chosen file (see
+ * `documentStorage.ts`). Autosave runs on its own in `App`; this shows its last snapshot.
  */
 function FilesPanel({
   savedDocs,
   currentDoc,
   saveName,
   autosavedAt,
+  resumeFile,
   onSaveNameChange,
   onSave,
   onOpen,
+  onOpenFile,
+  onResume,
   onDelete,
 }: {
   readonly savedDocs: readonly string[];
   readonly currentDoc: string | null;
   readonly saveName: string;
   readonly autosavedAt: string | null;
+  readonly resumeFile: string | null;
   readonly onSaveNameChange: (name: string) => void;
-  readonly onSave: (name: string) => void | Promise<void>;
+  readonly onSave: (name: string, mode: 'save' | 'saveAs') => void | Promise<void>;
   readonly onOpen: (key: string) => void;
+  readonly onOpenFile: () => void | Promise<void>;
+  readonly onResume: () => void | Promise<void>;
   readonly onDelete: (key: string) => void | Promise<void>;
 }) {
   const current = currentDoc === null ? null : docName(currentDoc);
@@ -1280,13 +1357,40 @@ function FilesPanel({
             type="button"
             disabled={nameToSave.trim() === ''}
             onClick={() => {
-              void onSave(nameToSave);
+              void onSave(nameToSave, 'save');
             }}
           >
             Save
           </button>
+          <button
+            type="button"
+            disabled={nameToSave.trim() === ''}
+            onClick={() => {
+              void onSave(nameToSave, 'saveAs');
+            }}
+          >
+            Save As…
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void onOpenFile();
+            }}
+          >
+            Open…
+          </button>
         </span>
       </div>
+      {resumeFile !== null && (
+        <button
+          type="button"
+          onClick={() => {
+            void onResume();
+          }}
+        >
+          Resume saving to {resumeFile}
+        </button>
+      )}
       {savedDocs.length > 0 && (
         <ul className="problem-list">
           {savedDocs.map((key) => (

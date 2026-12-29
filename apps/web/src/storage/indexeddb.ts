@@ -23,15 +23,20 @@
 
 import type { StorageAdapter } from '@bunyan/document';
 
+import type { BnnFileHandle, HandleStore } from './bnnFile';
+
 const DB_NAME = 'bunyan';
-const DB_VERSION = 1;
+/** 2 (T-123): adds `handles`; a version-1 database keeps `files` untouched. */
+const DB_VERSION = 2;
 const STORE = 'files';
+/** Stored `FileSystemFileHandle`s, keyed by `docKey` (P7 design §3 b); never listed as files. */
+const HANDLES = 'handles';
 
 /**
  * A `StorageAdapter` backed by one IndexedDB object store (out-of-line string keys → `Uint8Array`). The
  * database connection is opened lazily and shared across calls.
  */
-export class IndexedDbStore implements StorageAdapter {
+export class IndexedDbStore implements StorageAdapter, HandleStore {
   readonly #dbName: string;
   #db: Promise<IDBDatabase> | undefined;
 
@@ -56,6 +61,7 @@ export class IndexedDbStore implements StorageAdapter {
       request.onupgradeneeded = (): void => {
         const db = request.result;
         if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+        if (!db.objectStoreNames.contains(HANDLES)) db.createObjectStore(HANDLES);
       };
       request.onsuccess = (): void => {
         resolve(request.result);
@@ -101,6 +107,28 @@ export class IndexedDbStore implements StorageAdapter {
     );
     // Only string keys are ever written; filter defensively so the contract's `string[]` holds.
     return keys.filter((k): k is string => typeof k === 'string');
+  }
+
+  async getHandle(key: string): Promise<BnnFileHandle | undefined> {
+    const db = await this.#open();
+    const value = await request<unknown>(
+      db.transaction(HANDLES, 'readonly').objectStore(HANDLES).get(key),
+    );
+    return value as BnnFileHandle | undefined;
+  }
+
+  async putHandle(key: string, handle: BnnFileHandle): Promise<void> {
+    const db = await this.#open();
+    const tx = db.transaction(HANDLES, 'readwrite');
+    tx.objectStore(HANDLES).put(handle, key);
+    await completed(tx);
+  }
+
+  async removeHandle(key: string): Promise<void> {
+    const db = await this.#open();
+    const tx = db.transaction(HANDLES, 'readwrite');
+    tx.objectStore(HANDLES).delete(key);
+    await completed(tx);
   }
 }
 
