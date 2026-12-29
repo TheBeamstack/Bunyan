@@ -186,7 +186,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-115 | done | An opening authored with a sill height keeps its sill when its wall's top Level is raised, and the storey house's doors stand on their floors | backend | box | normal | T-109 |
 | T-116 | done | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 | T-117 | done | A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design | spec | box | normal | — |
-| T-118 | ready | A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design | spec | box | normal | — |
+| T-118 | claimed | A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design | spec | box | normal | — |
 
 ---
 

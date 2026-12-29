@@ -8857,8 +8857,8 @@
   "T-118": {
    "approved": "hmdnah 2026-12-28T04:37Z",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-118-a-bnn-file-s-save-as-same-session-re-sav",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "spec",
@@ -8879,7 +8879,7 @@
     "title": "A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1
