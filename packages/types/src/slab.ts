@@ -19,10 +19,10 @@ import type {
   Discipline,
   VoidBuildContext,
 } from '@bunyan/document';
-import type { Profile, Vec2 } from '@bunyan/protocol';
+import type { Profile, Vec2, Vec3 } from '@bunyan/protocol';
 import { facesWithRoles } from './exposed.js';
 
-interface LayerSpec {
+export interface LayerSpec {
   readonly name: string;
   readonly thickness: number;
   readonly materialId: string;
@@ -66,34 +66,51 @@ export const slabType: BimObjectType = {
     const total = layers.reduce((s, l) => s + l.thickness, 0);
 
     // §2a: [elevation − t, elevation] + heightOffset.
-    let z = ctx.elevation + num(ctx.params['heightOffset'], 0) - total;
-    const parts: BuiltPart[] = [];
-    for (const [index, layer] of layers.entries()) {
-      const nodeId = ctx.nodeId(layer.name);
-      const solid = await ctx.geometry.request('extrude', {
-        nodeId,
-        profile: polygon(boundary, z),
-        height: layer.thickness,
-      });
-      z += layer.thickness;
-      // D72 §5a: the floor finish bills its top, the soffit its underside, a buried layer nothing, and
-      // the slab edge (`lateral.k`) is not billed.
-      const roles: string[] = [];
-      if (index === 0) roles.push('cap-start');
-      if (index === layers.length - 1) roles.push('cap-end');
-      parts.push({
-        name: layer.name,
-        materialId: layer.materialId,
-        discipline: layer.discipline,
-        nodeId,
-        handle: solid.handle,
-        refs: solid.refs,
-        exposedRefs: facesWithRoles(solid.refs, roles),
-      });
-    }
-    return parts;
+    const base = ctx.elevation + num(ctx.params['heightOffset'], 0) - total;
+    return buildLayers(ctx, layers, base, (z) => polygon(boundary, z));
   },
 };
+
+/**
+ * Slab §1's layered body, shared with `core.roof` (roof design §1 b): one `extrude` per layer, bottom → top,
+ * each layer's profile `profileAt(z)` for its underside's datum height `z`, swept by its thickness along the
+ * profile normal (flat) or `direction` (a sloped roof's vertical sweep).
+ */
+export async function buildLayers(
+  ctx: BuildContext,
+  layers: readonly LayerSpec[],
+  base: number,
+  profileAt: (z: number) => Profile,
+  direction?: Vec3,
+): Promise<readonly BuiltPart[]> {
+  let z = base;
+  const parts: BuiltPart[] = [];
+  for (const [index, layer] of layers.entries()) {
+    const nodeId = ctx.nodeId(layer.name);
+    const solid = await ctx.geometry.request('extrude', {
+      nodeId,
+      profile: profileAt(z),
+      height: layer.thickness,
+      ...(direction === undefined ? {} : { direction }),
+    });
+    z += layer.thickness;
+    // D72 §5a: the floor finish bills its top, the soffit its underside, a buried layer nothing, and
+    // the slab edge (`lateral.k`) is not billed.
+    const roles: string[] = [];
+    if (index === 0) roles.push('cap-start');
+    if (index === layers.length - 1) roles.push('cap-end');
+    parts.push({
+      name: layer.name,
+      materialId: layer.materialId,
+      discipline: layer.discipline,
+      nodeId,
+      handle: solid.handle,
+      refs: solid.refs,
+      exposedRefs: facesWithRoles(solid.refs, roles),
+    });
+  }
+  return parts;
+}
 
 export const slabOpeningType: BimObjectType = {
   id: 'core.slabOpening',
@@ -164,14 +181,14 @@ export const slabOpeningType: BimObjectType = {
  * ---------------------------------------------------------------------------------------------- */
 
 /** The outline, refused unless it is ≥ 3 finite points with no zero-length and no crossing edge. */
-function readBoundary(value: unknown, elementId: string): readonly Vec2[] {
+export function readBoundary(value: unknown, elementId: string, noun = 'slab'): readonly Vec2[] {
   const points: Vec2[] = [];
   if (Array.isArray(value)) {
     for (const p of value as unknown[]) {
       const v = readVec2(p);
       if (v === undefined || !Number.isFinite(v[0]) || !Number.isFinite(v[1])) {
         throw new Error(
-          `slab "${elementId}": boundary point ${points.length} is not a finite [x, y]`,
+          `${noun} "${elementId}": boundary point ${points.length} is not a finite [x, y]`,
         );
       }
       points.push(v);
@@ -179,7 +196,7 @@ function readBoundary(value: unknown, elementId: string): readonly Vec2[] {
   }
   if (points.length < 3) {
     throw new Error(
-      `slab "${elementId}": a boundary needs at least 3 points, got ${points.length}`,
+      `${noun} "${elementId}": a boundary needs at least 3 points, got ${points.length}`,
     );
   }
   const n = points.length;
@@ -187,7 +204,7 @@ function readBoundary(value: unknown, elementId: string): readonly Vec2[] {
   for (let k = 0; k < n; k++) {
     const [a, b] = edge(k);
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-9) {
-      throw new Error(`slab "${elementId}": boundary edge ${k} has zero length`);
+      throw new Error(`${noun} "${elementId}": boundary edge ${k} has zero length`);
     }
   }
   for (let i = 0; i < n; i++) {
@@ -196,7 +213,9 @@ function readBoundary(value: unknown, elementId: string): readonly Vec2[] {
       const [a, b] = edge(i);
       const [c, d] = edge(j);
       if (adjacent ? foldsBack(a, b, c, d) : segmentsMeet(a, b, c, d)) {
-        throw new Error(`slab "${elementId}": boundary is self-intersecting (edges ${i} and ${j})`);
+        throw new Error(
+          `${noun} "${elementId}": boundary is self-intersecting (edges ${i} and ${j})`,
+        );
       }
     }
   }
@@ -238,7 +257,7 @@ function foldsBack(a: Vec2, b: Vec2, c: Vec2, d: Vec2): boolean {
 }
 
 /** The closed outline in the z = `z` plane, in the author's segment order (D26). */
-function polygon(points: readonly Vec2[], z: number): Profile {
+export function polygon(points: readonly Vec2[], z: number): Profile {
   const [first, ...rest] = points as [Vec2, ...Vec2[]];
   return {
     plane: { origin: [0, 0, z], normal: [0, 0, 1], xAxis: [1, 0, 0] },
@@ -264,10 +283,10 @@ function rectangle(centre: Vec2, width: number, depth: number, z: number): Profi
 }
 
 /** The layers to build, bottom → top (D30). */
-function layersOf(ctx: BuildContext): readonly LayerSpec[] {
+export function layersOf(ctx: BuildContext, noun = 'slab'): readonly LayerSpec[] {
   const layers = ctx.style?.layers ?? [];
   if (layers.length === 0) {
-    throw new Error(`slab "${ctx.element.id}" has no style layers (D30)`);
+    throw new Error(`${noun} "${ctx.element.id}" has no style layers (D30)`);
   }
   return layers.map((l) => ({
     name: l.name,
@@ -283,7 +302,7 @@ function hostThickness(ctx: VoidBuildContext): number {
   return sum > 0 ? sum : 1000;
 }
 
-function num(value: unknown, fallback: number): number {
+export function num(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
@@ -291,7 +310,7 @@ function str(value: unknown, fallback: string): string {
   return typeof value === 'string' ? value : fallback;
 }
 
-function readVec2(value: unknown): Vec2 | undefined {
+export function readVec2(value: unknown): Vec2 | undefined {
   if (!Array.isArray(value) || value.length < 2) return undefined;
   const x: unknown = value[0];
   const y: unknown = value[1];
