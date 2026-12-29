@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): approve — T-126
+next: reviewer (box): PR #203 — T-122
 
 ## Claims
 
@@ -12,11 +12,12 @@ next: reviewer (box): approve — T-126
 
 ## Awaiting approval (R93)
 
-- T-126 The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog
+none
 
 ## Waits for the owner's session
 
 - T-023 The kernel boots on the pc's system Chrome, confirmed there — 10 min
+- T-126 The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog — 10 min
 
 ## BLOCKED
 
