@@ -9000,7 +9000,7 @@
     "title": "A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-119": {
    "approved": "",
