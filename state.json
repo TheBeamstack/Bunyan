@@ -9220,7 +9220,7 @@
     "title": "An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-125": {
    "approved": "",
