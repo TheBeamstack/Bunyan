@@ -192,6 +192,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-121 | done | A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised | frontend | box | normal | T-120 |
 | T-122 | ready | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
 | T-123 | ready | Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback | frontend | box | normal | — |
+| T-124 | ready | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
 
 ---
 
@@ -1618,6 +1619,17 @@ informational provenance.
 - done-when: Open refuses a hostile file through loadBnn before anything is stored, shows a banner and stores nothing; an accepted file is written under docKey(name) with its handle, then requestOpen(key)
 - done-when: with showSaveFilePicker absent, or a picker throwing SecurityError or NotAllowedError, Save As downloads the same bytes through an <a download> and Open reads a hidden <input type=file accept=.bnn>; deleteDoc removes the handle with the bytes
 - done-when: a bunyan database at DB_VERSION 1 opens at 2 with its documents kept; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: — · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-13
+- from: D-20261229-01
+
+### T-124 — An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn
+- outcome: window.bunyan gains toBnn(): Promise<Uint8Array>, the bytes saveDocument produces for the current document, and openBnn(bytes), §1's Open row from the loadBnn check onward, as P7_bnn_file_design.md §2 surface (D-20261229-01) rules; no Command is registered
+- implements: docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §1 (Open row), §2 surface · docs/decisions.md D19 · apps/web/src/bootstrap.ts and apps/web/src/storage/documentStorage.ts
+- done-when: test-first, red at main: toBnn() of seedStoreyHouse equals the bytes saveDocument writes for it, and saving the same document twice gives identical bytes
+- done-when: openBnn of toBnn()'s bytes stores them under docKey and calls requestOpen; openBnn of a hostile archive rejects with loadBnn's refusal and stores nothing
+- done-when: no command is added to the @bunyan/document registry and no [frozen_surface] watched file changes
 - verify: pnpm verify
 - depends-on: — · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-13

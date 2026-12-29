@@ -5720,7 +5720,7 @@
    ""
   ]
  ],
- "next_id": 124,
+ "next_id": 125,
  "parked": [],
  "retired": [
   {
@@ -9134,6 +9134,30 @@
     "outcome": "apps/web/src/storage gains saveToFile and openFromFile and a handles object store (DB_VERSION 2, keyed by docKey), and the FilesPanel in App.tsx gains Save, Save As… and Open…, as P7_bnn_file_design.md §1, §3 b and §4 rule",
     "risk": "normal",
     "title": "Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-124": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "done_when": [
+     "test-first, red at main: toBnn() of seedStoreyHouse equals the bytes saveDocument writes for it, and saving the same document twice gives identical bytes",
+     "openBnn of toBnn()'s bytes stores them under docKey and calls requestOpen; openBnn of a hostile archive rejects with loadBnn's refusal and stores nothing",
+     "no command is added to the @bunyan/document registry and no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261229-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §1 (Open row), §2 surface · docs/decisions.md D19 · apps/web/src/bootstrap.ts and apps/web/src/storage/documentStorage.ts",
+    "machine": "box",
+    "milestone": "M-bunyan-13",
+    "outcome": "window.bunyan gains toBnn(): Promise<Uint8Array>, the bytes saveDocument produces for the current document, and openBnn(bytes), §1's Open row from the loadBnn check onward, as P7_bnn_file_design.md §2 surface (D-20261229-01) rules; no Command is registered",
+    "risk": "normal",
+    "title": "An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn",
     "verify": "pnpm verify"
    },
    "status": "ready"
