@@ -26,3 +26,4 @@ none
 ## Open blockers
 
 - B-20261229-02 T-127 PR #207 CI red at 9c36d77: re-seed gate, goldens touched but no value moved — need: builder: zayd: make the re-seed gate green on PR #207 for T-127, either by a Re-seed-unchanged: trailer stating why no golden value moves or by dropping the seededAt-only golden change, then push
+- B-20261229-04 T-127 finish red on box: prettier flags hmdnah's local step-1 handoff — need: reviewer: hmdnah: make handoff/hmdnah/2026-12-29-T-127-step-1-seam-section-changes.md pass prettier --check without renumbering its checklist, so zayd's finish of T-127 on PR #207 runs green

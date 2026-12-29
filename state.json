@@ -1217,6 +1217,18 @@
    "scope": "item",
    "title": "R93: T-126 not approved, its done-when needs desktop Chrome but it has no requires: browser",
    "why": "done-when items 1-2 run Save As, Save and Open in desktop Chrome on the pc, and _STEWARD.md Rows puts a done-when's browser need in requires:, yet T-126 has requires: empty, so no claim probes Chrome (protocol.NEEDS browser)"
+  },
+  "B-20261229-04": {
+   "by": "zayd",
+   "cleared": "-",
+   "evidence": "cd /home/brahim/projects/Bunyan && npx prettier --check handoff/hmdnah/2026-12-29-T-127-step-1-seam-section-changes.md",
+   "item": "T-127",
+   "key": "T-127-prettier-hmdnah-handoff",
+   "need": "reviewer: hmdnah: make handoff/hmdnah/2026-12-29-T-127-step-1-seam-section-changes.md pass prettier --check without renumbering its checklist, so zayd's finish of T-127 on PR #207 runs green",
+   "opened": "2026-12-29T23:46Z",
+   "scope": "item",
+   "title": "T-127 finish red on box: prettier flags hmdnah's local step-1 handoff",
+   "why": "pnpm verify runs prettier --check . which reads the untracked, git-excluded file; prettier --write would renumber items 4,5,7 to 2,3,4"
   }
  },
  "board": [
@@ -9303,7 +9315,8 @@
   "T-127": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [
-    "B-20261229-02"
+    "B-20261229-02",
+    "B-20261229-04"
    ],
    "branch": "task/T-127-a-section-cut-through-a-full-revolve-s-s",
    "holder": "zayd",
