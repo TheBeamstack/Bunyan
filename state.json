@@ -9002,8 +9002,8 @@
   "T-121": {
    "approved": "hmdnah 2026-12-29T04:01Z",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-121-a-small-practice-s-house-gets-its-roof-i",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -9025,7 +9025,7 @@
     "title": "A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised",
     "verify": "pnpm verify && node tools/browser-check/roof-house.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1
