@@ -1196,7 +1196,7 @@
   },
   "B-20261229-02": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-29T23:50Z",
    "evidence": "gh run view 52637033600 --log-failed (Re-seed gate step); node scripts/check-reseed.mjs prints 'no BASE_REF ... skipping'",
    "item": "T-127",
    "key": "reseed-gate-red",

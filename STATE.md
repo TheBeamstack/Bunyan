@@ -25,4 +25,4 @@ none
 
 ## Open blockers
 
-- B-20261229-02 T-127 PR #207 CI red at 9c36d77: re-seed gate, goldens touched but no value moved — need: builder: zayd: make the re-seed gate green on PR #207 for T-127, either by a Re-seed-unchanged: trailer stating why no golden value moves or by dropping the seededAt-only golden change, then push
+none
