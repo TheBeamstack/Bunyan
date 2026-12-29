@@ -187,6 +187,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-116 | done | A small practice's house gets its upper storey in desktop Chrome, a plan per level and an elevation redrawn when Level 01 is raised | frontend | box | normal | T-115 |
 | T-117 | done | A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design | spec | box | normal | — |
 | T-118 | review | A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design | spec | box | normal | — |
+| T-119 | ready | A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised | backend | box | normal | — |
 
 ---
 
@@ -1552,6 +1553,20 @@ informational provenance.
 - milestone: M-bunyan-13
 - from: D-20261226-03
 - requires: browser
+
+### T-119 — A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised
+- outcome: packages/types/src/roof.ts registers core.roof beside core.slab: slab §1's layered body from the same builder, a boundary, heightOffset, slope (degrees, 0..60, default 0), slopeDirection [dx, dy] uphill and slopeOrigin [x, y] (required when slope is not 0); its underside sits at its Level's elevation + heightOffset (design §3 b), slope 0 builds the flat body, each layer is the outline lifted onto the sloped plane and swept vertically by its thickness (§2 a, §0 M10); defaultClassification IfcRoof; exposedRefs as slab §5 a
+- implements: docs/design/P5_step3_roof_design.md §1 b, §2 a, §3 b, §0 M2, M10, M11 (ruled roof-type, D-20261226-02) · docs/design/P5_step3_slab_design.md §1, §5 a · docs/contracts/V1.0.0_spec.md §5.1 (Slab / Floor row), §5.3 · docs/contracts/core_logic.md §3.2 · docs/decisions.md D30, D32 · packages/types/src/slab.ts (the pattern) and packages/types/src/index.ts
+- done-when: test-first, real OCCT, red at main: a flat core.roof of a SLAB-280-style style over 0..10000 x 0..8000 on a Level at 6000 spans z 6000..6280 (structure 6000..6250, finish 6250..6280, design §0 M2 offset 280); after core.updateContainer of that Level to 6300 it spans 6300..6580; brokenRefs() is empty
+- done-when: the same test: a 5-degree roof with slopeDirection [1, 0] and slopeOrigin [0, 0] has its underside at 6000 along x = 0 and rising with x, its layers' plan outline equal to the boundary, and a horizontal sectionCut through it returns a band, not the full outline (§0 M11); core.createElement refuses slope 61, and slope not 0 with no slopeOrigin
+- done-when: core.slab builds byte-identically to main: every existing slab, slab-house and storey-house test is unchanged and green; the new type's classification is IfcRoof
+- done-when: revert-verified: building the roof below its Level (slab §2 a's datum) turns the z-span assertion red
+- done-when: no [frozen_surface] watched file changes; the goldens are re-seeded by uv run --directory tools/oracle seed-goldens ../../tests/goldens and the re-seed gate is green
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-12
+- from: D-20261226-02
+- command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
 
 ## Discovered
 

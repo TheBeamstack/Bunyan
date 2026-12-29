@@ -5648,7 +5648,7 @@
    ""
   ]
  ],
- "next_id": 119,
+ "next_id": 120,
  "parked": [],
  "retired": [
   {
@@ -8929,6 +8929,35 @@
     "verify": "pnpm docs:check"
    },
    "status": "review"
+  },
+  "T-119": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "commands": [
+     "uv run --directory tools/oracle seed-goldens ../../tests/goldens"
+    ],
+    "done_when": [
+     "test-first, real OCCT, red at main: a flat core.roof of a SLAB-280-style style over 0..10000 x 0..8000 on a Level at 6000 spans z 6000..6280 (structure 6000..6250, finish 6250..6280, design §0 M2 offset 280); after core.updateContainer of that Level to 6300 it spans 6300..6580; brokenRefs() is empty",
+     "the same test: a 5-degree roof with slopeDirection [1, 0] and slopeOrigin [0, 0] has its underside at 6000 along x = 0 and rising with x, its layers' plan outline equal to the boundary, and a horizontal sectionCut through it returns a band, not the full outline (§0 M11); core.createElement refuses slope 61, and slope not 0 with no slopeOrigin",
+     "core.slab builds byte-identically to main: every existing slab, slab-house and storey-house test is unchanged and green; the new type's classification is IfcRoof",
+     "revert-verified: building the roof below its Level (slab §2 a's datum) turns the z-span assertion red",
+     "no [frozen_surface] watched file changes; the goldens are re-seeded by uv run --directory tools/oracle seed-goldens ../../tests/goldens and the re-seed gate is green"
+    ],
+    "from": "D-20261226-02",
+    "implements": "docs/design/P5_step3_roof_design.md §1 b, §2 a, §3 b, §0 M2, M10, M11 (ruled roof-type, D-20261226-02) · docs/design/P5_step3_slab_design.md §1, §5 a · docs/contracts/V1.0.0_spec.md §5.1 (Slab / Floor row), §5.3 · docs/contracts/core_logic.md §3.2 · docs/decisions.md D30, D32 · packages/types/src/slab.ts (the pattern) and packages/types/src/index.ts",
+    "machine": "box",
+    "milestone": "M-bunyan-12",
+    "outcome": "packages/types/src/roof.ts registers core.roof beside core.slab: slab §1's layered body from the same builder, a boundary, heightOffset, slope (degrees, 0..60, default 0), slopeDirection [dx, dy] uphill and slopeOrigin [x, y] (required when slope is not 0); its underside sits at its Level's elevation + heightOffset (design §3 b), slope 0 builds the flat body, each layer is the outline lifted onto the sloped plane and swept vertically by its thickness (§2 a, §0 M10); defaultClassification IfcRoof; exposedRefs as slab §5 a",
+    "risk": "normal",
+    "title": "A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1
