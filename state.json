@@ -5720,7 +5720,7 @@
    ""
   ]
  ],
- "next_id": 125,
+ "next_id": 126,
  "parked": [],
  "retired": [
   {
@@ -9159,6 +9159,32 @@
     "risk": "normal",
     "title": "An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-125": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-123, T-124",
+    "done_when": [
+     "node tools/browser-check/bnn-file.mjs --playwright <absolute playwright-core entry> --browser <chrome>: Save As calls the stubbed save picker once and the OPFS file's bytes equal window.bunyan.toBnn()'s; after core.setParams on a wall a Save leaves the picker at 1 call and the file's bytes equal the new toBnn()",
+     "Open through the stubbed open picker reloads to a window.bunyan scene equal to the saved one with every element valid",
+     "with showSaveFilePicker deleted, Save As fires a download saved to a real disk file whose bytes equal toBnn()'s, and Open of that path through filechooser.setFiles reaches the same model",
+     "no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body; a defect it exposes is fixed in apps/web/src with a vitest test that fails first"
+    ],
+    "implements": "docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §5 (option a plus the fallback leg) · tools/browser-check/named-save.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-13",
+    "outcome": "a new tools/browser-check/bnn-file.mjs boots apps/web with ?fixture=storey-house in desktop Chrome and runs P7_bnn_file_design.md §5 steps 1-5: stubbed OPFS pickers for Save As, re-save and Open, and the download and file-input fallback through a real file on disk",
+    "requires": "browser",
+    "risk": "normal",
+    "title": "A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome",
+    "verify": "pnpm verify && node tools/browser-check/bnn-file.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "ready"
   }

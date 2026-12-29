@@ -193,6 +193,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-122 | ready | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
 | T-123 | ready | Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback | frontend | box | normal | — |
 | T-124 | ready | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
+| T-125 | blocked | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
 
 ---
 
@@ -1634,6 +1635,18 @@ informational provenance.
 - depends-on: — · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-13
 - from: D-20261229-01
+
+### T-125 — A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome
+- outcome: a new tools/browser-check/bnn-file.mjs boots apps/web with ?fixture=storey-house in desktop Chrome and runs P7_bnn_file_design.md §5 steps 1-5: stubbed OPFS pickers for Save As, re-save and Open, and the download and file-input fallback through a real file on disk
+- implements: docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §5 (option a plus the fallback leg) · tools/browser-check/named-save.mjs (the check pattern)
+- done-when: node tools/browser-check/bnn-file.mjs --playwright <absolute playwright-core entry> --browser <chrome>: Save As calls the stubbed save picker once and the OPFS file's bytes equal window.bunyan.toBnn()'s; after core.setParams on a wall a Save leaves the picker at 1 call and the file's bytes equal the new toBnn()
+- done-when: Open through the stubbed open picker reloads to a window.bunyan scene equal to the saved one with every element valid
+- done-when: with showSaveFilePicker deleted, Save As fires a download saved to a real disk file whose bytes equal toBnn()'s, and Open of that path through filechooser.setFiles reaches the same model
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box, and its JSON reports are in the PR body; a defect it exposes is fixed in apps/web/src with a vitest test that fails first
+- verify: pnpm verify && node tools/browser-check/bnn-file.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-123, T-124 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-13
+- requires: browser
 
 ## Discovered
 
