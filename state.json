@@ -5148,6 +5148,16 @@
    "status": "row",
    "text": "sectionCut of a full 360 revolve on a plane containing its seam (axis z, cut normal [0,1,0] through y=0) returns 2 of 5 cut curves with no ref; projectView drops ref-less curves (document.ts:1297-1302), so that elevation draws half the solid. Off-seam cuts attribute all. Measured T-122 probe.",
    "where": "packages/protocol/src/ops.ts:669"
+  },
+  {
+   "at": "2026-12-29T23:48Z",
+   "by": "brahim",
+   "harm": "none",
+   "id": "disc:19",
+   "main": "7b12c6b5ef8ca471fbb30118c3e0fe4333f2f8b6",
+   "status": "parked",
+   "text": "handoff/ is excluded from git only by .git/info/exclude, which prettier does not read, so any local handoff not prettier-clean turns pnpm verify red in the primary checkout and refuses every finish (B-20261229-04/-05); add handoff/ to .prettierignore",
+   "where": ".prettierignore"
   }
  ],
  "lane": "Bunyan",
