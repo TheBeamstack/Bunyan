@@ -162,9 +162,9 @@ from `OCC_VERSION_COMPLETE` and `__EMSCRIPTEN_*__` — compile-time macros — a
 `toolchainId()`; `createOcctKernel` refuses to boot a module whose answer differs from `OCCT_BUILD_ID`.
 So a relink on a different emsdk now fails loudly instead of silently mis-stamping every `.bnn`.
 
-**Reproducibility, verified 2026-11-25 (T-069):** two links on the pinned digest, in rootless podman,
+**Reproducibility, verified 2026-12-29 (T-127):** two links on the pinned digest, in rootless podman,
 gave the committed `bunyan-kernel.wasm` **byte for byte** both times — sha256
-`2b16b4e43f199e81dab8d3c3409b1758c3005b8d3b9145b940ba2ba9bbf09186`. T-022 (2026-08-21) first proved
+`cd9dc3a2e9710a4dd85ab1feb85c9c0b25afa0a737554e2ac3914f2b406a2574`. T-022 (2026-08-21) first proved
 the pin, against the float32-section artifact before it (`f34fef311af31cd63d1804147f6f8bde58d44a07c4b864193a1fd1ac5223d56a`,
 glue `044baac643940196224f4e70cb2ae66997f9f8baf60e82fc8774fef4a7568db5` as the linker emits it), so
 those hashes name nothing committed today. Step 3 alone, 75 s.

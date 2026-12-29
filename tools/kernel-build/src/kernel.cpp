@@ -2524,6 +2524,33 @@ emscripten::val sectionCut(const std::vector<int>& handles, double ox, double oy
         }
       }
 
+      // ⚠ THE SECOND HISTORY: A SECTION EDGE THAT IS AN OPERAND EDGE (T-127, disc:18). A plane
+      // containing a full revolve's seam returns the seam itself, and `Generated(face)` names no face
+      // for it — 2 of 5 curves on a seam-plane cut came back with no ref and the elevation drew half
+      // the solid. Such an edge is the operand's own edge (or `Modified` from it), so its owner is a
+      // face it bounds: the lowest canonical index among them, a seam's one face. Only edges the first
+      // history left unbound are bound here, so every attribution it already made is unchanged.
+      std::vector<int> canonOfFace(static_cast<std::size_t>(faceMap.Extent()) + 1, -1);
+      for (std::size_t c = 0; c < entry->faceOcct.size(); ++c) {
+        const int occtIndex = entry->faceOcct[c];
+        if (occtIndex >= 1 && occtIndex <= faceMap.Extent()) canonOfFace[occtIndex] = static_cast<int>(c);
+      }
+      TopTools_IndexedDataMapOfShapeListOfShape facesOfEdge;
+      TopExp::MapShapesAndAncestors(entry->shape, TopAbs_EDGE, TopAbs_FACE, facesOfEdge);
+      for (int e = 1; e <= facesOfEdge.Extent(); ++e) {
+        int owner = -1;
+        for (TopTools_ListIteratorOfListOfShape it(facesOfEdge(e)); it.More(); it.Next()) {
+          const int c = canonOfFace[faceMap.FindIndex(it.Value())];
+          if (c >= 0 && (owner < 0 || c < owner)) owner = c;
+        }
+        if (owner < 0) continue;
+        const TopoDS_Shape& input = facesOfEdge.FindKey(e);
+        if (!ownerOf.IsBound(input)) ownerOf.Bind(input, owner);
+        for (TopTools_ListIteratorOfListOfShape it(section.Modified(input)); it.More(); it.Next()) {
+          if (!ownerOf.IsBound(it.Value())) ownerOf.Bind(it.Value(), owner);
+        }
+      }
+
       for (TopExp_Explorer ex(section.Shape(), TopAbs_EDGE); ex.More(); ex.Next()) {
         const TopoDS_Edge& edge = TopoDS::Edge(ex.Current());
         BRepAdaptor_Curve curve(edge);

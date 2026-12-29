@@ -75,11 +75,11 @@ something, it is stated here in full, and the licence texts themselves are in
   the recipe and the tests both read.
 
   ⚠ THAT THIS IS A REAL PIN WAS DEMONSTRATED, NOT ASSUMED — and the demonstration
-  has a date attached because that is what makes it checkable. On 2026-11-25 the
+  has a date attached because that is what makes it checkable. On 2026-12-29 the
   kernel source was linked twice on this digest, and both links gave the module
   redistributed here BYTE FOR BYTE:
 
-    2b16b4e43f199e81dab8d3c3409b1758c3005b8d3b9145b940ba2ba9bbf09186
+    cd9dc3a2e9710a4dd85ab1feb85c9c0b25afa0a737554e2ac3914f2b406a2574
 
   ⚠ The JavaScript glue beside that module is the linker's output with one
   documented patch applied — `tools/kernel-build/postlink.mjs`, run by `link.sh`,
