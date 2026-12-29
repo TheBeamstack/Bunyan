@@ -1010,7 +1010,7 @@
 - expires: 2027-01-26
 - sends: 2027-01-18
 - ANSWER: surface
-- answered: -
+- answered: 2026-12-29T17:04Z
 
 ## D-20261229-02 start M-bunyan-14 (a sketched GenericSolid) or idle
 - opened: 2026-12-29T06:34Z
