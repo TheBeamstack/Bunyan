@@ -1026,6 +1026,19 @@
 - ANSWER: start
 - answered: 2026-12-29T17:05Z
 
+## D-20261229-03 Whether a sketched GenericSolid is one element type, and how its sketch arcs reach the kernel
+- opened: 2026-12-29T17:53Z
+- by: zayd
+- item: T-122
+- asks: Should the sketched GenericSolid be one element type that extrudes or revolves, with its sketch arcs kept in today's centre form, or two types, or one type with a new three-point arc field?
+- context: M-bunyan-14 lets an architect draw a closed sketch of lines and arcs on a Level and extrude or revolve it into a shape no named type models. Measured on real OCCT (docs/design/P7_generic_solid_design.md section 0): both operations build exact solids from a line-and-arc outline, and open or self-intersecting outlines are refused. one-type: a single GenericSolid element with an extrude-or-revolve choice; a revolve spins a vertical section about a vertical axis at a plan point (columns, domes, tanks); arcs stay as stored today (a centre point) and are converted for the kernel; no frozen file changes. two-types: the same, split into an extruded and a revolved element type, so each has only its own fields but a list of generic shapes must name both. via-arc: one-type, but each sketch arc also stores a point it passes through, the kernel's own form; this changes a frozen document file and so needs your signature on that change.
+- options: one-type | two-types | via-arc
+- default-if-silent: one-type
+- expires: 2027-02-16
+- sends: 2027-01-18
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
