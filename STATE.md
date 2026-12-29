@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-123
+next: builder (box) — T-124
 
 ## Claims
 
-none
+- T-123 zayd on task/T-123-save-save-as-and-open-of-a-bnn-file-run
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-125 — depends on T-123 (ready); depends on T-124 (ready)
+- T-125 — depends on T-123 (claimed); depends on T-124 (ready)
 - T-126 — depends on T-125 (ready)
 
 ## Open blockers

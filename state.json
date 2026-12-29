@@ -9176,8 +9176,8 @@
   "T-123": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-123-save-save-as-and-open-of-a-bnn-file-run",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "frontend",
@@ -9196,7 +9196,7 @@
     "title": "Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-124": {
    "approved": "",
