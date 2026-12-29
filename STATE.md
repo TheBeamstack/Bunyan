@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-122
+next: builder (box) — T-123
 
 ## Claims
 
-none
+- T-122 zayd on task/T-122-a-sketched-genericsolid-extruded-or-revo
 
 ## Review
 

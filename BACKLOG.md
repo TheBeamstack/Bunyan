@@ -190,7 +190,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-119 | done | A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised | backend | box | normal | — |
 | T-120 | done | A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised | backend | box | normal | T-119 |
 | T-121 | done | A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised | frontend | box | normal | T-120 |
-| T-122 | ready | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
+| T-122 | claimed | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
 | T-123 | ready | Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback | frontend | box | normal | — |
 | T-124 | ready | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
 | T-125 | blocked | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |

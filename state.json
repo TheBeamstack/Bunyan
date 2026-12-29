@@ -9090,8 +9090,8 @@
   "T-122": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-122-a-sketched-genericsolid-extruded-or-revo",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "spec",
@@ -9111,7 +9111,7 @@
     "title": "A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-123": {
    "approved": "",
