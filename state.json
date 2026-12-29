@@ -1220,7 +1220,7 @@
   },
   "B-20261229-04": {
    "by": "zayd",
-   "cleared": "-",
+   "cleared": "2026-12-29T23:49Z",
    "evidence": "cd /home/brahim/projects/Bunyan && npx prettier --check handoff/hmdnah/2026-12-29-T-127-step-1-seam-section-changes.md",
    "item": "T-127",
    "key": "T-127-prettier-hmdnah-handoff",
