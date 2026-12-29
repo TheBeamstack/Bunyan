@@ -9276,8 +9276,8 @@
   "T-127": {
    "approved": "not asked: risk: high alone (R94)",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-127-a-section-cut-through-a-full-revolve-s-s",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -9298,7 +9298,7 @@
     "title": "A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   }
  },
  "schema": 1
