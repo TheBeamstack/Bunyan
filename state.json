@@ -5720,7 +5720,7 @@
    ""
   ]
  ],
- "next_id": 123,
+ "next_id": 124,
  "parked": [],
  "retired": [
   {
@@ -9110,6 +9110,31 @@
     "risk": "normal",
     "title": "A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design",
     "verify": "pnpm docs:check"
+   },
+   "status": "ready"
+  },
+  "T-123": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "done_when": [
+     "test-first node tests over fake handles, red at main: across Save As then Save the save picker is called once and both writes carry saveDocument's bytes; queryPermission prompt leads to requestPermission with no picker; denied, no handle or NotFoundError falls back to Save As; a user AbortError does nothing, with no banner and no fallback",
+     "Open refuses a hostile file through loadBnn before anything is stored, shows a banner and stores nothing; an accepted file is written under docKey(name) with its handle, then requestOpen(key)",
+     "with showSaveFilePicker absent, or a picker throwing SecurityError or NotAllowedError, Save As downloads the same bytes through an <a download> and Open reads a hidden <input type=file accept=.bnn>; deleteDoc removes the handle with the bytes",
+     "a bunyan database at DB_VERSION 1 opens at 2 with its documents kept; no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261229-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §1, §3 b, §4 · docs/contracts/V1.0.0_spec.md §7 · apps/web/src/storage/documentStorage.ts, indexeddb.ts and apps/web/src/App.tsx (FilesPanel, deleteDoc)",
+    "machine": "box",
+    "milestone": "M-bunyan-13",
+    "outcome": "apps/web/src/storage gains saveToFile and openFromFile and a handles object store (DB_VERSION 2, keyed by docKey), and the FilesPanel in App.tsx gains Save, Save As… and Open…, as P7_bnn_file_design.md §1, §3 b and §4 rule",
+    "risk": "normal",
+    "title": "Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback",
+    "verify": "pnpm verify"
    },
    "status": "ready"
   }

@@ -191,6 +191,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-120 | done | A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised | backend | box | normal | T-119 |
 | T-121 | done | A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised | frontend | box | normal | T-120 |
 | T-122 | ready | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
+| T-123 | ready | Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback | frontend | box | normal | — |
 
 ---
 
@@ -1609,6 +1610,18 @@ informational provenance.
 - depends-on: — · area: spec · machine: box · risk: normal
 - milestone: M-bunyan-14
 - from: D-20261229-02
+
+### T-123 — Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback
+- outcome: apps/web/src/storage gains saveToFile and openFromFile and a handles object store (DB_VERSION 2, keyed by docKey), and the FilesPanel in App.tsx gains Save, Save As… and Open…, as P7_bnn_file_design.md §1, §3 b and §4 rule
+- implements: docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §1, §3 b, §4 · docs/contracts/V1.0.0_spec.md §7 · apps/web/src/storage/documentStorage.ts, indexeddb.ts and apps/web/src/App.tsx (FilesPanel, deleteDoc)
+- done-when: test-first node tests over fake handles, red at main: across Save As then Save the save picker is called once and both writes carry saveDocument's bytes; queryPermission prompt leads to requestPermission with no picker; denied, no handle or NotFoundError falls back to Save As; a user AbortError does nothing, with no banner and no fallback
+- done-when: Open refuses a hostile file through loadBnn before anything is stored, shows a banner and stores nothing; an accepted file is written under docKey(name) with its handle, then requestOpen(key)
+- done-when: with showSaveFilePicker absent, or a picker throwing SecurityError or NotAllowedError, Save As downloads the same bytes through an <a download> and Open reads a hidden <input type=file accept=.bnn>; deleteDoc removes the handle with the bytes
+- done-when: a bunyan database at DB_VERSION 1 opens at 2 with its documents kept; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: — · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-13
+- from: D-20261229-01
 
 ## Discovered
 
