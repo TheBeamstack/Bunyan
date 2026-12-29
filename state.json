@@ -1208,7 +1208,7 @@
   },
   "B-20261229-03": {
    "by": "hmdnah",
-   "cleared": "-",
+   "cleared": "2026-12-29T23:39Z",
    "evidence": "python3 /home/brahim/projects/diwan/scripts/state.py show --json: rows.T-126.spec has machine pc, no requires key, approved empty",
    "item": "T-126",
    "key": "r93-requires-browser",
