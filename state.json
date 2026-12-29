@@ -1229,6 +1229,16 @@
    "scope": "item",
    "title": "T-127 finish red on box: prettier flags hmdnah's local step-1 handoff",
    "why": "pnpm verify runs prettier --check . which reads the untracked, git-excluded file; prettier --write would renumber items 4,5,7 to 2,3,4"
+  },
+  "B-20261229-05": {
+   "by": "stop-rule",
+   "cleared": "-",
+   "item": "lane bunyan",
+   "key": "c1c57795aa87",
+   "need": "steward: remove what makes agent_finish.py refuse in this lane",
+   "opened": "2026-12-29T23:46Z",
+   "scope": "item",
+   "title": "stop rule: lane bunyan, refused twice by agent_finish.py: [commands] verify failed (1): pnpm verify"
   }
  },
  "board": [
