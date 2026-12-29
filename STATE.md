@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): approve — T-125
+next: builder (box) — T-125
 
 ## Claims
 
@@ -12,7 +12,7 @@ none
 
 ## Awaiting approval (R93)
 
-- T-125 A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome
+none
 
 ## Waits for the owner's session
 
