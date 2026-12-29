@@ -5091,7 +5091,8 @@
    "harm": "user",
    "id": "disc:18",
    "main": "90b748ca83e497f0330ff1e68e2ec38dcfe9cdce",
-   "status": "open",
+   "row": "T-127",
+   "status": "row",
    "text": "sectionCut of a full 360 revolve on a plane containing its seam (axis z, cut normal [0,1,0] through y=0) returns 2 of 5 cut curves with no ref; projectView drops ref-less curves (document.ts:1297-1302), so that elevation draws half the solid. Off-seam cuts attribute all. Measured T-122 probe.",
    "where": "packages/protocol/src/ops.ts:669"
   }
@@ -5779,7 +5780,7 @@
    ""
   ]
  ],
- "next_id": 127,
+ "next_id": 128,
  "parked": [],
  "retired": [
   {
@@ -9269,6 +9270,33 @@
     "session": "10",
     "title": "The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog",
     "verify": "a browser run on the pc"
+   },
+   "status": "ready"
+  },
+  "T-127": {
+   "approved": "not asked: risk: high alone (R94)",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "commands": [
+     "uv run --directory tools/oracle seed-goldens ../../tests/goldens"
+    ],
+    "done_when": [
+     "test-first, real OCCT, red at main: a full revolve about z cut with normal [0,1,0] through y=0 returns 5 of 5 curves with a ref, and projectView of that cut keeps all 5",
+     "every off-seam cut and every existing sectionCut, plan-view and elevation test is unchanged and green; revert-verified: removing the fix turns the 5-of-5 assertion red",
+     "no [frozen_surface] watched file changes; goldens the fix touches are re-seeded by uv run --directory tools/oracle seed-goldens ../../tests/goldens and the re-seed gate is green"
+    ],
+    "from": "disc:18",
+    "implements": "disc:18 · docs/contracts/V1.0.0_spec.md §5.2 (section-cut-based 2D views) · docs/decisions.md D26, D27 · packages/kernel-occt/src (sectionCut's curve attribution) · packages/document/src/document.ts projectView (lines 1297-1302)",
+    "machine": "box",
+    "milestone": "M-bunyan-14",
+    "outcome": "sectionCut of a 360-degree revolve on a plane containing its seam returns every cut curve with its sub-shape ref, so projectView keeps them all and the elevation draws the whole solid, as off-seam cuts already do",
+    "risk": "high",
+    "title": "A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid",
+    "verify": "pnpm verify"
    },
    "status": "ready"
   }

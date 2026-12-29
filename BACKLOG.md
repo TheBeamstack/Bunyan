@@ -195,6 +195,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-124 | ready | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
 | T-125 | blocked | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
 | T-126 | blocked | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
+| T-127 | ready | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
 
 ---
 
@@ -1660,6 +1661,18 @@ informational provenance.
 - milestone: M-bunyan-13
 - session: 10
 
+### T-127 — A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid
+- outcome: sectionCut of a 360-degree revolve on a plane containing its seam returns every cut curve with its sub-shape ref, so projectView keeps them all and the elevation draws the whole solid, as off-seam cuts already do
+- implements: disc:18 · docs/contracts/V1.0.0_spec.md §5.2 (section-cut-based 2D views) · docs/decisions.md D26, D27 · packages/kernel-occt/src (sectionCut's curve attribution) · packages/document/src/document.ts projectView (lines 1297-1302)
+- done-when: test-first, real OCCT, red at main: a full revolve about z cut with normal [0,1,0] through y=0 returns 5 of 5 curves with a ref, and projectView of that cut keeps all 5
+- done-when: every off-seam cut and every existing sectionCut, plan-view and elevation test is unchanged and green; revert-verified: removing the fix turns the 5-of-5 assertion red
+- done-when: no [frozen_surface] watched file changes; goldens the fix touches are re-seeded by uv run --directory tools/oracle seed-goldens ../../tests/goldens and the re-seed gate is green
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: **high**
+- milestone: M-bunyan-14
+- from: disc:18
+- command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
 ## Discovered
 
 _(unplanned findings; never claimed in the same turn that found them, per `AGENTS.md §3`. Each line: the
@@ -1803,4 +1816,4 @@ green · 96 files` committed and `907 · 95` on an uncommitted regen, the latter
 - 2026-12-24 disc:15 row T-112 packages/document/src/commands.ts:2259 — core.updateConstraint repoints a grid constraint's target without re-running requireMemberGrids, so repointing a beam end's or hosted column's x binding onto a y grid leaves it on two grids of one axis; core.updateGrid changing a bound grid's axis does the same (hmdnah review of PR #191, T-111) (harm: user, by hmdnah)
 - 2026-12-24 disc:16 row T-113 packages/document/src/commands.ts:1783 — core.deleteConstraint removes one of a hosted column's (or a beam end's) two grid bindings without re-running requireMemberGrids, leaving a single-axis binding that gridPointOf/gridPointsOf place with the missing coordinate silently at 0 (hmdnah review of PR #192, T-112) (harm: user, by hmdnah)
 - 2026-12-25 disc:17 parked docs/design/P5_step3_upper_storey_design.md — docs truth: §3 calls the storey fixture a new seed beside seedSlabHouse, but T-109 (01ff5ba) had already shipped seedStoreyHouse (10 x 8 m, D1, D2, W1); §0 Fixture S is a throwaway measurement house, not that seed. The rows were re-cut against main (B-20261225-01) (harm: none, by brahim)
-- 2026-12-29 disc:18 open packages/protocol/src/ops.ts:669 — sectionCut of a full 360 revolve on a plane containing its seam (axis z, cut normal [0,1,0] through y=0) returns 2 of 5 cut curves with no ref; projectView drops ref-less curves (document.ts:1297-1302), so that elevation draws half the solid. Off-seam cuts attribute all. Measured T-122 probe. (harm: user, by zayd)
+- 2026-12-29 disc:18 row T-127 packages/protocol/src/ops.ts:669 — sectionCut of a full 360 revolve on a plane containing its seam (axis z, cut normal [0,1,0] through y=0) returns 2 of 5 cut curves with no ref; projectView drops ref-less curves (document.ts:1297-1302), so that elevation draws half the solid. Off-seam cuts attribute all. Measured T-122 probe. (harm: user, by zayd)
