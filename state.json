@@ -1193,6 +1193,18 @@
    "scope": "item",
    "title": "PR #199 re-seed gate red: goldens touched, no value moved, no trailer",
    "why": "CI run 52425099581 at 12941f5 fails scripts/check-reseed.mjs: packages/types/src/{index,roof,slab}.ts are geometry files, the goldens diff is seededAt only, and the PR's one commit carries no Re-seed-unchanged: trailer; the builder's handoff names the gate unverified and its own re-seed moved only seededAt"
+  },
+  "B-20261229-02": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "evidence": "gh run view 52637033600 --log-failed (Re-seed gate step); node scripts/check-reseed.mjs prints 'no BASE_REF ... skipping'",
+   "item": "T-127",
+   "key": "reseed-gate-red",
+   "need": "builder: zayd: make the re-seed gate green on PR #207 for T-127, either by a Re-seed-unchanged: trailer stating why no golden value moves or by dropping the seededAt-only golden change, then push",
+   "opened": "2026-12-29T23:34Z",
+   "scope": "item",
+   "title": "T-127 PR #207 CI red at 9c36d77: re-seed gate, goldens touched but no value moved",
+   "why": "check-reseed.mjs fails: geometry.golden.json changed only seededAt while kernel.cpp/wasm/toolchain.json changed; local pnpm verify skips the gate without BASE_REF, so done-when 3 (re-seed gate green) is unmet; main 7b12c6b is green"
   }
  },
  "board": [
@@ -9275,7 +9287,9 @@
   },
   "T-127": {
    "approved": "not asked: risk: high alone (R94)",
-   "blockers": [],
+   "blockers": [
+    "B-20261229-02"
+   ],
    "branch": "task/T-127-a-section-cut-through-a-full-revolve-s-s",
    "holder": "zayd",
    "pr": 207,
