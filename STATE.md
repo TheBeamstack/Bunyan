@@ -1,6 +1,6 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: reviewer (box): PR #198 — T-118
+next: reviewer (box): approve — T-121
 
 ## Claims
 
@@ -9,11 +9,10 @@ none
 ## Review
 
 - T-118 PR #198 by zayd — reviewer (box): PR #198
-- T-120 PR #200 by zayd — reviewer (box): PR #200
 
 ## Awaiting approval (R93)
 
-none
+- T-121 A small practice's house gets its roof in desktop Chrome, the Roof Plan and the elevation redrawn when Level L02 is raised
 
 ## Waits for the owner's session
 
@@ -21,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-121 — depends on T-120 (review)
+none
 
 ## Open blockers
 
