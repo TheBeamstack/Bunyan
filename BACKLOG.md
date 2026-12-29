@@ -194,6 +194,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-123 | ready | Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback | frontend | box | normal | — |
 | T-124 | ready | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
 | T-125 | blocked | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
+| T-126 | blocked | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
 
 ---
 
@@ -1647,6 +1648,17 @@ informational provenance.
 - depends-on: T-123, T-124 · area: frontend · machine: box · risk: normal
 - milestone: M-bunyan-13
 - requires: browser
+
+### T-126 — The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog
+- outcome: one attended run on the pc confirms what the box check stubs: Chrome's own save and open dialogs write and read a real .bnn file, a second Save shows no dialog, and after a reload Resume saving writes through the kept handle, as P7_bnn_file_design.md §5 rules
+- implements: docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §3 (after a reload), §5 (the attended check) · docs/contracts/V1.0.0_spec.md §7
+- done-when: in desktop Chrome on the pc, Save As shows the system dialog and writes a .bnn file to disk; an edit then Save writes that file again with no dialog
+- done-when: Open of that file through the system dialog gives the same model; after a reload the panel offers Resume saving and one click saves with no picker
+- done-when: the PR body records the Chrome version, the file's path and byte length after each save, and queryPermission's value after the reload
+- verify: a browser run on the pc
+- depends-on: T-125 · area: frontend · machine: pc · risk: normal
+- milestone: M-bunyan-13
+- session: 10
 
 ## Discovered
 
