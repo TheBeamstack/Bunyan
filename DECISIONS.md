@@ -999,6 +999,19 @@
 - ANSWER: start
 - answered: 2026-12-28T04:36Z
 
+## D-20261229-01 Where a .bnn Save As and Open live under D19
+- opened: 2026-12-29T00:09Z
+- by: zayd
+- item: T-118
+- asks: Do Save, Save As and Open to a local .bnn file stay app-shell actions, or does the command layer carry them for every actor
+- context: D19 (spec 4.6.1) says every action from every actor is a Command, but a Command edits the Document and Save and Open do not; they move bytes to and from a disk file, and the browser's file pickers need a click that an agent cannot make. shell: the app's File panel calls the pickers and saveBnn/loadBnn, and window.bunyan gains nothing, so an agent cannot save a file. surface: the same, plus window.bunyan gets toBnn() returning the bytes and openBnn(bytes) reopening them, so an agent can save and open without the pickers; this is an app change only. command: register core.saveAs/core.open in @bunyan/document, which knows nothing of browser files, so the pickers still sit in the app and the Command would only produce or take bytes. Design: docs/design/P7_bnn_file_design.md section 2.
+- options: shell|surface|command
+- default-if-silent: surface
+- expires: 2027-01-26
+- sends: 2027-01-18
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
