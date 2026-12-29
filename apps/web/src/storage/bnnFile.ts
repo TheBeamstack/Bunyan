@@ -192,18 +192,48 @@ export async function openFromFile(io: {
         ? await io.access.chooseFile()
         : undefined;
   if (file === undefined) return { kind: 'cancelled' };
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  try {
+    const key = await storeOpened(
+      io,
+      file.name.replace(/\.bnn$/i, ''),
+      new Uint8Array(await file.arrayBuffer()),
+      handle,
+    );
+    return { kind: 'opened', key };
+  } catch (error) {
+    if (!(error instanceof BnnRefused)) throw error;
+    return { kind: 'refused', message: error.message };
+  }
+}
+
+/** `loadBnn`'s refusal of an opened file, carrying its message. */
+export class BnnRefused extends Error {}
+
+/**
+ * The Open row from the `loadBnn` check onward (design §1): checked before anything is stored (else a
+ * `BnnRefused`), written under `docKey(name)` with `handle` (none drops a stale one), then `requestOpen`.
+ */
+export async function storeOpened(
+  io: {
+    readonly store: StorageAdapter;
+    readonly handles: HandleStore;
+    readonly requestOpen: (key: string) => void;
+  },
+  name: string,
+  bytes: Uint8Array,
+  handle?: BnnFileHandle,
+): Promise<string> {
   try {
     loadBnn(bytes);
   } catch (error) {
-    return { kind: 'refused', message: error instanceof Error ? error.message : String(error) };
+    throw new BnnRefused(error instanceof Error ? error.message : String(error));
   }
-  const key = docKey(file.name.replace(/\.bnn$/i, ''));
+  const key = docKey(name);
   await io.store.write(key, bytes);
   if (handle === undefined) await io.handles.removeHandle(key);
   else await io.handles.putHandle(key, handle);
   io.requestOpen(key);
-  return { kind: 'opened', key };
+  return key;
 }
 
 interface PickerWindow {
