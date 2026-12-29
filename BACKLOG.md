@@ -193,7 +193,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-122 | review | A sketched GenericSolid, extruded or revolved from a closed sketch on a Level, is ruled in a design | spec | box | normal | — |
 | T-123 | done | Save, Save As and Open of a .bnn file run in the app through stored file handles, with the download fallback | frontend | box | normal | — |
 | T-124 | done | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
-| T-125 | claimed | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
+| T-125 | review | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
 | T-126 | blocked | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
 | T-127 | ready | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
 

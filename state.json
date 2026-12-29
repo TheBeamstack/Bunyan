@@ -9227,7 +9227,7 @@
    "blockers": [],
    "branch": "task/T-125-a-browser-check-proves-save-as-a-picker",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 206,
    "spec": {
     "area": "frontend",
     "depends_on": "T-123, T-124",
@@ -9246,7 +9246,7 @@
     "title": "A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome",
     "verify": "pnpm verify && node tools/browser-check/bnn-file.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-126": {
    "approved": "",

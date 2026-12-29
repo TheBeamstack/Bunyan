@@ -4,11 +4,12 @@ next: builder (box) — T-127
 
 ## Claims
 
-- T-125 zayd on task/T-125-a-browser-check-proves-save-as-a-picker
+none
 
 ## Review
 
 - T-122 PR #203 by zayd — reviewer (box): PR #203
+- T-125 PR #206 by zayd — reviewer (box): PR #206
 
 ## Awaiting approval (R93)
 
@@ -20,7 +21,7 @@ none
 
 ## BLOCKED
 
-- T-126 — depends on T-125 (claimed)
+- T-126 — depends on T-125 (review)
 
 ## Open blockers
 
