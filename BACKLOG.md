@@ -1658,6 +1658,7 @@ informational provenance.
 - done-when: the PR body records the Chrome version, the file's path and byte length after each save, and queryPermission's value after the reload
 - verify: a browser run on the pc
 - depends-on: T-125 · area: frontend · machine: pc · risk: normal
+- note: steward 2026-12-29 (B-20261229-03): routes owner, gated by machine: pc and session: 10; requires: browser would route it box, whose headless Chromium cannot run the real system dialogs this row exists to check
 - milestone: M-bunyan-13
 - session: 10
 

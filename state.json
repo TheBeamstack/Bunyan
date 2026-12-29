@@ -9291,6 +9291,7 @@
     "implements": "docs/MILESTONES.toml M-bunyan-13 goal · docs/design/P7_bnn_file_design.md §3 (after a reload), §5 (the attended check) · docs/contracts/V1.0.0_spec.md §7",
     "machine": "pc",
     "milestone": "M-bunyan-13",
+    "note": "steward 2026-12-29 (B-20261229-03): routes owner, gated by machine: pc and session: 10; requires: browser would route it box, whose headless Chromium cannot run the real system dialogs this row exists to check",
     "outcome": "one attended run on the pc confirms what the box check stubs: Chrome's own save and open dialogs write and read a real .bnn file, a second Save shows no dialog, and after a reload Resume saving writes through the kept handle, as P7_bnn_file_design.md §5 rules",
     "risk": "normal",
     "session": "10",
