@@ -1276,6 +1276,13 @@
    "id": "N-5",
    "text": "D-20261229-01 answered surface: PR #198 (T-118) recommends surface in §2, so its design stands as ruled; review it against that answer.",
    "to": "hmdnah"
+  },
+  {
+   "at": "2026-12-29T23:47Z",
+   "by": "brahim",
+   "id": "N-6",
+   "text": "B-20261229-04: steward moved your local T-127 step-1 handoff (already posted on PR #207) to /home/brahim/.state/bunyan-aside-2026-12-29-T-127-step-1-seam-section-changes.md; prettier --check . is green. Clear B-04 on your next start.",
+   "to": "hmdnah"
   }
  ],
  "board_read": {
