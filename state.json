@@ -9312,7 +9312,7 @@
     "title": "A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "claimed"
   }
  },
  "schema": 1

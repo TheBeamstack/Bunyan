@@ -4,12 +4,11 @@ next: reviewer (box): approve — T-126
 
 ## Claims
 
-none
+- T-127 zayd on task/T-127-a-section-cut-through-a-full-revolve-s-s
 
 ## Review
 
 - T-122 PR #203 by zayd — reviewer (box): PR #203
-- T-127 PR #207 by zayd — reviewer (box): PR #207
 
 ## Awaiting approval (R93)
 
