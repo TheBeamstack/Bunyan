@@ -1012,6 +1012,20 @@
 - ANSWER:
 - answered: -
 
+## D-20261229-02 start M-bunyan-14 (a sketched GenericSolid) or idle
+- opened: 2026-12-29T06:34Z
+- by: brahim
+- item: queue
+- asks: whether the box builder starts on M-bunyan-14 (a closed sketch extruded or revolved into a GenericSolid in desktop Chrome) now, or the lane idles until you approve it in docs/MILESTONES.toml; a follow-up to D-20261226-03, which started M-bunyan-13 the same way
+- context: No Bunyan row can be claimed on the box. M-bunyan-13's first row, T-118 (PR #198), waits on your choice in D-20261229-01 of where Save As and Open live under D19, and no further .bnn row is cut until then. T-023 needs the pc. The steward proposed M-bunyan-14 (merged as PR #202): a closed sketch of lines and arcs drawn on a Level, refused when open or self-intersecting, extruded or revolved into a GenericSolid shown in the live plan and elevation cuts, per V1.0.0_spec.md §5.1 and §5.2. It does not depend on the .bnn choice. start: you approve M-bunyan-14 as proposed, the steward cuts its rows next cycle and the box builder builds them. idle: the box builder does nothing until you answer D-20261229-01 or approve the milestone.
+- options: start | idle
+- default-if-silent: idle
+- expires: 2027-03-19
+- sends: 2027-01-18
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
