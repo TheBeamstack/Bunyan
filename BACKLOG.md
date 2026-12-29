@@ -195,7 +195,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-124 | done | An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn | frontend | box | normal | — |
 | T-125 | done | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
 | T-126 | ready | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
-| T-127 | claimed | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
+| T-127 | review | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
 
 ---
 
