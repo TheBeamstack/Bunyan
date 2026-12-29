@@ -8976,8 +8976,8 @@
   "T-120": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-120-a-roof-house-fixture-carries-a-flat-roof",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -8997,7 +8997,7 @@
     "title": "A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-121": {
    "approved": "",
