@@ -797,3 +797,53 @@ export async function seedDimensionHouse(doc: DocumentContext): Promise<Dimensio
   ).changes[0]!.id;
   return { ...house, dimensionId };
 }
+
+/** What `seedRoofHouse` authored, by id. */
+export interface RoofHouse extends StoreyHouse {
+  readonly roof: ElementId;
+  readonly roofPlanId: string;
+}
+
+/**
+ * The roof fixture house (T-120, `P5_step3_roof_design.md` §4 a, §5): `seedStoreyHouse` plus a flat
+ * `ROOF-280` `core.roof` on L02 over the walls' outline, its underside at L02 where the L01 walls' tops
+ * meet it (§3 b), and a fifth view, `Roof Plan`, cutting mid-roof at L02 + 140.
+ */
+export async function seedRoofHouse(doc: DocumentContext): Promise<RoofHouse> {
+  const house = await seedStoreyHouse(doc);
+  await doc.execute('core.createStyle', {
+    id: 'ROOF-280',
+    name: 'Flat roof 280mm',
+    typeId: 'core.roof',
+    layers: [
+      { name: 'structure', materialId: 'concrete', thickness: 250, discipline: 'structural' },
+      { name: 'finish.floor', materialId: 'tile', thickness: 30, discipline: 'architectural' },
+    ],
+  });
+  const roof = (
+    await doc.execute('core.createElement', {
+      typeId: 'core.roof',
+      styleId: 'ROOF-280',
+      containerId: 'L02',
+      name: 'Roof',
+      params: {
+        boundary: [
+          [0, 0],
+          [10000, 0],
+          [10000, 8000],
+          [0, 8000],
+        ],
+      },
+    })
+  ).changes[0]!.id;
+  const roofPlanId = (
+    await doc.execute('core.createView', {
+      kind: 'plan',
+      name: 'Roof Plan',
+      scale: 100,
+      levelId: 'L02',
+      cutHeight: 140,
+    })
+  ).changes[0]!.id;
+  return { ...house, roof, roofPlanId };
+}
