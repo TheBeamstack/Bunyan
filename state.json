@@ -8908,7 +8908,7 @@
    "blockers": [],
    "branch": "task/T-118-a-bnn-file-s-save-as-same-session-re-sav",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 198,
    "spec": {
     "area": "spec",
     "done_when": [
@@ -8928,7 +8928,7 @@
     "title": "A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design",
     "verify": "pnpm docs:check"
    },
-   "status": "claimed"
+   "status": "review"
   }
  },
  "schema": 1
