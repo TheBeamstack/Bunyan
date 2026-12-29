@@ -4,11 +4,12 @@ next: reviewer (box): PR #198 — T-118
 
 ## Claims
 
-- T-120 zayd on task/T-120-a-roof-house-fixture-carries-a-flat-roof
+none
 
 ## Review
 
 - T-118 PR #198 by zayd — reviewer (box): PR #198
+- T-120 PR #200 by zayd — reviewer (box): PR #200
 
 ## Awaiting approval (R93)
 
@@ -20,7 +21,7 @@ none
 
 ## BLOCKED
 
-- T-121 — depends on T-120 (claimed)
+- T-121 — depends on T-120 (review)
 
 ## Open blockers
 
