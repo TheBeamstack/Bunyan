@@ -29,6 +29,7 @@ import {
   type StorageAdapter,
 } from '@bunyan/document';
 
+import type { HandleStore } from './bnnFile';
 import { createBnnZipper, type BnnZipper, type ZipStep } from './bnnZip';
 import { cacheKeyerOn } from './cacheKey';
 import { cacheIndexOpenerOn } from './cacheOpen';
@@ -137,13 +138,35 @@ export async function saveDocument(
   zipper: BnnZipper,
   observe?: (step: 'assemble', ms: number) => void,
 ): Promise<string> {
+  return (await saveDocumentBytes(store, name, scene, options, zipper, observe)).key;
+}
+
+/** `saveDocument`, also returning the stored bytes: what a Save or Save As writes to the file (T-123). */
+export async function saveDocumentBytes(
+  store: StorageAdapter,
+  name: string,
+  scene: Scene,
+  options: SaveOptions,
+  zipper: BnnZipper,
+  observe?: (step: 'assemble', ms: number) => void,
+): Promise<{ key: string; bytes: Uint8Array }> {
   const assembling = performance.now();
   const { entries, signing } = assembleUnsignedBnnEntries(scene, options, true);
   observe?.('assemble', performance.now() - assembling);
   const bytes = await zipper.zip(entries, signing, scene);
   const key = docKey(name);
   await store.write(key, bytes);
-  return key;
+  return { key, bytes };
+}
+
+/** Delete a stored document and its file handle (P7 design §3). */
+export async function deleteDocument(
+  store: StorageAdapter,
+  handles: HandleStore,
+  key: string,
+): Promise<void> {
+  await store.remove(key);
+  await handles.removeHandle(key);
 }
 
 /** Read a stored `.bnn` and parse it into the `InitialDocument` the boot path rebuilds from. */
