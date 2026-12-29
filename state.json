@@ -1205,6 +1205,18 @@
    "scope": "item",
    "title": "T-127 PR #207 CI red at 9c36d77: re-seed gate, goldens touched but no value moved",
    "why": "check-reseed.mjs fails: geometry.golden.json changed only seededAt while kernel.cpp/wasm/toolchain.json changed; local pnpm verify skips the gate without BASE_REF, so done-when 3 (re-seed gate green) is unmet; main 7b12c6b is green"
+  },
+  "B-20261229-03": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "evidence": "python3 /home/brahim/projects/diwan/scripts/state.py show --json: rows.T-126.spec has machine pc, no requires key, approved empty",
+   "item": "T-126",
+   "key": "r93-requires-browser",
+   "need": "steward: add requires: browser to T-126 with state.py edit T-126 --requires browser, then hmdnah re-runs approve",
+   "opened": "2026-12-29T23:38Z",
+   "scope": "item",
+   "title": "R93: T-126 not approved, its done-when needs desktop Chrome but it has no requires: browser",
+   "why": "done-when items 1-2 run Save As, Save and Open in desktop Chrome on the pc, and _STEWARD.md Rows puts a done-when's browser need in requires:, yet T-126 has requires: empty, so no claim probes Chrome (protocol.NEEDS browser)"
   }
  },
  "board": [
@@ -9262,7 +9274,9 @@
   },
   "T-126": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20261229-03"
+   ],
    "branch": "",
    "holder": "",
    "pr": 0,
