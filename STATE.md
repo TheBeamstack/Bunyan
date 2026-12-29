@@ -4,11 +4,11 @@ next: builder (box) — T-123
 
 ## Claims
 
-- T-122 zayd on task/T-122-a-sketched-genericsolid-extruded-or-revo
+none
 
 ## Review
 
-none
+- T-122 PR #203 by zayd — reviewer (box): PR #203
 
 ## Awaiting approval (R93)
 
