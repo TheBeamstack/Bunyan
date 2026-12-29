@@ -5648,7 +5648,7 @@
    ""
   ]
  ],
- "next_id": 120,
+ "next_id": 121,
  "parked": [],
  "retired": [
   {
@@ -8955,6 +8955,32 @@
     "outcome": "packages/types/src/roof.ts registers core.roof beside core.slab: slab §1's layered body from the same builder, a boundary, heightOffset, slope (degrees, 0..60, default 0), slopeDirection [dx, dy] uphill and slopeOrigin [x, y] (required when slope is not 0); its underside sits at its Level's elevation + heightOffset (design §3 b), slope 0 builds the flat body, each layer is the outline lifted onto the sloped plane and swept vertically by its thickness (§2 a, §0 M10); defaultClassification IfcRoof; exposedRefs as slab §5 a",
     "risk": "normal",
     "title": "A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-120": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-119",
+    "done_when": [
+     "test-first, real OCCT, red at main: a test seeds seedRoofHouse and projects each stored view: Level 00 Plan, Level 01 Plan and Level 01 Slab Plan draw no roof curve (§0 M5), Section A draws the roof's 8 curves (§0 M6), and Roof Plan draws the roof outline alone, 4 curves (§0 M8)",
+     "the same test runs core.updateContainer {id: 'L02', elevation: 6300}: the roof spans 6300..6580, the L01 walls 3000..6300 so their tops meet its underside before and after (§0 M2, M3), Roof Plan's plane follows to 6440 and still draws 4 curves, Section A's roof curves rise 300, brokenRefs() is empty, and no view is re-authored",
+     "revert-verified: binding the L01 walls' top by height instead of topLevel L02 turns the meet-after-raise assertion red",
+     "seedStoreyHouse and every other seed and tools/browser-check script are byte-unchanged; no [frozen_surface] watched file and no [reseed] source changes"
+    ],
+    "from": "D-20261226-02",
+    "implements": "docs/design/P5_step3_roof_design.md §4 a, §5 and §0 M2, M3, M5, M6, M8 (the measured counts) · docs/contracts/core_logic.md §3.2, §3.10 · docs/decisions.md D52, D81 · apps/web/src/scaffold/seed.ts seedStoreyHouse (the pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-12",
+    "outcome": "apps/web/src/scaffold/seed.ts gains seedRoofHouse beside seedStoreyHouse: seedStoreyHouse's house plus a flat SLAB-280-style core.roof (T-119) on L02 over the walls' outline, the upper walls unchanged (topLevel L02, no offset, design §4 a), and a fifth stored view Roof Plan (plan, L02, cutHeight +140) authored by core.createView; seedStoreyHouse is byte-unchanged",
+    "risk": "normal",
+    "title": "A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised",
     "verify": "pnpm verify"
    },
    "status": "ready"

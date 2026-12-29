@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-none
+- T-120 — depends on T-119 (ready)
 
 ## Open blockers
 

@@ -188,6 +188,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-117 | done | A house's flat or single-slope roof slab on Level L02, and how the upper walls' tops meet it, are ruled in a design | spec | box | normal | — |
 | T-118 | review | A .bnn file's Save As, same-session re-save and Open in desktop Chrome are ruled in a design | spec | box | normal | — |
 | T-119 | ready | A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised | backend | box | normal | — |
+| T-120 | blocked | A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised | backend | box | normal | T-119 |
 
 ---
 
@@ -1567,6 +1568,18 @@ informational provenance.
 - milestone: M-bunyan-12
 - from: D-20261226-02
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-120 — A roof-house fixture carries a flat roof on Level L02 over the storey house, drawn by a Roof Plan and the elevation, and both follow when L02 is raised
+- outcome: apps/web/src/scaffold/seed.ts gains seedRoofHouse beside seedStoreyHouse: seedStoreyHouse's house plus a flat SLAB-280-style core.roof (T-119) on L02 over the walls' outline, the upper walls unchanged (topLevel L02, no offset, design §4 a), and a fifth stored view Roof Plan (plan, L02, cutHeight +140) authored by core.createView; seedStoreyHouse is byte-unchanged
+- implements: docs/design/P5_step3_roof_design.md §4 a, §5 and §0 M2, M3, M5, M6, M8 (the measured counts) · docs/contracts/core_logic.md §3.2, §3.10 · docs/decisions.md D52, D81 · apps/web/src/scaffold/seed.ts seedStoreyHouse (the pattern)
+- done-when: test-first, real OCCT, red at main: a test seeds seedRoofHouse and projects each stored view: Level 00 Plan, Level 01 Plan and Level 01 Slab Plan draw no roof curve (§0 M5), Section A draws the roof's 8 curves (§0 M6), and Roof Plan draws the roof outline alone, 4 curves (§0 M8)
+- done-when: the same test runs core.updateContainer {id: 'L02', elevation: 6300}: the roof spans 6300..6580, the L01 walls 3000..6300 so their tops meet its underside before and after (§0 M2, M3), Roof Plan's plane follows to 6440 and still draws 4 curves, Section A's roof curves rise 300, brokenRefs() is empty, and no view is re-authored
+- done-when: revert-verified: binding the L01 walls' top by height instead of topLevel L02 turns the meet-after-raise assertion red
+- done-when: seedStoreyHouse and every other seed and tools/browser-check script are byte-unchanged; no [frozen_surface] watched file and no [reseed] source changes
+- verify: pnpm verify
+- depends-on: T-119 · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-12
+- from: D-20261226-02
 
 ## Discovered
 
