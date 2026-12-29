@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-125
+next: builder (box) — T-127
 
 ## Claims
 
-none
+- T-125 zayd on task/T-125-a-browser-check-proves-save-as-a-picker
 
 ## Review
 
@@ -20,7 +20,7 @@ none
 
 ## BLOCKED
 
-- T-126 — depends on T-125 (ready)
+- T-126 — depends on T-125 (claimed)
 
 ## Open blockers
 
