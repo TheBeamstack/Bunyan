@@ -8933,8 +8933,8 @@
   "T-119": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-119-a-core-roof-element-builds-a-layered-fla",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -8957,7 +8957,7 @@
     "title": "A core.roof element builds a layered flat or single-slope roof whose underside sits on its Level and follows it when the Level is raised",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-120": {
    "approved": "",
