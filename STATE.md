@@ -4,11 +4,12 @@ next: builder (box) — T-127
 
 ## Claims
 
-- T-124 zayd on task/T-124-an-agent-saves-and-opens-a-bnn-without-t
+none
 
 ## Review
 
 - T-122 PR #203 by zayd — reviewer (box): PR #203
+- T-124 PR #205 by zayd — reviewer (box): PR #205
 
 ## Awaiting approval (R93)
 
@@ -20,7 +21,7 @@ none
 
 ## BLOCKED
 
-- T-125 — depends on T-124 (claimed)
+- T-125 — depends on T-124 (review)
 - T-126 — depends on T-125 (ready)
 
 ## Open blockers

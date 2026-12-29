@@ -9203,7 +9203,7 @@
    "blockers": [],
    "branch": "task/T-124-an-agent-saves-and-opens-a-bnn-without-t",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 205,
    "spec": {
     "area": "frontend",
     "done_when": [
@@ -9220,7 +9220,7 @@
     "title": "An agent saves and opens a .bnn without the pickers through window.bunyan.toBnn and openBnn",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-125": {
    "approved": "",
