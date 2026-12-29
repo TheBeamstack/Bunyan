@@ -5035,6 +5035,16 @@
    "status": "parked",
    "text": "docs truth: §3 calls the storey fixture a new seed beside seedSlabHouse, but T-109 (01ff5ba) had already shipped seedStoreyHouse (10 x 8 m, D1, D2, W1); §0 Fixture S is a throwaway measurement house, not that seed. The rows were re-cut against main (B-20261225-01)",
    "where": "docs/design/P5_step3_upper_storey_design.md"
+  },
+  {
+   "at": "2026-12-29T17:49Z",
+   "by": "zayd",
+   "harm": "user",
+   "id": "disc:18",
+   "main": "90b748ca83e497f0330ff1e68e2ec38dcfe9cdce",
+   "status": "open",
+   "text": "sectionCut of a full 360 revolve on a plane containing its seam (axis z, cut normal [0,1,0] through y=0) returns 2 of 5 cut curves with no ref; projectView drops ref-less curves (document.ts:1297-1302), so that elevation draws half the solid. Off-seam cuts attribute all. Measured T-122 probe.",
+   "where": "packages/protocol/src/ops.ts:669"
   }
  ],
  "lane": "Bunyan",
