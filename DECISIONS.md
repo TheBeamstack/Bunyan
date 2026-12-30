@@ -1039,6 +1039,20 @@
 - ANSWER:
 - answered: -
 
+## D-20261230-01 start M-bunyan-15 (fillet and chamfer on an element edge) or idle
+- opened: 2026-12-30T02:34Z
+- by: brahim
+- item: queue
+- asks: whether the box builder starts on M-bunyan-15 (a fillet or chamfer on a column, beam or slab edge in desktop Chrome) now, or the lane idles until you approve it in docs/MILESTONES.toml; a follow-up to D-20261229-02, which started M-bunyan-14 the same way
+- context: No Bunyan row can be claimed on the box. M-bunyan-14's design row T-122 (PR #203) waits on your choice in D-20261229-03 of whether a sketched GenericSolid is one element type and how its arcs reach the kernel, and no further GenericSolid row is cut until then. M-bunyan-13's last row T-126 and T-023 need the owner's pc session. The steward proposed M-bunyan-15 (merged as PR #208): a fillet or chamfer on a column, beam or slab edge, named by its SubShapeRef so it holds when the element is resized, refused when the radius is larger than the edge allows, shown in the live plan and elevation cuts, per V1.0.0_spec.md section 5.2. It does not depend on the GenericSolid choice. start: you approve M-bunyan-15 as proposed, the steward cuts its rows next cycle and the box builder builds them. idle: the box builder does nothing until you answer D-20261229-03 or approve the milestone.
+- options: start | idle
+- default-if-silent: idle
+- expires: 2027-02-27
+- sends: 2027-01-25
+- directions-read: P-20261118-01, P-20261118-02, P-20261118-03, P-20261118-04, P-20261118-05 — P-20261118-02 says propose and cut no row before approval, which is done; none answers this
+- ANSWER:
+- answered: -
+
 ## P-20261118-01 what the steward does when a measured performance bar fails
 - opened: 2026-11-18T16:35Z
 - by: brahim
