@@ -9460,8 +9460,8 @@
   "T-129": {
    "approved": "",
    "blockers": [],
-   "branch": "",
-   "holder": "",
+   "branch": "task/T-129-a-slab-carries-a-fillet-or-chamfer-on-an",
+   "holder": "zayd",
    "pr": 0,
    "spec": {
     "area": "backend",
@@ -9480,7 +9480,7 @@
     "title": "A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
     "verify": "pnpm verify"
    },
-   "status": "ready"
+   "status": "claimed"
   },
   "T-130": {
    "approved": "",

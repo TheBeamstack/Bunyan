@@ -1,10 +1,10 @@
 # STATE — Bunyan, rendered from `state.json` by scripts/state.py; never edited by hand
 
-next: builder (box) — T-129
+next: reviewer (box): PR #203 — T-122
 
 ## Claims
 
-none
+- T-129 zayd on task/T-129-a-slab-carries-a-fillet-or-chamfer-on-an
 
 ## Review
 
@@ -21,7 +21,7 @@ none
 
 ## BLOCKED
 
-- T-130 — depends on T-129 (ready)
+- T-130 — depends on T-129 (claimed)
 
 ## Open blockers
 
