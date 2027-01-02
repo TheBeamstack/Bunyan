@@ -5211,6 +5211,16 @@
    "status": "parked",
    "text": "handoff/ is excluded from git only by .git/info/exclude, which prettier does not read, so any local handoff not prettier-clean turns pnpm verify red in the primary checkout and refuses every finish (B-20261229-04/-05); add handoff/ to .prettierignore",
    "where": ".prettierignore"
+  },
+  {
+   "at": "2027-01-02T18:42Z",
+   "by": "brahim",
+   "harm": "none",
+   "id": "disc:20",
+   "main": "84c0bb010ed94db56f7a152c2a1e83c0733fc6f5",
+   "status": "parked",
+   "text": "edge treatments name their nodes by position (<part>~edge.<i>), so removing an earlier treatment renames the faces later ones created; nothing refers to them yet (hmdnah, PR #209 review)",
+   "where": "packages/types/src/linearmember.ts"
   }
  ],
  "lane": "Bunyan",
