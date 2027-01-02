@@ -1031,6 +1031,8 @@ export const setParamsCommand: Command = {
       );
     }
 
+    refuseRenumberedEdgeTreatments(element, (args['params'] ?? {}) as Params);
+
     const after: Element = { ...element, params };
     return ctx.edit(
       `Edit ${type.label}`,
@@ -1040,6 +1042,26 @@ export const setParamsCommand: Command = {
     );
   },
 };
+
+/**
+ * A polygon element's edge token names its boundary segment by index (D26 `lateral.k`), so a `boundary`
+ * edit that changes the vertex count would move a stored edge treatment onto another edge (D1 forbids).
+ * Refused unless the same edit restates `edgeTreatments`; an edit that keeps the count (a vertex move)
+ * keeps every segment index, and so every treatment on its edge.
+ */
+function refuseRenumberedEdgeTreatments(element: Element, patch: Params): void {
+  const stored = element.params['edgeTreatments'];
+  const before = element.params['boundary'];
+  const next = patch['boundary'];
+  if (!Array.isArray(stored) || stored.length === 0 || 'edgeTreatments' in patch) return;
+  if (!Array.isArray(before) || !Array.isArray(next) || next.length === before.length) return;
+  throw new CommandFailure(
+    'REFUSED',
+    `EDGE_TREATMENT_RENUMBERED: "${element.id}"'s boundary goes from ${String(before.length)} to ` +
+      `${String(next.length)} points, which renumbers the edges its edge treatments name; restate ` +
+      '`edgeTreatments` in the same edit',
+  );
+}
 
 /**
  * ⚠⚠ THE MOST-USED OPERATION IN REVIT, AND BUNYAN COULD NOT EXPRESS IT UNTIL D31.

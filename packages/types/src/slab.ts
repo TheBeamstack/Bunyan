@@ -19,7 +19,10 @@ import type {
   Discipline,
   VoidBuildContext,
 } from '@bunyan/document';
+import { decodeSubShapeRef } from '@bunyan/protocol';
 import type { Profile, Vec2, Vec3 } from '@bunyan/protocol';
+import type { EdgeTreatment } from './edgetreatment.js';
+import { applyTreatments, edgeTreatmentsParam, readTreatments } from './edgetreatment.js';
 import { facesWithRoles } from './exposed.js';
 
 export interface LayerSpec {
@@ -51,6 +54,9 @@ export const slabType: BimObjectType = {
       default: 0,
       description: 'Moves the whole slab up (+) or down (−) from its Level.',
     },
+    // An edge's token names its boundary segment by index (D26), so core.setParams refuses a boundary
+    // edit that changes the vertex count while treatments are stored (EDGE_TREATMENT_RENUMBERED).
+    edgeTreatments: edgeTreatmentsParam('layer that owns each edge'),
   },
   styleSchema: {
     layers: { kind: 'array', label: 'Layer stack', items: { kind: 'object', label: 'Layer' } },
@@ -67,14 +73,16 @@ export const slabType: BimObjectType = {
 
     // §2a: [elevation − t, elevation] + heightOffset.
     const base = ctx.elevation + num(ctx.params['heightOffset'], 0) - total;
-    return buildLayers(ctx, layers, base, (z) => polygon(boundary, z));
+    const treatments = readTreatments(`slab "${ctx.element.id}"`, ctx.params['edgeTreatments']);
+    return buildLayers(ctx, layers, base, (z) => polygon(boundary, z), undefined, treatments);
   },
 };
 
 /**
  * Slab §1's layered body, shared with `core.roof` (roof design §1 b): one `extrude` per layer, bottom → top,
  * each layer's profile `profileAt(z)` for its underside's datum height `z`, swept by its thickness along the
- * profile normal (flat) or `direction` (a sloped roof's vertical sweep).
+ * profile normal (flat) or `direction` (a sloped roof's vertical sweep). Each of `treatments` applies to
+ * the layer whose node its edge names; one naming no layer refuses the build.
  */
 export async function buildLayers(
   ctx: BuildContext,
@@ -82,32 +90,54 @@ export async function buildLayers(
   base: number,
   profileAt: (z: number) => Profile,
   direction?: Vec3,
+  treatments: readonly EdgeTreatment[] = [],
 ): Promise<readonly BuiltPart[]> {
+  const owner = treatments.map((t) => decodeSubShapeRef(t.edge)?.nodeId);
+  const nodeIds = layers.map((l) => ctx.nodeId(l.name));
+  for (const [i, t] of treatments.entries()) {
+    if (!nodeIds.includes(owner[i] ?? '')) {
+      throw new Error(
+        `"${ctx.element.id}": edge treatment ${String(i)} names edge "${t.edge}", on no layer of this element`,
+      );
+    }
+  }
   let z = base;
   const parts: BuiltPart[] = [];
-  for (const [index, layer] of layers.entries()) {
-    const nodeId = ctx.nodeId(layer.name);
-    const solid = await ctx.geometry.request('extrude', {
-      nodeId,
-      profile: profileAt(z),
-      height: layer.thickness,
-      ...(direction === undefined ? {} : { direction }),
-    });
-    z += layer.thickness;
-    // D72 §5a: the floor finish bills its top, the soffit its underside, a buried layer nothing, and
-    // the slab edge (`lateral.k`) is not billed.
-    const roles: string[] = [];
-    if (index === 0) roles.push('cap-start');
-    if (index === layers.length - 1) roles.push('cap-end');
-    parts.push({
-      name: layer.name,
-      materialId: layer.materialId,
-      discipline: layer.discipline,
-      nodeId,
-      handle: solid.handle,
-      refs: solid.refs,
-      exposedRefs: facesWithRoles(solid.refs, roles),
-    });
+  try {
+    for (const [index, layer] of layers.entries()) {
+      const nodeId = nodeIds[index]!;
+      const extruded = await ctx.geometry.request('extrude', {
+        nodeId,
+        profile: profileAt(z),
+        height: layer.thickness,
+        ...(direction === undefined ? {} : { direction }),
+      });
+      const solid = await applyTreatments(
+        ctx,
+        nodeId,
+        extruded,
+        [...treatments.entries()].filter(([i]) => owner[i] === nodeId),
+      );
+      z += layer.thickness;
+      // D72 §5a: the floor finish bills its top, the soffit its underside, a buried layer nothing, and
+      // the slab edge (`lateral.k`) is not billed, nor is a treatment's face, which is part of that edge.
+      const roles: string[] = [];
+      if (index === 0) roles.push('cap-start');
+      if (index === layers.length - 1) roles.push('cap-end');
+      parts.push({
+        name: layer.name,
+        materialId: layer.materialId,
+        discipline: layer.discipline,
+        nodeId,
+        handle: solid.handle,
+        refs: solid.refs,
+        exposedRefs: facesWithRoles(solid.refs, roles),
+      });
+    }
+  } catch (error) {
+    // The layers already built are finished solids nobody owns once this build refuses.
+    for (const built of parts) ctx.discard(built.handle);
+    throw error;
   }
   return parts;
 }
