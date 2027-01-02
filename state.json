@@ -5896,7 +5896,7 @@
    ""
   ]
  ],
- "next_id": 129,
+ "next_id": 130,
  "parked": [],
  "retired": [
   {
@@ -9443,6 +9443,31 @@
     "outcome": "core.linearMember's parameterSchema gains an optional edgeTreatments param, an array of {edge: subShapeRef, op: fillet|chamfer, size: mm}, which buildGeometry applies in order to the member's body through the kernel's fillet and chamfer ops; core.setParams sets it, so it is an agent verb with no new command",
     "risk": "normal",
     "title": "A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-129": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "depends_on": "T-128",
+    "done_when": [
+     "test-first, real OCCT, red at main: core.setParams adding a 20 mm chamfer on a named top edge of a slab rebuilds the owning layer valid with more faces than before, the other layers unchanged",
+     "moving one boundary vertex keeps the stored token resolving to the same physical edge; inserting a boundary vertex before that edge either keeps the treatment on that edge or rejects the edit with a named failure, and a test asserts which",
+     "a chamfer larger than the edge allows rejects the setParams with failure FILLET_RADIUS_TOO_LARGE and the document keeps its last good state; no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261230-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-15 goal · docs/contracts/V1.0.0_spec.md §5.2 (fillet/chamfer edge, persisted via SubShapeRef), §4.5, §6.4 · docs/design/P5_step3_slab_design.md · packages/types/src/slab.ts buildLayers (lines 79-113; lateral.k naming at 97-98)",
+    "machine": "box",
+    "milestone": "M-bunyan-15",
+    "outcome": "core.slab's parameterSchema gains the same optional edgeTreatments param as core.linearMember, applied to the layer part that owns the named edge; an edit that moves the slab's boundary keeps each treatment on the same physical edge or refuses with a named failure, never silently re-targets it",
+    "risk": "normal",
+    "title": "A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
     "verify": "pnpm verify"
    },
    "status": "ready"

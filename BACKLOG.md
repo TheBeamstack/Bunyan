@@ -197,6 +197,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-126 | ready | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
 | T-127 | done | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
 | T-128 | ready | A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | — |
+| T-129 | blocked | A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | T-128 |
 
 ---
 
@@ -1684,6 +1685,17 @@ informational provenance.
 - done-when: projectView of the plan and the elevation of a filleted column returns its cut curves with refs, the fillet's arc among them; no [frozen_surface] watched file changes
 - verify: pnpm verify
 - depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-15
+- from: D-20261230-01
+
+### T-129 — A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large
+- outcome: core.slab's parameterSchema gains the same optional edgeTreatments param as core.linearMember, applied to the layer part that owns the named edge; an edit that moves the slab's boundary keeps each treatment on the same physical edge or refuses with a named failure, never silently re-targets it
+- implements: docs/MILESTONES.toml M-bunyan-15 goal · docs/contracts/V1.0.0_spec.md §5.2 (fillet/chamfer edge, persisted via SubShapeRef), §4.5, §6.4 · docs/design/P5_step3_slab_design.md · packages/types/src/slab.ts buildLayers (lines 79-113; lateral.k naming at 97-98)
+- done-when: test-first, real OCCT, red at main: core.setParams adding a 20 mm chamfer on a named top edge of a slab rebuilds the owning layer valid with more faces than before, the other layers unchanged
+- done-when: moving one boundary vertex keeps the stored token resolving to the same physical edge; inserting a boundary vertex before that edge either keeps the treatment on that edge or rejects the edit with a named failure, and a test asserts which
+- done-when: a chamfer larger than the edge allows rejects the setParams with failure FILLET_RADIUS_TOO_LARGE and the document keeps its last good state; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: T-128 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-15
 - from: D-20261230-01
 
