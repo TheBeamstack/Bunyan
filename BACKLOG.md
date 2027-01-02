@@ -197,7 +197,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-126 | ready | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
 | T-127 | done | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
 | T-128 | done | A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | — |
-| T-129 | claimed | A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | T-128 |
+| T-129 | review | A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | T-128 |
 | T-130 | blocked | In desktop Chrome a user picks an element edge and rounds or chamfers it, seen in the plan and elevation | frontend | box | normal | T-128, T-129 |
 
 ---
