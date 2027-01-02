@@ -5896,7 +5896,7 @@
    ""
   ]
  ],
- "next_id": 130,
+ "next_id": 131,
  "parked": [],
  "retired": [
   {
@@ -9469,6 +9469,32 @@
     "risk": "normal",
     "title": "A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
     "verify": "pnpm verify"
+   },
+   "status": "ready"
+  },
+  "T-130": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "frontend",
+    "depends_on": "T-128, T-129",
+    "done_when": [
+     "test-first, vitest red at main: the pick returns an edgeRef for a ray hitting a mesh edge within its tolerance, and the action dispatches core.setParams with that ref, the op and the size",
+     "node tools/browser-check/edge-treatment.mjs --playwright <absolute playwright-core entry> --browser <chrome>: picking a column edge and applying a 50 mm fillet changes that column's plan and elevation paths (data-element-id); resizing the column keeps them rounded; a 5000 mm fillet shows the refusal and leaves the scene equal to before",
+     "no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box and its JSON reports are in the PR body; no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261230-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-15 goal · docs/contracts/V1.0.0_spec.md §5.2 · packages/protocol/src/mesh.ts (edge refs, lines 25-41) · apps/web/src/render/pick.ts, apps/web/src/Viewport.ts (lines 291-299) · tools/browser-check/frame-house.mjs (the check pattern)",
+    "machine": "box",
+    "milestone": "M-bunyan-15",
+    "outcome": "apps/web gains edge picking on the mesh's per-edge refs and a Fillet / Chamfer action with a size that calls core.setParams with edgeTreatments; a new tools/browser-check/edge-treatment.mjs proves it on ?fixture=frame-house in desktop Chrome",
+    "requires": "browser",
+    "risk": "normal",
+    "title": "In desktop Chrome a user picks an element edge and rounds or chamfers it, seen in the plan and elevation",
+    "verify": "pnpm verify && node tools/browser-check/edge-treatment.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome"
    },
    "status": "ready"
   }

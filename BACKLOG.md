@@ -198,6 +198,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-127 | done | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
 | T-128 | ready | A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | — |
 | T-129 | blocked | A slab carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | T-128 |
+| T-130 | blocked | In desktop Chrome a user picks an element edge and rounds or chamfers it, seen in the plan and elevation | frontend | box | normal | T-128, T-129 |
 
 ---
 
@@ -1698,6 +1699,18 @@ informational provenance.
 - depends-on: T-128 · area: backend · machine: box · risk: normal
 - milestone: M-bunyan-15
 - from: D-20261230-01
+
+### T-130 — In desktop Chrome a user picks an element edge and rounds or chamfers it, seen in the plan and elevation
+- outcome: apps/web gains edge picking on the mesh's per-edge refs and a Fillet / Chamfer action with a size that calls core.setParams with edgeTreatments; a new tools/browser-check/edge-treatment.mjs proves it on ?fixture=frame-house in desktop Chrome
+- implements: docs/MILESTONES.toml M-bunyan-15 goal · docs/contracts/V1.0.0_spec.md §5.2 · packages/protocol/src/mesh.ts (edge refs, lines 25-41) · apps/web/src/render/pick.ts, apps/web/src/Viewport.ts (lines 291-299) · tools/browser-check/frame-house.mjs (the check pattern)
+- done-when: test-first, vitest red at main: the pick returns an edgeRef for a ray hitting a mesh edge within its tolerance, and the action dispatches core.setParams with that ref, the op and the size
+- done-when: node tools/browser-check/edge-treatment.mjs --playwright <absolute playwright-core entry> --browser <chrome>: picking a column edge and applying a 50 mm fillet changes that column's plan and elevation paths (data-element-id); resizing the column keeps them rounded; a 5000 mm fillet shows the refusal and leaves the scene equal to before
+- done-when: no console error or pageerror; the check exits 0 in 3 of 3 unmodified runs on box and its JSON reports are in the PR body; no [frozen_surface] watched file changes
+- verify: pnpm verify && node tools/browser-check/edge-treatment.mjs --playwright /home/brahim/projects/Bunyan/node_modules/.t065-pw/node_modules/playwright-core/index.mjs --browser /home/brahim/.cache/ms-playwright/chromium-1223/chrome-linux/chrome
+- depends-on: T-128, T-129 · area: frontend · machine: box · risk: normal
+- milestone: M-bunyan-15
+- from: D-20261230-01
+- requires: browser
 
 ## Discovered
 

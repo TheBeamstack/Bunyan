@@ -22,6 +22,7 @@ none
 ## BLOCKED
 
 - T-129 — depends on T-128 (ready)
+- T-130 — depends on T-128 (ready); depends on T-129 (ready)
 
 ## Open blockers
 
