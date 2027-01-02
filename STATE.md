@@ -4,11 +4,12 @@ next: reviewer (box): PR #203 — T-122
 
 ## Claims
 
-- T-128 zayd on task/T-128-a-column-or-beam-carries-a-fillet-or-cha
+none
 
 ## Review
 
 - T-122 PR #203 by zayd — reviewer (box): PR #203
+- T-128 PR #209 by zayd — reviewer (box): PR #209
 
 ## Awaiting approval (R93)
 
@@ -21,8 +22,8 @@ none
 
 ## BLOCKED
 
-- T-129 — depends on T-128 (claimed)
-- T-130 — depends on T-128 (claimed); depends on T-129 (ready)
+- T-129 — depends on T-128 (review)
+- T-130 — depends on T-128 (review); depends on T-129 (ready)
 
 ## Open blockers
 

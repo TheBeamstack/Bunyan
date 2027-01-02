@@ -9427,7 +9427,7 @@
    "blockers": [],
    "branch": "task/T-128-a-column-or-beam-carries-a-fillet-or-cha",
    "holder": "zayd",
-   "pr": 0,
+   "pr": 209,
    "spec": {
     "area": "backend",
     "done_when": [
@@ -9445,7 +9445,7 @@
     "title": "A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
     "verify": "pnpm verify"
    },
-   "status": "claimed"
+   "status": "review"
   },
   "T-129": {
    "approved": "",
