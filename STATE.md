@@ -4,12 +4,11 @@ next: reviewer (box): PR #203 — T-122
 
 ## Claims
 
-none
+- T-129 zayd on task/T-129-a-slab-carries-a-fillet-or-chamfer-on-an
 
 ## Review
 
 - T-122 PR #203 by zayd — reviewer (box): PR #203
-- T-129 PR #210 by zayd — reviewer (box): PR #210
 
 ## Awaiting approval (R93)
 
@@ -22,7 +21,7 @@ none
 
 ## BLOCKED
 
-- T-130 — depends on T-129 (review)
+- T-130 — depends on T-129 (claimed)
 
 ## Open blockers
 
