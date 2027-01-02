@@ -9445,7 +9445,7 @@
     "title": "A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
     "verify": "pnpm verify"
    },
-   "status": "review"
+   "status": "done"
   },
   "T-129": {
    "approved": "",
