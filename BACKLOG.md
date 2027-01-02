@@ -196,6 +196,7 @@ dependent start against unreviewed work. Only a row naming the pending PR's task
 | T-125 | done | A browser check proves Save As, a picker-free re-save and Open of a .bnn file in desktop Chrome | frontend | box | normal | T-123, T-124 |
 | T-126 | ready | The owner's Chrome saves, re-saves and opens a .bnn through the real system dialog | frontend | **pc** | normal | T-125 |
 | T-127 | done | A section cut through a full revolve's seam attributes every curve, so its elevation draws the whole solid | backend | box | **high** | — |
+| T-128 | ready | A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large | backend | box | normal | — |
 
 ---
 
@@ -1673,6 +1674,18 @@ informational provenance.
 - milestone: M-bunyan-14
 - from: disc:18
 - command: uv run --directory tools/oracle seed-goldens ../../tests/goldens
+
+### T-128 — A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large
+- outcome: core.linearMember's parameterSchema gains an optional edgeTreatments param, an array of {edge: subShapeRef, op: fillet|chamfer, size: mm}, which buildGeometry applies in order to the member's body through the kernel's fillet and chamfer ops; core.setParams sets it, so it is an agent verb with no new command
+- implements: docs/MILESTONES.toml M-bunyan-15 goal · docs/contracts/V1.0.0_spec.md §5.2 (fillet/chamfer edge, persisted via SubShapeRef), §4.5, §6.4 · docs/decisions.md D24 · packages/types/src/linearmember.ts buildGeometry (lines 116-177) · packages/document/src/types.ts (lines 128-150, the two-op discard rule)
+- done-when: test-first, real OCCT, red at main: core.setParams adding a fillet of 20 mm on a named edge of a rectangular column rebuilds it valid with more faces than before, and the same with a 20 mm chamfer on a beam
+- done-when: after core.setParams changes the column's height and section size, the treatment's stored edge token is unchanged and still resolves, and the rebuilt body is still filleted on that edge
+- done-when: a fillet larger than the edge allows rejects the setParams with failure FILLET_RADIUS_TOO_LARGE, the document keeps its last good state and undo history, and no kernel handle leaks (the discard rule's test pattern)
+- done-when: projectView of the plan and the elevation of a filleted column returns its cut curves with refs, the fillet's arc among them; no [frozen_surface] watched file changes
+- verify: pnpm verify
+- depends-on: — · area: backend · machine: box · risk: normal
+- milestone: M-bunyan-15
+- from: D-20261230-01
 
 ## Discovered
 

@@ -5896,7 +5896,7 @@
    ""
   ]
  ],
- "next_id": 128,
+ "next_id": 129,
  "parked": [],
  "retired": [
   {
@@ -9421,6 +9421,31 @@
     "verify": "pnpm verify"
    },
    "status": "done"
+  },
+  "T-128": {
+   "approved": "",
+   "blockers": [],
+   "branch": "",
+   "holder": "",
+   "pr": 0,
+   "spec": {
+    "area": "backend",
+    "done_when": [
+     "test-first, real OCCT, red at main: core.setParams adding a fillet of 20 mm on a named edge of a rectangular column rebuilds it valid with more faces than before, and the same with a 20 mm chamfer on a beam",
+     "after core.setParams changes the column's height and section size, the treatment's stored edge token is unchanged and still resolves, and the rebuilt body is still filleted on that edge",
+     "a fillet larger than the edge allows rejects the setParams with failure FILLET_RADIUS_TOO_LARGE, the document keeps its last good state and undo history, and no kernel handle leaks (the discard rule's test pattern)",
+     "projectView of the plan and the elevation of a filleted column returns its cut curves with refs, the fillet's arc among them; no [frozen_surface] watched file changes"
+    ],
+    "from": "D-20261230-01",
+    "implements": "docs/MILESTONES.toml M-bunyan-15 goal · docs/contracts/V1.0.0_spec.md §5.2 (fillet/chamfer edge, persisted via SubShapeRef), §4.5, §6.4 · docs/decisions.md D24 · packages/types/src/linearmember.ts buildGeometry (lines 116-177) · packages/document/src/types.ts (lines 128-150, the two-op discard rule)",
+    "machine": "box",
+    "milestone": "M-bunyan-15",
+    "outcome": "core.linearMember's parameterSchema gains an optional edgeTreatments param, an array of {edge: subShapeRef, op: fillet|chamfer, size: mm}, which buildGeometry applies in order to the member's body through the kernel's fillet and chamfer ops; core.setParams sets it, so it is an agent verb with no new command",
+    "risk": "normal",
+    "title": "A column or beam carries a fillet or chamfer on an edge named by its SubShapeRef, kept through a resize and refused when too large",
+    "verify": "pnpm verify"
+   },
+   "status": "ready"
   }
  },
  "schema": 1
