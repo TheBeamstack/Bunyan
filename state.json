@@ -1239,6 +1239,18 @@
    "opened": "2026-12-29T23:46Z",
    "scope": "item",
    "title": "stop rule: lane bunyan, refused twice by agent_finish.py: [commands] verify failed (1): pnpm verify"
+  },
+  "B-20270102-01": {
+   "by": "hmdnah",
+   "cleared": "-",
+   "evidence": "hmdnah throwaway probe tests/zz-hmdnah-probe.test.ts at 475e5d4 (pnpm vitest run): setParams boundary [[20000,10000],[20000,18000],[10000,18000],[10000,10000]] after a 20 mm chamfer on finish/edge/cap-end|lateral.0#0 gave outcome accepted, treatment-face area 282842.7 -> 226274.2",
+   "item": "T-129",
+   "key": "reorder-retarget",
+   "need": "builder: zayd: make core.setParams on PR #210 for T-129 keep or refuse a stored edge treatment when a boundary edit keeps the point count but re-indexes the segments (e.g. a rotated start vertex), with a real-OCCT test red at 475e5d4, then push",
+   "opened": "2027-01-02T19:16Z",
+   "scope": "item",
+   "title": "T-129 PR #210: a same-count boundary reorder silently re-targets a slab edge treatment",
+   "why": "refuseRenumberedEdgeTreatments only compares boundary lengths; rotating OUTLINE's start vertex (same polygon, 4 points) is accepted and the lateral.0 chamfer moves from the 10 m edge (area 282842.7 = 20*sqrt2*10000) to an 8 m edge (226274.2 = 20*sqrt2*8000), against the row outcome 'never silently re-targets it'"
   }
  },
  "board": [
@@ -9459,7 +9471,9 @@
   },
   "T-129": {
    "approved": "",
-   "blockers": [],
+   "blockers": [
+    "B-20270102-01"
+   ],
    "branch": "task/T-129-a-slab-carries-a-fillet-or-chamfer-on-an",
    "holder": "zayd",
    "pr": 210,

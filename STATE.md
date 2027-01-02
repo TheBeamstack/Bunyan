@@ -26,4 +26,4 @@ none
 
 ## Open blockers
 
-none
+- B-20270102-01 T-129 PR #210: a same-count boundary reorder silently re-targets a slab edge treatment — need: builder: zayd: make core.setParams on PR #210 for T-129 keep or refuse a stored edge treatment when a boundary edit keeps the point count but re-indexes the segments (e.g. a rotated start vertex), with a real-OCCT test red at 475e5d4, then push
