@@ -14,6 +14,7 @@
 
 import type { BimObjectType, BuildContext, BuiltPart } from '@bunyan/document';
 import type { Profile, ProfileSegment, Vec2, Vec3 } from '@bunyan/protocol';
+import { applyTreatments, edgeTreatmentsParam, readTreatments } from './edgetreatment.js';
 
 /** A swept face: `lateral` (a cylinder's one) or `lateral.k`, never a cap, edge or vertex. */
 const LATERAL_FACE = /\/face\/lateral(?:\.\d+)?(?:#|$)/;
@@ -105,27 +106,7 @@ export const linearMemberType: BimObjectType = {
       default: 0,
       description: 'Turns the section about the axis, counter-clockwise looking back along it.',
     },
-    edgeTreatments: {
-      kind: 'array',
-      label: 'Edge treatments',
-      description:
-        "Fillets and chamfers applied in order to the member's body, each on an edge named by its SubShapeRef (spec §5.2); a size the edge cannot take refuses the rebuild.",
-      items: {
-        kind: 'object',
-        label: 'Edge treatment',
-        fields: {
-          edge: { kind: 'subShapeRef', label: 'Edge', required: true },
-          op: { kind: 'enum', label: 'Operation', required: true, options: ['fillet', 'chamfer'] },
-          size: {
-            kind: 'number',
-            label: 'Size',
-            unit: 'mm',
-            required: true,
-            description: "A fillet's radius, or a chamfer's setback on both faces.",
-          },
-        },
-      },
-    },
+    edgeTreatments: edgeTreatmentsParam("member's body"),
   },
   styleSchema: {
     sectionId: { kind: 'ref', refTo: 'section', label: 'Section', required: true },
@@ -182,16 +163,8 @@ export const linearMemberType: BimObjectType = {
       });
     }
 
-    // Each treatment is its own node, so the face it mints is named from the edge it rounds (D1, D24).
-    const treatments = readTreatments(id, ctx.params['edgeTreatments']);
-    for (const [i, t] of treatments.entries()) {
-      ctx.discard(solid.handle); // before the op that may refuse (BuildContext.discard)
-      const payload = { nodeId: `${nodeId}~edge.${String(i)}`, handle: solid.handle, edge: t.edge };
-      solid =
-        t.op === 'fillet'
-          ? await ctx.geometry.request('fillet', { ...payload, radius: t.size })
-          : await ctx.geometry.request('chamfer', { ...payload, distance: t.size });
-    }
+    const treatments = readTreatments(`linear member "${id}"`, ctx.params['edgeTreatments']);
+    solid = await applyTreatments(ctx, nodeId, solid, [...treatments.entries()]);
     const treatmentFace = (r: string): boolean =>
       r.startsWith(`${nodeId}~edge.`) && r.includes('/face/');
 
@@ -210,24 +183,6 @@ export const linearMemberType: BimObjectType = {
     ];
   },
 };
-
-interface EdgeTreatment {
-  readonly edge: string;
-  readonly op: 'fillet' | 'chamfer';
-  readonly size: number;
-}
-
-/** The schema has checked each item's shape; a non-positive size is refused here, not by OCCT. */
-function readTreatments(id: string, value: unknown): readonly EdgeTreatment[] {
-  if (!Array.isArray(value)) return [];
-  return value.map((raw: unknown, i) => {
-    const t = raw as Partial<EdgeTreatment>;
-    if (typeof t.size !== 'number' || !(t.size > 0)) {
-      throw new Error(`linear member "${id}": edge treatment ${String(i)} needs a positive size`);
-    }
-    return { edge: String(t.edge), op: t.op === 'chamfer' ? 'chamfer' : 'fillet', size: t.size };
-  });
-}
 
 /* ------------------------------------------------------------------------------------------------
  * The axis, per role.
